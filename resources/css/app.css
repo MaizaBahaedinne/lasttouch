@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+
+/* Identite provisoire : changer ces valeurs suffit pour changer les couleurs du site. */
+@theme {
+    --font-sans: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
+    --color-ink: #10312f;
+    --color-copper: #b4552d;
+    --color-plaster: #e9ece8;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-copper);
+    outline-offset: 3px;
+}

@@ -1,0 +1,10 @@
+# Al Lamsa Al Akhera
+
+Site vitrine (en, ar RTL, fr, de) et gestion interne (`/admin`) dans une seule application Laravel 13 + Filament 5.
+
+- PHP 8.5 : `C:\php8.5\php.exe` (le `php` du PATH est un PHP 8.0 trop ancien).
+- Base : MariaDB de `C:\xampp1`, port **3307**, base `allamsaalakhera`. Tests sur SQLite en memoire.
+- Lancer : `C:\php8.5\php.exe artisan serve` ; apres un changement CSS : `npm run build`.
+- Infos publiques et activites de la licence : `config/company.php`. Ne pas proposer d'activite hors licence.
+- Tout texte visible existe dans les 4 langues : `lang/*/site.php` et `lang/*/admin.php`.
+- Ne jamais copier la licence ou le contrat (passeport, signature) dans ce dossier.

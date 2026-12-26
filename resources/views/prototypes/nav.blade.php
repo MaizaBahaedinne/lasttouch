@@ -1,0 +1,1 @@
+<header class="top w"><b>Al Lamsa Al Akhera</b><nav><a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#methode">Méthode</a><a href="#devis">Devis</a><a href="#" lang="ar">العربية</a><a href="#">English</a><a href="#">Deutsch</a></nav></header>
