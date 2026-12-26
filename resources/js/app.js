@@ -20,7 +20,10 @@ async function shrink(file) {
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(image.width * ratio);
         canvas.height = Math.round(image.height * ratio);
-        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
         const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.8));
         return new File([blob], 'photo.jpg', { type: 'image/jpeg' });
     } catch {

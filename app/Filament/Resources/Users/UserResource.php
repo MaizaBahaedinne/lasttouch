@@ -25,6 +25,8 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
+    protected static ?int $navigationSort = 9;
+
     public static function getModelLabel(): string
     {
         return __('admin.user');

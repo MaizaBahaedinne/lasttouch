@@ -11,10 +11,10 @@
             <img src="{{ asset('brand/logo.svg') }}" alt="{{ $locale === 'ar' ? 'اللمسة الأخيرة' : config('company.name') }}" width="199" height="56" class="h-12 w-auto sm:h-14">
         </a>
 
-        <nav class="hidden items-center gap-8 lg:flex" aria-label="{{ __('site.menu.open') }}">
+        <nav class="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label="{{ __('site.menu.open') }}">
             <details>
                 <summary class="nav-link" @if ($current === 'service') aria-current="true" @endif>{{ __('site.menu.services') }}<span class="chevron"></span></summary>
-                <div class="panel start-1/2 grid w-[44rem] -translate-x-1/2 grid-cols-2 gap-10 p-8 rtl:translate-x-1/2">
+                <div class="panel start-1/2 grid w-[44rem] whitespace-normal -translate-x-1/2 grid-cols-2 gap-10 p-8 rtl:translate-x-1/2">
                     @foreach (config('company.service_groups') as $group => $services)
                         <div>
                             <p class="border-b-2 border-copper pb-3 text-lg font-bold">{{ __("site.groups.$group") }}</p>
@@ -32,7 +32,7 @@
             @endforeach
         </nav>
 
-        <div class="hidden items-center gap-6 lg:flex">
+        <div class="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-6">
             <details class="relative">
                 <summary class="nav-link" aria-label="{{ __('site.menu.language') }}: {{ $locales[$locale] }}">{{ $locales[$locale] }}<span class="chevron"></span></summary>
                 <ul class="panel end-0 min-w-40 py-2">

@@ -78,6 +78,8 @@ class SiteTest extends TestCase
             $html = $this->get("/$locale$page")->assertOk()->assertSee("dir=\"$dir\"", false)->getContent();
             $this->assertDoesNotMatchRegularExpression('/site\.[a-z_]+\.[a-z_]+/', strip_tags($html));
         }
+        $this->get("/$locale")->assertDontSee(' selected', false);
+        $this->get("/$locale/services/plumbing")->assertSee('value="plumbing" selected', false);
         $this->get("/$locale/services/unknown")->assertNotFound();
     }
 

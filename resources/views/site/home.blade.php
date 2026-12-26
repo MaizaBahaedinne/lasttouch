@@ -80,9 +80,9 @@
                 <h2 class="h2">{{ __('site.home.work') }}</h2>
                 <a href="{{ route('projects') }}" class="font-semibold underline underline-offset-4 hover:text-copper">{{ __('site.home.work_link') }}</a>
             </div>
-            <div class="mt-8 grid gap-2 sm:grid-cols-2 lg:h-[46rem] lg:grid-cols-4 lg:grid-rows-2">
+            <div class="mt-8 grid grid-cols-2 gap-2 lg:h-[46rem] lg:grid-cols-4 lg:grid-rows-2">
                 @foreach ($projects as $project)
-                    @include('site.partials.photo', ['class' => $loop->first ? 'aspect-[3/4] sm:col-span-2 lg:row-span-2 lg:aspect-auto' : 'aspect-[3/4] lg:aspect-auto'])
+                    @include('site.partials.photo', ['class' => $loop->first ? 'aspect-[3/4] col-span-2 lg:row-span-2 lg:aspect-auto' : 'aspect-[3/4] lg:aspect-auto'])
                 @endforeach
             </div>
         </section>
@@ -99,5 +99,5 @@
         </div>
     </section>
 
-    @include('site.partials.quote')
+    @include('site.partials.quote', ['service' => ''])
 @endsection
