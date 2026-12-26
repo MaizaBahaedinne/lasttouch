@@ -12,13 +12,16 @@
     @foreach (config('company.locales') as $code => $label)
         <link rel="alternate" hreflang="{{ $code }}" href="{{ route(Route::currentRouteName(), ['locale' => $code]) }}">
     @endforeach
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+    <link rel="icon" href="{{ asset('brand/icon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('brand/icon.png') }}">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white font-sans text-ink antialiased">
     <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
-        <a href="{{ route('home') }}" class="text-lg font-bold">
-            {{ $locale === 'ar' ? 'اللمسة الأخيرة' : config('company.name') }}
+        <a href="{{ route('home') }}" class="-ms-2 shrink-0">
+            <img src="{{ asset('brand/logo.svg') }}" alt="{{ $locale === 'ar' ? 'اللمسة الأخيرة' : config('company.name') }}" width="200" height="56" class="h-14 w-auto">
         </a>
         <nav class="-mx-2 flex flex-wrap">
             @foreach (config('company.locales') as $code => $label)

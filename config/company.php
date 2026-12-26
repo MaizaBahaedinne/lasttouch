@@ -5,7 +5,7 @@
  * Ne jamais y mettre de donnees personnelles (passeport, date de naissance...).
  */
 return [
-    'name' => 'Al Lamsa Al Akhera',
+    'name' => 'Last Touch',
     'legal_name' => 'AL LAMSA AL AKHERA INSTALLATION AND MAINTENANCE L.L.C',
     'legal_name_ar' => 'اللمسة الاخيرة للتركيب و الصيانة ش.ذ.م.م',
     'license_number' => '1592586',

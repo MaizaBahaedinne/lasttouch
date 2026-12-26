@@ -18,6 +18,8 @@ class SiteTest extends TestCase
         $this->withoutVite()->get("/$locale")->assertOk()
             ->assertSee("lang=\"$locale\" dir=\"$dir\"", false)
             ->assertSee(trans('site.title', [], $locale))
+            ->assertSee('brand/logo.svg')
+            ->assertSee(config('company.legal_name'))
             ->assertDontSee('site.services.');
     }
 

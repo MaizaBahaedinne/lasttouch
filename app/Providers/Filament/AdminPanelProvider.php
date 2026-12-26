@@ -30,6 +30,10 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile()
             ->brandName(config('company.name'))
+            ->brandLogo(fn () => asset('brand/logo.svg'))
+            ->darkModeBrandLogo(fn () => asset('brand/logo-white.svg'))
+            ->brandLogoHeight('3.5rem')
+            ->favicon(asset('brand/icon.svg'))
             ->colors([
                 'primary' => Color::hex('#B4552D'),
             ])
