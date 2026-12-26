@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(ProjectSeeder::class);
+
         if (User::where('role', UserRole::Admin)->exists()) {
             return;
         }

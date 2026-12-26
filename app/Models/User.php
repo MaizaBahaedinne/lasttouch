@@ -47,4 +47,10 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->role === UserRole::Admin;
     }
+
+    /** Demandes, realisations : administrateur et bureau, pas les techniciens. */
+    public function managesOffice(): bool
+    {
+        return in_array($this->role, [UserRole::Admin, UserRole::Office], true);
+    }
 }

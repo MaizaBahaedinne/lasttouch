@@ -19,6 +19,13 @@ return [
         'tiling', 'carpentry', 'wallpaper', 'ceilings', 'plaster',
     ],
 
+    // Classement des services dans le menu et sur l'accueil.
+    'service_groups' => [
+        'behind' => ['plumbing', 'electrical', 'air_conditioning', 'electromechanical'],
+        'finish' => ['plaster', 'ceilings', 'tiling', 'carpentry', 'wallpaper'],
+    ],
+
+    // L'anglais est la langue de base ; cet ordre est celui du menu.
     'locales' => [
         'en' => 'English',
         'ar' => 'العربية',

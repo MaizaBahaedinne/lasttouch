@@ -1,28 +1,22 @@
 <?php
 
+use App\Http\Controllers\SiteController;
 use App\Http\Middleware\SetSiteLocale;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-$locales = array_keys(config('company.locales'));
-
-Route::get('/', fn (Request $request) => redirect()
-    ->route('home', ['locale' => $request->getPreferredLanguage($locales)])
-    ->setVary('Accept-Language'));
+// L'anglais est la langue de base ; les visiteurs changent de langue dans le menu.
+Route::redirect('/', '/en');
+Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
 
 Route::prefix('{locale}')
-    ->whereIn('locale', $locales)
+    ->whereIn('locale', array_keys(config('company.locales')))
     ->middleware(SetSiteLocale::class)
     ->group(function () {
-        Route::view('/', 'site.home')->name('home');
+        Route::get('/', [SiteController::class, 'home'])->name('home');
+        Route::get('/services/{service}', [SiteController::class, 'service'])->name('service')
+            ->whereIn('service', str_replace('_', '-', config('company.services')));
+        Route::get('/projects', [SiteController::class, 'projects'])->name('projects');
+        Route::view('/about', 'site.about')->name('about');
+        Route::view('/contact', 'site.contact')->name('contact');
+        Route::post('/contact', [SiteController::class, 'quote'])->name('quote')->middleware('throttle:6,1');
     });
-
-// Maquettes de la vitrine a comparer : visibles en local seulement, a supprimer apres le choix.
-if (app()->isLocal()) {
-    Route::view('/prototypes', 'prototypes.index');
-    Route::get('/prototypes/{name}', function (string $name) {
-        app()->setLocale('fr');
-
-        return view("prototypes.$name", require resource_path('views/prototypes/data.php'));
-    })->whereIn('name', ['mur', 'appartement', 'matieres']);
-}

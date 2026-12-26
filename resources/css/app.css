@@ -2,15 +2,47 @@
 
 @source '../views/**/*.blade.php';
 
-/* Identite provisoire : changer ces valeurs suffit pour changer les couleurs du site. */
+/* Changer ces valeurs suffit pour changer les couleurs du site. */
 @theme {
     --font-sans: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
     --color-ink: #10312f;
+    --color-night: #0a2220;
     --color-copper: #b4552d;
+    --color-glow: #e08a5f;
     --color-plaster: #e9ece8;
 }
 
-:focus-visible {
-    outline: 3px solid var(--color-copper);
-    outline-offset: 3px;
+@layer base {
+    :focus-visible { outline: 3px solid var(--color-copper); outline-offset: 3px; }
+    .on-dark :focus-visible { outline-color: var(--color-glow); }
+    summary { list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    [id] { scroll-margin-top: 6rem; }
+}
+
+@layer components {
+    .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+    .h1 { @apply text-3xl leading-tight font-bold text-balance lg:text-5xl lg:leading-tight; }
+    .h2 { @apply text-2xl leading-snug font-bold text-balance lg:text-4xl lg:leading-snug; }
+    .btn { @apply inline-block border-2 px-6 py-3 text-center font-semibold; }
+    .btn-main { @apply border-copper bg-copper text-white hover:border-ink hover:bg-ink; }
+    .on-dark .btn-main { @apply hover:border-white hover:bg-white hover:text-ink; }
+    .btn-line { @apply border-current hover:border-copper hover:bg-copper hover:text-white; }
+
+    /* Barre de navigation */
+    .nav-link { @apply flex items-center gap-2 border-b-2 border-transparent py-2 font-semibold hover:border-copper aria-current:border-copper; }
+    .chevron { @apply size-2 -translate-y-0.5 rotate-45 border-e-2 border-b-2 rtl:-rotate-45; }
+    details[open] > summary .chevron { @apply translate-y-0.5 rotate-225 rtl:rotate-135; }
+    .panel { @apply absolute top-full z-20 mt-3 border border-ink/10 bg-white shadow-xl shadow-ink/15; }
+
+    /* Tuyau qui relie les services caches */
+    .pipe { @apply relative mt-10 grid ps-20; }
+    .pipe::before { content: ''; inset-block: 0 -11rem; inset-inline-start: 1.1rem; background: linear-gradient(90deg, #7d3519 0 25%, #d9784d 25% 48%, #a04a26 48%); @apply absolute w-7; }
+    .pipe li { @apply relative; }
+    .pipe li::before { content: ''; inset-inline-start: -4.55rem; background: linear-gradient(90deg, #a04a26 0 20%, #f0a27c 20% 45%, #d9784d 45%); @apply absolute top-6 h-8 w-12; }
+
+    /* Mur casse entre les reseaux et les finitions */
+    .broken { clip-path: polygon(0 50px, 9% 8px, 21% 58px, 34% 14px, 47% 66px, 61% 20px, 74% 60px, 88% 6px, 100% 44px, 100% 100%, 0 100%); }
+
+    .field { @apply block w-full border-2 border-ink/30 bg-white px-4 py-3 text-base text-ink focus:border-ink aria-invalid:border-[#b3261e]; }
 }
