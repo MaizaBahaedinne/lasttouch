@@ -117,6 +117,5 @@ return [
         'close' => 'Fermer',
         'previous' => 'Photo précédente',
         'next' => 'Photo suivante',
-        'hint' => 'Passez sur le mur pour voir ce qui se cache derrière',
     ],
 ];

@@ -117,6 +117,5 @@ return [
         'close' => 'Schließen',
         'previous' => 'Vorheriges Foto',
         'next' => 'Nächstes Foto',
-        'hint' => 'Fahren Sie über die Wand und sehen Sie dahinter',
     ],
 ];

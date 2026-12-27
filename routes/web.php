@@ -17,6 +17,8 @@ Route::prefix('{locale}')
             ->whereIn('service', str_replace('_', '-', config('company.services')));
         Route::get('/projects', [SiteController::class, 'projects'])->name('projects');
         Route::view('/about', 'site.about')->name('about');
+        // Pour l'equipe et les imprimeurs : hors menu, hors sitemap, lien dans /admin.
+        Route::view('/brand', 'site.brand')->name('brand');
         Route::view('/contact', 'site.contact')->name('contact');
         Route::post('/contact', [SiteController::class, 'quote'])->name('quote')->middleware('throttle:6,1');
     });

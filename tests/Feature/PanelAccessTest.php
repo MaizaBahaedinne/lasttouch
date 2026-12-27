@@ -31,7 +31,7 @@ class PanelAccessTest extends TestCase
 
         foreach ([UserRole::Office, UserRole::Technician] as $role) {
             $user = $this->user($role);
-            $this->actingAs($user)->get('/admin')->assertOk();
+            $this->actingAs($user)->get('/admin')->assertOk()->assertSee('/en/brand');
             $this->actingAs($user)->get('/admin/users')->assertForbidden();
         }
     }

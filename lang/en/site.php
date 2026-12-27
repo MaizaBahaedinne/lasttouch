@@ -117,6 +117,5 @@ return [
         'close' => 'Close',
         'previous' => 'Previous photo',
         'next' => 'Next photo',
-        'hint' => 'Move over the wall to see what is behind it',
     ],
 ];

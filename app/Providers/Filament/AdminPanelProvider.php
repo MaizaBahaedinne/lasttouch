@@ -7,10 +7,12 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -30,12 +32,18 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile()
             ->brandName(config('company.name'))
-            ->brandLogo(fn () => asset('brand/logo.svg'))
-            ->darkModeBrandLogo(fn () => asset('brand/logo-white.svg'))
+            ->brandLogo(fn () => asset('brand/logo.svg').'?v=2')
+            ->darkModeBrandLogo(fn () => asset('brand/logo-white.svg').'?v=2')
             ->brandLogoHeight('3.5rem')
-            ->favicon(asset('brand/icon.svg'))
+            ->favicon(asset('brand/icon.svg').'?v=2')
             ->colors([
-                'primary' => Color::hex('#B4552D'),
+                'primary' => Color::hex('#414C3C'),
+            ])
+            ->navigationItems([
+                NavigationItem::make(fn () => __('brand.open'))
+                    ->url(fn () => route('brand', ['locale' => app()->getLocale()]), shouldOpenInNewTab: true)
+                    ->icon(Heroicon::OutlinedSwatch)
+                    ->sort(90),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

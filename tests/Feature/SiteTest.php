@@ -45,6 +45,23 @@ class SiteTest extends TestCase
             ->assertDontSee('site.services.');
     }
 
+    #[DataProvider('locales')]
+    public function test_brand_guide_links_only_to_existing_files(string $locale, string $dir): void
+    {
+        $page = $this->get("/$locale/brand")->assertOk()
+            ->assertSee(trans('brand.title', [], $locale))
+            ->assertSee('noindex')
+            ->assertSee('#414C3C')
+            ->assertDontSee('brand.logo')->getContent();
+
+        preg_match_all('~/(brand/[\w./-]+\.(?:svg|png|zip))~', $page, $files);
+        $this->assertGreaterThan(30, count(array_unique($files[1])));
+        foreach (array_unique($files[1]) as $file) {
+            $this->assertFileExists(public_path($file));
+        }
+        $this->get('/sitemap.xml')->assertDontSee('/brand');
+    }
+
     public function test_root_opens_english(): void
     {
         $this->get('/', ['Accept-Language' => 'fr'])->assertRedirect('/en');
@@ -57,7 +74,7 @@ class SiteTest extends TestCase
 
     public function test_translation_files_have_the_same_keys(): void
     {
-        foreach (['site', 'admin'] as $file) {
+        foreach (['site', 'admin', 'brand'] as $file) {
             $expected = array_keys(\Arr::dot(require lang_path("en/$file.php")));
             foreach (['ar', 'fr', 'de'] as $locale) {
                 $this->assertSame($expected, array_keys(\Arr::dot(require lang_path("$locale/$file.php"))));

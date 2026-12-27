@@ -15,6 +15,14 @@ document.addEventListener('keydown', (event) => {
     });
 });
 
+// Charte graphique : copier le code d'une couleur.
+document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', async () => {
+    const label = button.textContent;
+    await navigator.clipboard.writeText(button.dataset.copy);
+    button.textContent = button.dataset.done;
+    setTimeout(() => { button.textContent = label; }, 1500);
+}));
+
 // Photos du formulaire : reduites dans le navigateur (envoi rapide, sans position GPS).
 async function shrink(file) {
     try {

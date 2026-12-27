@@ -1,5 +1,3 @@
-import { wall } from './wall';
-
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => !root.classList.contains('motion');
@@ -44,9 +42,6 @@ if (tour) {
         activate(items[(items.findIndex((item) => item.classList.contains('active')) + 1) % items.length]);
     }, 4000);
 }
-
-const canvas = document.querySelector('[data-wall]');
-if (canvas) refreshers.push(wall(canvas, still));
 
 // Galerie : le defilement vertical fait avancer les photos.
 const gallery = document.querySelector('[data-gallery]');
