@@ -58,7 +58,7 @@ class Seo
                 'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => __('site.services_title'), 'itemListElement' => array_map(fn (string $s) => [
                     '@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => __("site.services.$s"), 'url' => self::serviceUrl($s)],
                 ], config('company.services'))],
-                ...(config('company.profiles') ? ['sameAs' => config('company.profiles')] : []),
+                ...(($links = Social::links()) ? ['sameAs' => array_values($links)] : []),
             ],
             ['@type' => 'WebSite', '@id' => url('/').'#website', 'name' => config('company.name'), 'url' => url('/en'),
                 'inLanguage' => array_keys(config('company.locales')), 'publisher' => $business],

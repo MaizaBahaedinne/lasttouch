@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\LeadStatus;
 use App\Enums\UserRole;
+use App\Filament\Pages\SocialLinks;
 use App\Filament\Resources\Leads\Pages\ManageLeads;
 use App\Filament\Resources\Projects\Pages\ManageProjects;
 use App\Models\Lead;
@@ -87,14 +88,27 @@ class SiteTest extends TestCase
             ->assertDontSee('googletagmanager');
     }
 
-    public function test_footer_shows_only_known_social_pages(): void
+    public function test_social_links_are_managed_in_admin(): void
     {
-        config(['company.profiles' => []]);
         $this->get('/en')->assertDontSee('aria-label="Follow us"', false);
 
-        config(['company.profiles' => ['https://www.facebook.com/lasttouch', 'https://maps.app.goo.gl/abc', 'https://notfacebook.com/x']]);
-        $this->get('/en')->assertSee('href="https://www.facebook.com/lasttouch"', false)
-            ->assertSee('aria-label="Google Maps"', false)->assertDontSee('href="https://notfacebook.com/x"', false);
+        $this->actingAs(User::factory()->create(['role' => UserRole::Technician]));
+        $this->get('/admin/social-links')->assertForbidden();
+
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin]));
+        $this->get('/admin/social-links')->assertOk();
+        foreach (['https://notfacebook.com/x', 'javascript:alert(1)//facebook.com/x', 'https://evil.com/facebook.com/x'] as $bad) {
+            Livewire::test(SocialLinks::class)->fillForm(['social_facebook' => $bad])->call('save')->assertHasFormErrors(['social_facebook']);
+        }
+        Livewire::test(SocialLinks::class)->fillForm([
+            'social_facebook' => 'https://www.facebook.com/lasttouch', 'social_google' => 'https://www.google.com/maps/place/A/@25.0,55.1,17z',
+        ])->call('save')->assertHasNoFormErrors();
+
+        $this->get('/en')->assertSee('href="https://www.facebook.com/lasttouch"', false)->assertSee('aria-label="Google Maps"', false)
+            ->assertSee('"sameAs":["https://www.facebook.com/lasttouch"', false)->assertDontSee('aria-label="Instagram"', false);
+
+        Livewire::test(SocialLinks::class)->fillForm(['social_facebook' => null, 'social_google' => null])->call('save');
+        $this->get('/en')->assertDontSee('aria-label="Follow us"', false);
     }
 
     public function test_every_page_has_its_own_title(): void

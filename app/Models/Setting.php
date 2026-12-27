@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Support\Facades\DB;
 
-/** Reglages de facturation modifies dans /admin (TRN, banque, delais) et numerotation. */
+/** Reglages modifies dans /admin (TRN, banque, delais, reseaux sociaux) et numerotation. */
 class Setting
 {
-    public const DEFAULTS = ['trn' => null, 'bank' => null, 'terms' => null, 'quote_days' => 30, 'due_days' => 14];
+    public const DEFAULTS = ['trn' => null, 'bank' => null, 'terms' => null, 'quote_days' => 30, 'due_days' => 14,
+        'social_facebook' => null, 'social_instagram' => null, 'social_tiktok' => null, 'social_youtube' => null,
+        'social_linkedin' => null, 'social_x' => null, 'social_google' => null];
 
     public static function all(): array
     {

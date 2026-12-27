@@ -103,7 +103,6 @@ APP_URL=https://lasttouch.ae
 GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 GOOGLE_SITE_VERIFICATION=
 BING_SITE_VERIFICATION=
-COMPANY_PROFILES=https://lien-google-maps,https://lien-instagram
 ```
 
 - `APP_URL` doit etre exactement l'adresse publique : le site y renvoie `http://`, `www.` et `/index.php`.
