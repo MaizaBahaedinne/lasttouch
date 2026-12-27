@@ -51,7 +51,7 @@ class SiteTest extends TestCase
         $page = $this->get("/$locale/brand")->assertOk()
             ->assertSee(trans('brand.title', [], $locale))
             ->assertSee('noindex')
-            ->assertSee('#414C3C')
+            ->assertSee('#0F2F24')
             ->assertDontSee('brand.logo')->getContent();
 
         preg_match_all('~/(brand/[\w./-]+\.(?:svg|png|zip))~', $page, $files);

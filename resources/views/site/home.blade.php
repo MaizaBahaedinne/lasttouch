@@ -20,7 +20,7 @@
         <div class="mx-auto w-full max-w-sm lg:max-w-[min(34rem,calc(100svh-12rem))]">@include('site.motion.materials')</div>
     </section>
 
-    <section class="on-dark bg-olive text-ivory">
+    <section class="on-dark bg-main text-ivory">
         <div class="wrap py-16 lg:py-20">
         <h2 class="h2" data-reveal="title">{{ __('site.home.behind') }}</h2>
         {{-- Mobile : grille 2 x 2. Ordinateur : liste a gauche, une seule illustration a droite. --}}
@@ -44,14 +44,14 @@
             <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
                 @foreach (config('company.service_groups.finish') as $service)
                     <li class="{{ $loop->index < 2 ? 'lg:col-span-3' : 'lg:col-span-2' }}" data-reveal="tile">
-                        <a href="{{ route('service', $slug($service)) }}" class="group flex h-full flex-col overflow-hidden rounded-tr-tile bg-sand transition-colors duration-500 hover:bg-olive hover:text-ivory">
-                            <div class="{{ $loop->index < 2 ? 'h-56 lg:h-80' : 'h-56' }} overflow-hidden bg-olive p-4">@include("site.motion.$service")</div>
+                        <a href="{{ route('service', $slug($service)) }}" class="group flex h-full flex-col overflow-hidden rounded-tr-tile bg-cream transition-colors duration-500 hover:bg-main hover:text-ivory">
+                            <div class="{{ $loop->index < 2 ? 'h-56 lg:h-80' : 'h-56' }} overflow-hidden bg-main p-4">@include("site.motion.$service")</div>
                             <div class="p-6"><h3 class="text-xl font-bold">{{ __("site.services.$service") }}</h3><p class="mt-2">{{ __("site.desc.$service") }}</p></div>
                         </a>
                     </li>
                 @endforeach
                 <li class="sm:col-span-1 lg:col-span-6" data-reveal="tile">
-                    <a href="#quote" class="flex h-full flex-col justify-between gap-4 rounded-tr-tile bg-olive p-7 text-ivory transition-colors duration-500 hover:bg-deep lg:flex-row lg:items-center lg:p-10">
+                    <a href="#quote" class="flex h-full flex-col justify-between gap-4 rounded-tr-tile bg-main p-7 text-ivory transition-colors duration-500 hover:bg-deep lg:flex-row lg:items-center lg:p-10">
                         <span class="text-2xl font-bold lg:text-3xl">{{ __('site.home.many') }}</span>
                         <span class="text-lg font-semibold underline underline-offset-8">{{ __('site.home.many_link') }}</span>
                     </a>
@@ -76,12 +76,12 @@
         </section>
     @endif
 
-    <section class="bg-sand">
+    <section class="bg-cream">
         <div class="wrap py-20 lg:py-28">
             <h2 class="h2" data-reveal="title">{{ __('site.home.steps') }}</h2>
             <div data-steps class="relative mt-14">
-                <div class="absolute inset-y-0 start-0 w-1 bg-olive/20 lg:inset-x-0 lg:bottom-auto lg:h-1 lg:w-auto">
-                    <div class="h-full w-full origin-top scale-y-(--done) bg-olive lg:origin-left lg:scale-x-(--done) lg:scale-y-100 rtl:lg:origin-right"></div>
+                <div class="absolute inset-y-0 start-0 w-1 bg-main/20 lg:inset-x-0 lg:bottom-auto lg:h-1 lg:w-auto">
+                    <div class="h-full w-full origin-top scale-y-(--done) bg-main lg:origin-left lg:scale-x-(--done) lg:scale-y-100 rtl:lg:origin-right"></div>
                 </div>
                 <ol class="grid gap-10 ps-8 lg:grid-cols-4 lg:ps-0 lg:pt-8">
                     @foreach (__('site.steps') as [$title, $text])

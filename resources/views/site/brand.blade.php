@@ -5,18 +5,18 @@
 @section('head')<meta name="robots" content="noindex">@endsection
 
 @php
-    $file = fn (string $path) => asset("brand/$path").'?v=2';
+    $file = fn (string $path) => asset("brand/$path").'?v=4';
     $logos = [
         'logo' => ['sizes' => [2000, 1000, 500, 250], 'min' => '120 px / 30 mm', 'img' => 'w-full max-w-[22rem]', 'ratio' => 'min-h-52'],
         'stacked' => ['name' => 'logo-stacked', 'sizes' => [1200, 600, 300], 'min' => '90 px / 22 mm', 'img' => 'h-44', 'ratio' => 'min-h-64'],
         'mark' => ['sizes' => [1024, 512, 192, 64], 'min' => '16 px / 5 mm', 'img' => 'h-24', 'ratio' => 'min-h-52'],
     ];
-    $variants = ['color' => ['', 'bg-ivory border border-olive/20'], 'white' => ['-white', 'bg-olive'], 'mono' => ['-mono', 'bg-white border border-olive/20']];
+    $variants = ['color' => ['', 'bg-ivory border border-main/20'], 'white' => ['-white', 'bg-main'], 'mono' => ['-mono', 'bg-white border border-main/20']];
     $colors = [
-        ['#414C3C', '65, 76, 60', '14, 0, 21, 70', 'bg-olive text-ivory on-dark'],
-        ['#A39780', '163, 151, 128', '0, 7, 21, 36', 'bg-taupe'],
-        ['#D8CBB7', '216, 203, 183', '0, 6, 15, 15', 'bg-sand'],
-        ['#F5F1E9', '245, 241, 233', '0, 2, 5, 4', 'bg-ivory border border-olive/20'],
+        ['#0F2F24', '15, 47, 36', '68, 0, 23, 82', 'bg-main text-ivory on-dark'],
+        ['#E8772E', '232, 119, 46', '0, 49, 80, 9', 'bg-accent'],
+        ['#FBF7EE', '251, 247, 238', '0, 2, 5, 2', 'bg-ivory border border-main/20'],
+        ['#F3E7D6', '243, 231, 214', '0, 5, 12, 5', 'bg-cream'],
     ];
     $luminance = function (string $hex) {
         [$r, $g, $b] = array_map(fn ($c) => ($c = hexdec($c) / 255) <= .04045 ? $c / 12.92 : (($c + .055) / 1.055) ** 2.4, str_split(ltrim($hex, '#'), 2));
@@ -64,12 +64,12 @@
         </div>
     </section>
 
-    <section class="bg-sand">
+    <section class="bg-cream">
         <div class="wrap py-16 lg:py-24">
             <h2 class="h2">{{ __('brand.sizes') }}</h2>
             <p class="mt-5 max-w-prose text-lg">{{ __('brand.sizes_text') }}</p>
             <div class="mt-8 overflow-x-auto">
-                <table class="w-full text-start [&_td]:border-t [&_td]:border-olive/30 [&_td]:py-4 [&_td]:pe-6 [&_td]:align-top [&_th]:pe-6 [&_th]:pb-3 [&_th]:text-start">
+                <table class="w-full text-start [&_td]:border-t [&_td]:border-main/30 [&_td]:py-4 [&_td]:pe-6 [&_td]:align-top [&_th]:pe-6 [&_th]:pb-3 [&_th]:text-start">
                     <thead><tr><th>{{ __('brand.use') }}</th><th>{{ __('brand.width') }}</th><th>{{ __('brand.minimum') }}</th></tr></thead>
                     <tbody>
                         @foreach ([...$logos, 'icon' => ['sizes' => [1024, 512, 192], 'min' => '16 px']] as $key => $logo)
@@ -96,9 +96,9 @@
                         <div class="relative mx-auto max-w-md">
                             <img src="{{ $file('logo.svg') }}" alt="" class="w-full">
                             <svg viewBox="0 0 498.4 140" class="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
-                                <path d="M.5.5h497.400v139H.5z" stroke="#414c3c" stroke-dasharray="5 4"/><path d="M20 20h458.400v100H20z" stroke="#a39780"/>
-                                <path fill-rule="evenodd" d="M0 0h498.400v140H0zM20 20v100h458.400V20z" fill="#a39780" fill-opacity=".28"/>
-                                <g fill="#414c3c" font-size="13" font-weight="700" text-anchor="middle"><text x="249" y="14">x</text><text x="249" y="134">x</text><text x="10" y="74">x</text><text x="488" y="74">x</text></g>
+                                <path d="M.5.5h497.400v139H.5z" stroke="#0f2f24" stroke-dasharray="5 4"/><path d="M20 20h458.400v100H20z" stroke="#e8772e"/>
+                                <path fill-rule="evenodd" d="M0 0h498.400v140H0zM20 20v100h458.400V20z" fill="#e8772e" fill-opacity=".28"/>
+                                <g fill="#0f2f24" font-size="13" font-weight="700" text-anchor="middle"><text x="249" y="14">x</text><text x="249" y="134">x</text><text x="10" y="74">x</text><text x="488" y="74">x</text></g>
                             </svg>
                         </div>
                     </div>
@@ -123,20 +123,20 @@
         <p class="mt-5 max-w-prose">{{ __('brand.cmyk') }}</p>
 
         <h3 class="mt-14 text-xl font-bold">{{ __('brand.balance') }}</h3>
-        <div class="mt-5 flex h-24 border border-olive/20 font-semibold">
-            @foreach ([[3, 50], [0, 25], [2, 15], [1, 10]] as [$i, $part])<div class="{{ explode(' ', $colors[$i][3])[0] }} {{ $i === 0 ? 'text-ivory' : '' }} grid place-items-center" style="width:{{ $part }}%">{{ $part }}%</div>@endforeach
+        <div class="mt-5 flex h-24 border border-main/20 font-semibold">
+            @foreach ([[2, 50], [0, 30], [3, 10], [1, 10]] as [$i, $part])<div class="{{ explode(' ', $colors[$i][3])[0] }} {{ $i === 0 ? 'text-ivory' : '' }} grid place-items-center" style="width:{{ $part }}%">{{ $part }}%</div>@endforeach
         </div>
 
         <h3 class="mt-14 text-xl font-bold">{{ __('brand.readable') }}</h3>
         <ul class="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-6">
-            @foreach ([[0, 3], [3, 0], [0, 2], [2, 0], [0, 1], [1, 3]] as [$text, $back])
+            @foreach ([[0, 2], [2, 0], [0, 3], [1, 0], [0, 1], [1, 2]] as [$text, $back])
                 @php($ratio = $contrast($text, $back))
-                <li><div class="grid h-28 place-items-center border border-olive/20 text-xl font-bold" style="color:{{ $colors[$text][0] }};background:{{ $colors[$back][0] }}">{{ __('brand.sample') }}</div><p class="mt-2 text-sm">{{ __('brand.contrast') }} <bdi dir="ltr">{{ number_format($ratio, 1) }}</bdi>@if ($ratio < 3), <strong>{{ __('brand.avoid') }}</strong>@elseif ($ratio < 4.5), <strong>{{ __('brand.large') }}</strong>@endif</p></li>
+                <li><div class="grid h-28 place-items-center border border-main/20 text-xl font-bold" style="color:{{ $colors[$text][0] }};background:{{ $colors[$back][0] }}">{{ __('brand.sample') }}</div><p class="mt-2 text-sm">{{ __('brand.contrast') }} <bdi dir="ltr">{{ number_format($ratio, 1) }}</bdi>@if ($ratio < 3), <strong>{{ __('brand.avoid') }}</strong>@elseif ($ratio < 4.5), <strong>{{ __('brand.large') }}</strong>@endif</p></li>
             @endforeach
         </ul>
     </section>
 
-    <section class="on-dark bg-olive text-ivory">
+    <section class="on-dark bg-main text-ivory">
         <div class="wrap py-16 lg:py-24">
             <h2 class="h2">{{ __('brand.font') }}</h2>
             <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
@@ -168,7 +168,7 @@
         <h2 class="h2">{{ __('brand.mistakes') }}</h2>
         <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             @foreach (['scale-x-125 scale-y-75', 'hue-rotate-180 saturate-[8]', '', '-rotate-12'] as $i => $effect)
-                <li><div class="{{ $i === 2 ? 'bg-olive' : 'bg-sand' }} grid h-44 place-items-center overflow-hidden"><img src="{{ $file('logo.svg') }}" alt="" class="w-44 {{ $effect }}"></div><p class="mt-3 font-semibold">{{ __('brand.bad')[$i] }}</p></li>
+                <li><div class="{{ $i === 2 ? 'bg-main' : 'bg-cream' }} grid h-44 place-items-center overflow-hidden"><img src="{{ $file('logo.svg') }}" alt="" class="w-44 {{ $effect }}"></div><p class="mt-3 font-semibold">{{ __('brand.bad')[$i] }}</p></li>
             @endforeach
         </ul>
     </section>

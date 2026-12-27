@@ -12,21 +12,21 @@
     <meta name="description" content="@yield('description')">
     <meta property="og:title" content="@yield('title') | {{ config('company.name') }}">
     <meta property="og:description" content="@yield('description')">
-    <meta property="og:image" content="{{ asset('brand/icon.png').'?v=2' }}">
+    <meta property="og:image" content="{{ asset('brand/icon.png').'?v=4' }}">
     @yield('head')
     <link rel="canonical" href="{{ $alternate($locale) }}">
     @foreach (config('company.locales') as $code => $label)
         <link rel="alternate" hreflang="{{ $code }}" href="{{ $alternate($code) }}">
     @endforeach
     <link rel="alternate" hreflang="x-default" href="{{ $alternate('en') }}">
-    <link rel="icon" href="{{ asset('favicon.ico').'?v=2' }}" sizes="32x32">
-    <link rel="icon" href="{{ asset('brand/icon.svg').'?v=2' }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ asset('brand/icon.png').'?v=2' }}">
+    <link rel="icon" href="{{ asset('favicon.ico').'?v=4' }}" sizes="32x32">
+    <link rel="icon" href="{{ asset('brand/icon.svg').'?v=4' }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('brand/icon.png').'?v=4' }}">
     <script>if (localStorage.motion === 'on' || (localStorage.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('motion')</script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="overflow-x-clip bg-ivory font-sans text-olive antialiased">
+<body class="overflow-x-clip bg-ivory font-sans text-main antialiased">
     @include('site.partials.header')
     <main>@yield('content')</main>
     @include('site.partials.footer')

@@ -32,12 +32,12 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile()
             ->brandName(config('company.name'))
-            ->brandLogo(fn () => asset('brand/logo.svg').'?v=2')
-            ->darkModeBrandLogo(fn () => asset('brand/logo-white.svg').'?v=2')
+            ->brandLogo(fn () => asset('brand/logo.svg').'?v=4')
+            ->darkModeBrandLogo(fn () => asset('brand/logo-white.svg').'?v=4')
             ->brandLogoHeight('3.5rem')
-            ->favicon(asset('brand/icon.svg').'?v=2')
+            ->favicon(asset('brand/icon.svg').'?v=4')
             ->colors([
-                'primary' => Color::hex('#414C3C'),
+                'primary' => Color::hex('#E8772E'),
             ])
             ->navigationItems([
                 NavigationItem::make(fn () => __('brand.open'))

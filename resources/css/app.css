@@ -6,19 +6,19 @@
 /* Changer ces valeurs suffit pour changer les couleurs du site. */
 @theme {
     --font-sans: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
-    --color-olive: #414c3c;
-    --color-taupe: #a39780; /* formes seulement : trop pale pour du texte sur fond clair */
-    --color-sand: #d8cbb7;
-    --color-ivory: #f5f1e9;
-    --color-deep: #2f382b; /* olive fonce : survol et fonds d'illustration */
+    --color-main: #0f2f24;
+    --color-accent: #e8772e; /* formes seulement : trop pale pour du texte sur fond clair */
+    --color-cream: #f3e7d6; /* ivoire plus soutenu : deuxieme fond */
+    --color-ivory: #fbf7ee;
+    --color-deep: #081d16; /* couleur principale foncee : survol et fonds d'illustration */
     /* Coin arrondi repris du dernier carreau du logo */
     --radius-tile: 2.75rem;
 }
 
 @layer base {
-    :focus-visible { outline: 3px solid var(--color-olive); outline-offset: 3px; }
-    .on-dark :focus-visible { outline-color: var(--color-sand); }
-    .on-dark .on-light :focus-visible { outline-color: var(--color-olive); }
+    :focus-visible { outline: 3px solid var(--color-main); outline-offset: 3px; }
+    .on-dark :focus-visible { outline-color: var(--color-accent); }
+    .on-dark .on-light :focus-visible { outline-color: var(--color-main); }
     summary { list-style: none; cursor: pointer; }
     summary::-webkit-details-marker { display: none; }
     [id] { scroll-margin-top: 5rem; }
@@ -35,23 +35,23 @@
     .btn:hover { @apply text-ivory; }
     .btn:hover::before { @apply scale-y-100; }
     .on-dark :not(.on-light) > .btn::before { @apply bg-ivory; }
-    .on-dark :not(.on-light) > .btn:hover { @apply text-olive; }
-    .btn-main { @apply border-olive bg-olive text-ivory; }
-    .on-dark .btn-main { @apply border-sand bg-sand text-olive; }
+    .on-dark :not(.on-light) > .btn:hover { @apply text-main; }
+    .btn-main { @apply border-main bg-main text-ivory; }
+    .on-dark .btn-main { @apply border-accent bg-accent text-main; }
     .btn-line { @apply border-current; }
 
     /* Barre de navigation */
     .nav-link { @apply relative flex items-center gap-2 py-2 font-semibold; }
-    .nav-link::after { content: ''; @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-taupe transition-transform duration-300 rtl:origin-right; }
+    .nav-link::after { content: ''; @apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 rtl:origin-right; }
     .nav-link:hover::after, .nav-link[aria-current]::after, details[open] > .nav-link::after { @apply scale-x-100; }
     .chevron { @apply size-2 -translate-y-0.5 rotate-45 border-e-2 border-b-2 transition-transform duration-300 rtl:-rotate-45; }
     details[open] > summary .chevron { @apply translate-y-0.5 rotate-225 rtl:rotate-135; }
-    .panel { @apply absolute top-full z-20 mt-3 rounded-tr-tile border border-olive/15 bg-ivory shadow-2xl shadow-olive/25; }
+    .panel { @apply absolute top-full z-20 mt-3 rounded-tr-tile border border-main/15 bg-ivory shadow-2xl shadow-main/25; }
 
     /* Services caches : le service actif montre son texte et son illustration */
     @media (min-width: 64rem) {
         .tour > li { @apply border-s-4 border-ivory/20 ps-6 transition-colors duration-300; }
-        .tour > li.active { @apply border-sand; }
+        .tour > li.active { @apply border-accent; }
         .tour h3 { @apply text-ivory/80 transition-colors duration-300; }
         .tour .active h3 { @apply text-ivory; }
         .tour .more { grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
@@ -62,15 +62,15 @@
     }
 
     /* Galerie : defilement horizontal simple, ou fixe a l'ecran quand le script l'active */
-    .rail { @apply flex snap-x gap-4 overflow-x-auto pb-6; padding-inline: max(1.25rem, calc((100vw - 76rem) / 2)); scrollbar-color: var(--color-taupe) transparent; }
+    .rail { @apply flex snap-x gap-4 overflow-x-auto pb-6; padding-inline: max(1.25rem, calc((100vw - 76rem) / 2)); scrollbar-color: var(--color-accent) transparent; }
     .pinned .stage { @apply sticky top-20 flex h-[calc(100svh-5rem)] flex-col justify-center overflow-clip; }
     .pinned .rail { @apply w-max snap-none overflow-visible pb-0; will-change: transform; }
 
-    .field { @apply block w-full rounded-none border-0 border-b-2 border-ivory/50 bg-ivory/10 px-4 py-3.5 text-base text-ivory transition-colors focus:border-sand focus:bg-ivory/15 aria-invalid:border-[#ffb59a]; }
-    .field option { @apply bg-ivory text-olive; }
+    .field { @apply block w-full rounded-none border-0 border-b-2 border-ivory/50 bg-ivory/10 px-4 py-3.5 text-base text-ivory transition-colors focus:border-accent focus:bg-ivory/15 aria-invalid:border-[#ffb59a]; }
+    .field option { @apply bg-ivory text-main; }
 
     dialog.viewer { @apply m-auto max-h-none max-w-none bg-transparent text-ivory; }
-    dialog.viewer::backdrop { background: rgb(33 39 30 / .95); }
+    dialog.viewer::backdrop { background: rgb(6 20 15 / .95); }
     dialog.viewer[open] img { animation: open .45s cubic-bezier(.16, 1, .3, 1); }
 }
 @keyframes open { from { clip-path: inset(50% 0 50% 0); } }

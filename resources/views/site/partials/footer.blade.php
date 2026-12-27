@@ -1,7 +1,7 @@
-<footer class="border-t border-ivory/25 bg-olive text-ivory on-dark">
+<footer class="border-t border-ivory/25 bg-main text-ivory on-dark">
     <div class="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1.3fr]">
         <div>
-            <img src="{{ asset('brand/logo-white.svg').'?v=2' }}" alt="{{ config('company.name') }}" width="199" height="56" class="-ms-2 h-14 w-auto" loading="lazy">
+            <img src="{{ asset('brand/logo-white.svg').'?v=4' }}" alt="{{ config('company.name') }}" width="199" height="56" class="-ms-2 h-14 w-auto" loading="lazy">
             <p class="mt-4 max-w-xs">{{ __('site.intro') }}</p>
         </div>
         <ul>
