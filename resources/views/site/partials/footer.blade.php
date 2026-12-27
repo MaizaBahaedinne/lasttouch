@@ -8,7 +8,7 @@
     <div class="wrap">
         <div class="flex flex-col gap-10 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
             <div class="max-w-md">
-                <img src="{{ asset('brand/logo-white.svg').'?v=4' }}" alt="{{ config('company.name') }}" width="256" height="72" class="-ms-2.5 h-18 w-auto" loading="lazy">
+                <img src="{{ asset('brand/logo-white.svg').'?v=5' }}" alt="{{ config('company.name') }}" width="256" height="72" class="-ms-2.5 h-18 w-auto" loading="lazy">
                 <p class="mt-4 text-lg">{{ __('site.intro') }}</p>
             </div>
             <div class="flex flex-col items-start gap-5 lg:items-end">

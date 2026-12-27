@@ -8,7 +8,7 @@
 <header class="sticky top-0 z-30 border-b border-main/15 bg-ivory">
     <div class="wrap relative flex h-20 items-center justify-between gap-6">
         <a href="{{ route('home') }}" class="-ms-2 shrink-0">
-            <img src="{{ asset('brand/logo.svg').'?v=4' }}" alt="{{ $locale === 'ar' ? 'اللمسة الأخيرة' : config('company.name') }}" width="199" height="56" class="h-12 w-auto sm:h-14">
+            <img src="{{ asset('brand/logo.svg').'?v=5' }}" alt="{{ $locale === 'ar' ? 'اللمسة الأخيرة' : config('company.name') }}" width="199" height="56" class="h-12 w-auto sm:h-14">
         </a>
 
         <nav class="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label="{{ __('site.menu.open') }}">

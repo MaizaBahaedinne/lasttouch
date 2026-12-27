@@ -34,12 +34,12 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->profile()
             ->brandName(config('company.name'))
-            ->brandLogo(fn () => asset('brand/logo.svg').'?v=4')
-            ->darkModeBrandLogo(fn () => asset('brand/logo-white.svg').'?v=4')
+            ->brandLogo(fn () => asset('brand/logo.svg').'?v=5')
+            ->darkModeBrandLogo(fn () => asset('brand/logo-white.svg').'?v=5')
             ->brandLogoHeight('3.5rem')
-            ->favicon(asset('brand/icon.svg').'?v=4')
+            ->favicon(asset('brand/icon.svg').'?v=5')
             ->colors([
-                'primary' => Color::hex('#E8772E'),
+                'primary' => Color::hex('#2465A4'),
             ])
             ->navigationGroups(array_map(
                 fn (string $group) => NavigationGroup::make(fn () => __("crm.groups.$group")),

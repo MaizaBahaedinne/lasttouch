@@ -7,7 +7,7 @@ Site vitrine (en, ar RTL, fr, de) et gestion interne (`/admin`) dans une seule a
 - Lancer : `C:\php8.5\php.exe artisan serve` ; apres un changement CSS : `npm run build`.
 - Infos publiques et activites de la licence : `config/company.php`. Ne pas proposer d'activite hors licence.
 - Animations : illustrations SVG dans `resources/views/site/motion` (une par service), CSS dans `motion.css`, logo en matieres de l'accueil dans `motion/materials.blade.php`. Tout doit rester lisible sans animation.
-- Couleurs : vert fonce #0F2F24, orange #E8772E (jamais pour du texte sur fond clair), ivoire #FBF7EE, creme #F3E7D6 (deuxieme fond), police Alexandria. Charte de l'equipe : `/{langue}/brand`, logos dans `public/brand`.
+- Couleurs : bleu #12406E, gris #9FADBA (jamais pour du texte sur fond clair), blanc casse #F7F9FB, gris clair #E4E9EE (deuxieme fond ; classes `ivory` et `cream` dans le code), police Alexandria. Charte de l'equipe : `/{langue}/brand`, logos dans `public/brand`.
 - Tout texte visible existe dans les 4 langues : `lang/*/site.php`, `lang/*/brand.php` et `lang/*/admin.php`.
 - L'anglais est la langue de base (`/` ouvre `/en`) ; ordre : en, ar, fr, de.
 - Realisations et demandes de devis se gerent dans `/admin`. Photos des clients : disque prive (`local`) ; photos du site : `SitePhoto::store` (WebP, sans GPS).

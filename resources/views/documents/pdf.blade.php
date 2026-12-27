@@ -14,17 +14,17 @@
     $title = __($invoice ? ($vat ? 'document.tax_invoice' : 'document.invoice') : 'document.quote');
 @endphp
 <style>
-    body { font-size: 9.5pt; color: #0f2f24; line-height: {{ $rtl ? 1.7 : 1.45 }}; }
+    body { font-size: 9.5pt; color: #12406e; line-height: {{ $rtl ? 1.7 : 1.45 }}; }
     table { width: 100%; border-collapse: collapse; }
     td, th { vertical-align: top; text-align: {{ $start }}; padding: 0; }
     h1 { font-size: 20pt; margin: 0; }
     .num { text-align: {{ $end }}; white-space: nowrap; }
-    .items th { background: #0f2f24; color: #fbf7ee; padding: 2.5mm 3mm; }
-    .items td { border-bottom: .2mm solid #d9d2c4; padding: 2.5mm 3mm; }
+    .items th { background: #12406e; color: #f7f9fb; padding: 2.5mm 3mm; }
+    .items td { border-bottom: .2mm solid #d0d8df; padding: 2.5mm 3mm; }
     .totals td { padding: 1.3mm 3mm; }
-    .due td { background: #e8772e; font-weight: bold; font-size: 11.5pt; padding: 2.5mm 3mm; }
+    .due td { background: #9fadba; font-weight: bold; font-size: 11.5pt; padding: 2.5mm 3mm; }
     .label { font-weight: bold; }
-    .stamp { color: #b9581d; font-weight: bold; font-size: 12pt; }
+    .stamp { color: #5a6875; font-weight: bold; font-size: 12pt; }
 </style>
 <table><tr>
     <td style="width:52%"><img src="{{ public_path('brand/png/logo-1000.png') }}" style="width:62mm"></td>
@@ -87,7 +87,7 @@
     </td>
 </tr></table>
 @unless ($invoice)
-    <br><br><table style="page-break-inside:avoid"><tr><td style="width:52%"></td><td class="label" style="height:24mm;border-bottom:.2mm solid #0f2f24">{{ __('document.signature') }}</td></tr></table>
+    <br><br><table style="page-break-inside:avoid"><tr><td style="width:52%"></td><td class="label" style="height:24mm;border-bottom:.2mm solid #12406e">{{ __('document.signature') }}</td></tr></table>
 @endunless
-<htmlpagefooter name="foot"><table style="font-size:8pt;border-top:.2mm solid #d9d2c4"><tr><td style="padding-top:2mm">{{ config('company.name') }} | {{ parse_url(config('app.url'), PHP_URL_HOST) }}</td><td class="num" style="padding-top:2mm">{PAGENO} / {nbpg}</td></tr></table></htmlpagefooter>
+<htmlpagefooter name="foot"><table style="font-size:8pt;border-top:.2mm solid #d0d8df"><tr><td style="padding-top:2mm">{{ config('company.name') }} | {{ parse_url(config('app.url'), PHP_URL_HOST) }}</td><td class="num" style="padding-top:2mm">{PAGENO} / {nbpg}</td></tr></table></htmlpagefooter>
 <sethtmlpagefooter name="foot" value="on" />

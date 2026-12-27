@@ -11,6 +11,6 @@
 @endforeach
 </table>
 <p style="white-space:pre-line;margin:16px 0 24px">{{ $lead->message }}</p>
-<a href="{{ $lead->whatsappUrl() }}" style="display:inline-block;background:#e8772e;color:#0f2f24;font-weight:bold;text-decoration:none;padding:12px 20px">WhatsApp</a>
-&nbsp; <a href="{{ url('/admin/leads') }}" style="display:inline-block;color:#0f2f24;font-weight:bold;padding:12px 0">{{ __('crm.mail.lead_open') }}</a>
+<a href="{{ $lead->whatsappUrl() }}" style="display:inline-block;background:#9fadba;color:#12406e;font-weight:bold;text-decoration:none;padding:12px 20px">WhatsApp</a>
+&nbsp; <a href="{{ url('/admin/leads') }}" style="display:inline-block;color:#12406e;font-weight:bold;padding:12px 0">{{ __('crm.mail.lead_open') }}</a>
 @endsection

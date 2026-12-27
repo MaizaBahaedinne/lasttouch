@@ -5,7 +5,7 @@
 @section('head')<meta name="robots" content="noindex">@endsection
 
 @php
-    $file = fn (string $path) => asset("brand/$path").'?v=4';
+    $file = fn (string $path) => asset("brand/$path").'?v=5';
     $logos = [
         'logo' => ['sizes' => [2000, 1000, 500, 250], 'min' => '120 px / 30 mm', 'img' => 'w-full max-w-[22rem]', 'ratio' => 'min-h-52'],
         'stacked' => ['name' => 'logo-stacked', 'sizes' => [1200, 600, 300], 'min' => '90 px / 22 mm', 'img' => 'h-44', 'ratio' => 'min-h-64'],
@@ -13,10 +13,10 @@
     ];
     $variants = ['color' => ['', 'bg-ivory border border-main/20'], 'white' => ['-white', 'bg-main'], 'mono' => ['-mono', 'bg-white border border-main/20']];
     $colors = [
-        ['#0F2F24', '15, 47, 36', '68, 0, 23, 82', 'bg-main text-ivory on-dark'],
-        ['#E8772E', '232, 119, 46', '0, 49, 80, 9', 'bg-accent'],
-        ['#FBF7EE', '251, 247, 238', '0, 2, 5, 2', 'bg-ivory border border-main/20'],
-        ['#F3E7D6', '243, 231, 214', '0, 5, 12, 5', 'bg-cream'],
+        ['#12406E', '18, 64, 110', '84, 42, 0, 57', 'bg-main text-ivory on-dark'],
+        ['#9FADBA', '159, 173, 186', '15, 7, 0, 27', 'bg-accent'],
+        ['#F7F9FB', '247, 249, 251', '2, 1, 0, 2', 'bg-ivory border border-main/20'],
+        ['#E4E9EE', '228, 233, 238', '4, 2, 0, 7', 'bg-cream'],
     ];
     $luminance = function (string $hex) {
         [$r, $g, $b] = array_map(fn ($c) => ($c = hexdec($c) / 255) <= .04045 ? $c / 12.92 : (($c + .055) / 1.055) ** 2.4, str_split(ltrim($hex, '#'), 2));
@@ -96,9 +96,9 @@
                         <div class="relative mx-auto max-w-md">
                             <img src="{{ $file('logo.svg') }}" alt="" class="w-full">
                             <svg viewBox="0 0 498.4 140" class="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
-                                <path d="M.5.5h497.400v139H.5z" stroke="#0f2f24" stroke-dasharray="5 4"/><path d="M20 20h458.400v100H20z" stroke="#e8772e"/>
-                                <path fill-rule="evenodd" d="M0 0h498.400v140H0zM20 20v100h458.400V20z" fill="#e8772e" fill-opacity=".28"/>
-                                <g fill="#0f2f24" font-size="13" font-weight="700" text-anchor="middle"><text x="249" y="14">x</text><text x="249" y="134">x</text><text x="10" y="74">x</text><text x="488" y="74">x</text></g>
+                                <path d="M.5.5h497.400v139H.5z" stroke="#12406e" stroke-dasharray="5 4"/><path d="M20 20h458.400v100H20z" stroke="#9fadba"/>
+                                <path fill-rule="evenodd" d="M0 0h498.400v140H0zM20 20v100h458.400V20z" fill="#9fadba" fill-opacity=".28"/>
+                                <g fill="#12406e" font-size="13" font-weight="700" text-anchor="middle"><text x="249" y="14">x</text><text x="249" y="134">x</text><text x="10" y="74">x</text><text x="488" y="74">x</text></g>
                             </svg>
                         </div>
                     </div>

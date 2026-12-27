@@ -27,6 +27,8 @@
     @endforeach
     <meta name="twitter:card" content="summary_large_image">
     @if (config('services.google.verification'))<meta name="google-site-verification" content="{{ config('services.google.verification') }}">@endif
+    @foreach (config('services.facebook.verification') as $code)<meta name="facebook-domain-verification" content="{{ $code }}">@endforeach
+
     @if (config('services.bing.verification'))<meta name="msvalidate.01" content="{{ config('services.bing.verification') }}">@endif
     @yield('head')
     <link rel="canonical" href="{{ $alternate($locale) }}">
@@ -34,9 +36,9 @@
         <link rel="alternate" hreflang="{{ $code }}" href="{{ $alternate($code) }}">
     @endforeach
     <link rel="alternate" hreflang="x-default" href="{{ $alternate('en') }}">
-    <link rel="icon" href="{{ asset('favicon.ico').'?v=4' }}" sizes="32x32">
-    <link rel="icon" href="{{ asset('brand/icon.svg').'?v=4' }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ asset('brand/icon.png').'?v=4' }}">
+    <link rel="icon" href="{{ asset('favicon.ico').'?v=5' }}" sizes="32x32">
+    <link rel="icon" href="{{ asset('brand/icon.svg').'?v=5' }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('brand/icon.png').'?v=5' }}">
     <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
     {{ App\Support\Seo::jsonLd() }}
     @fonts

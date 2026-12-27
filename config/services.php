@@ -40,6 +40,8 @@ return [
         'verification' => env('GOOGLE_SITE_VERIFICATION'),
     ],
     'bing' => ['verification' => env('BING_SITE_VERIFICATION')],
+    // Codes publics, visibles dans la page : un par compte Meta.
+    'facebook' => ['verification' => ['helxjkmf174etxtkzxkwsrcm2e1leq', 'clh0xe28vgnr10w72x8l14hop6rz70']],
 
     // Agenda de la boite mail (cPanel). Vide : aucun echange avec l'agenda.
     'caldav' => [
