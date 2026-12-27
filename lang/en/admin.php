@@ -9,7 +9,7 @@ return [
     'leads' => 'requests',
     'phone' => 'Phone',
     'service' => 'Service',
-    'area' => 'Area',
+    'area' => 'City and area',
     'message' => 'Need',
     'photos' => 'Photos',
     'status' => 'Status',

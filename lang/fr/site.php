@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => "Installation et maintenance à Dubaï, jusqu'à la dernière touche",
+    'title' => "Installation et maintenance partout aux Émirats, jusqu'à la dernière touche",
     'intro' => 'Climatisation, plomberie, électricité et finitions intérieures, confiées à une seule entreprise.',
     'whatsapp' => 'Écrire sur WhatsApp', 'call' => 'Appeler',
     'services_title' => 'Nos services',
@@ -61,7 +61,7 @@ return [
     ],
     'about' => [
         'title' => 'Une seule entreprise, des tuyaux au dernier carreau',
-        'text' => 'Last Touch est le nom d\'usage de Al Lamsa Al Akhera Installation and Maintenance L.L.C, entreprise titulaire d\'une licence à Dubaï. Nous installons, entretenons et finissons : les réseaux cachés dans les murs et les surfaces de votre quotidien.',
+        'text' => 'Last Touch est le nom d\'usage de Al Lamsa Al Akhera Installation and Maintenance L.L.C, entreprise titulaire d\'une licence à Dubaï, qui intervient partout aux Émirats. Nous installons, entretenons et finissons : les réseaux cachés dans les murs et les surfaces de votre quotidien.',
         'why' => 'Comme une seule entreprise couvre les deux, il n\'y a pas de rupture entre l\'équipe qui ouvre un mur et celle qui le referme.',
         'facts' => 'Informations sur l\'entreprise',
         'legal' => 'Nom officiel',
@@ -75,7 +75,7 @@ return [
         'phone' => 'Téléphone ou WhatsApp',
         'service' => 'Service',
         'choose' => 'Je ne sais pas, ou plusieurs',
-        'area' => 'Quartier à Dubaï',
+        'area' => 'Ville et quartier',
         'message' => 'De quoi avez-vous besoin ?',
         'photos' => 'Photos (5 maximum)',
         'send' => 'Envoyer ma demande',

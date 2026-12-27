@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Installation and maintenance in Dubai, down to the last touch',
+    'title' => 'Installation and maintenance across the UAE, down to the last touch',
     'intro' => 'Air conditioning, plumbing, electrical work and interior finishes, handled by one company.',
     'whatsapp' => 'Message us on WhatsApp', 'call' => 'Call us',
     'services_title' => 'What we do',
@@ -61,7 +61,7 @@ return [
     ],
     'about' => [
         'title' => 'One company, from the pipes to the last tile',
-        'text' => 'Last Touch is the name we use for Al Lamsa Al Akhera Installation and Maintenance L.L.C, a company licensed in Dubai. We install, maintain and finish: the systems hidden in the walls, and the surfaces you live with.',
+        'text' => 'Last Touch is the name we use for Al Lamsa Al Akhera Installation and Maintenance L.L.C, a company licensed in Dubai and working across the UAE. We install, maintain and finish: the systems hidden in the walls, and the surfaces you live with.',
         'why' => 'Because one company covers both, there is no gap between the team that opens a wall and the team that closes it.',
         'facts' => 'Company details',
         'legal' => 'Legal name',
@@ -75,7 +75,7 @@ return [
         'phone' => 'Phone or WhatsApp',
         'service' => 'Service',
         'choose' => 'Not sure, or several',
-        'area' => 'Area in Dubai',
+        'area' => 'City and area',
         'message' => 'What do you need?',
         'photos' => 'Photos (up to 5)',
         'send' => 'Send my request',

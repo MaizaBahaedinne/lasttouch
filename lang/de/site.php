@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Installation und Wartung in Dubai, bis zum letzten Schliff',
+    'title' => 'Installation und Wartung in den Emiraten, bis zum letzten Schliff',
     'intro' => 'Klimatechnik, Sanitär, Elektrik und Innenausbau aus einer Hand.',
     'whatsapp' => 'Per WhatsApp schreiben', 'call' => 'Anrufen',
     'services_title' => 'Unsere Leistungen',
@@ -61,7 +61,7 @@ return [
     ],
     'about' => [
         'title' => 'Ein Unternehmen, vom Rohr bis zur letzten Fliese',
-        'text' => 'Last Touch ist der Name, unter dem Al Lamsa Al Akhera Installation and Maintenance L.L.C auftritt, ein in Dubai lizenziertes Unternehmen. Wir installieren, warten und bauen aus: die Technik in den Wänden und die Oberflächen, mit denen Sie leben.',
+        'text' => 'Last Touch ist der Name, unter dem Al Lamsa Al Akhera Installation and Maintenance L.L.C auftritt, ein in Dubai lizenziertes Unternehmen, das in den gesamten Emiraten arbeitet. Wir installieren, warten und bauen aus: die Technik in den Wänden und die Oberflächen, mit denen Sie leben.',
         'why' => 'Weil ein Unternehmen beides übernimmt, entsteht keine Lücke zwischen dem Team, das die Wand öffnet, und dem, das sie wieder schließt.',
         'facts' => 'Angaben zum Unternehmen',
         'legal' => 'Offizieller Name',
@@ -75,7 +75,7 @@ return [
         'phone' => 'Telefon oder WhatsApp',
         'service' => 'Leistung',
         'choose' => 'Unsicher oder mehrere',
-        'area' => 'Stadtteil in Dubai',
+        'area' => 'Stadt und Stadtteil',
         'message' => 'Was brauchen Sie?',
         'photos' => 'Fotos (höchstens 5)',
         'send' => 'Anfrage senden',

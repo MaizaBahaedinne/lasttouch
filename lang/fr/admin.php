@@ -9,7 +9,7 @@ return [
     'leads' => 'demandes',
     'phone' => 'Téléphone',
     'service' => 'Service',
-    'area' => 'Quartier',
+    'area' => 'Ville et quartier',
     'message' => 'Besoin',
     'photos' => 'Photos',
     'status' => 'Statut',
