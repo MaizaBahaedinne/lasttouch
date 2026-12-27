@@ -22,7 +22,7 @@ class CheckConnections extends Command
         });
 
         $ok = $this->attempt('Agenda', $calendar->enabled() ? null : 'CALDAV_URL ou mot de passe manquant',
-            fn () => count($calendar->external(now()->startOfWeek(), now()->endOfWeek())).' rendez-vous externe(s) cette semaine') && $ok;
+            fn () => count($calendar->external(now()->startOfWeek(), now()->endOfWeek())).' rendez-vous externe(s) cette semaine'.($calendar->unreadable ? ", $calendar->unreadable illisible(s)" : '')) && $ok;
 
         return $ok ? self::SUCCESS : self::FAILURE;
     }

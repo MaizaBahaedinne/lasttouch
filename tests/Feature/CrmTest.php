@@ -301,6 +301,29 @@ class CrmTest extends TestCase
             ->call('move', 1)->assertSee(__('crm.calendar_down'))->assertDontSee('Dentist');
     }
 
+    public function test_calendar_reads_repeats_and_incomplete_answers(): void
+    {
+        config(['services.caldav' => ['url' => 'https://cal.test/me/calendar', 'username' => 'me', 'password' => 'secret']]);
+        $monday = now()->startOfWeek();
+        $ics = fn ($uid, $title, $extra = '') => "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:$uid\r\nSUMMARY:$title\r\nDTSTART;TZID=Asia/Dubai:"
+            .$monday->copy()->subWeeks(3)->format('Ymd')."T090000\r\nDURATION:PT1H\r\n{$extra}END:VEVENT\r\nEND:VCALENDAR";
+        $item = fn ($href, $data) => "<d:response><d:href>$href</d:href><d:propstat><d:prop><c:calendar-data>$data</c:calendar-data></d:prop></d:propstat></d:response>";
+        $weekly = "RRULE:FREQ=WEEKLY\r\n";
+        Http::fake([
+            'cal.test/me/calendar/' => Http::response('<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav">'
+                .$item('/me/calendar/', '').$item('/me/calendar/a.ics', $ics('a', 'Weekly', $weekly)).$item('/me/calendar/b.ics', '')
+                .$item('/me/calendar/c.ics', 'BEGIN:VCALENDAR').$item('/me/calendar/d.ics', $ics('d', 'Old')).'</d:multistatus>', 207),
+            'cal.test/me/calendar/b.ics' => Http::response($ics('b', 'Read alone', $weekly)),
+            'cal.test/me/calendar/c.ics' => Http::response('', 404),
+        ]);
+
+        $calendar = app(Calendar::class);
+        $events = $calendar->external($monday, $monday->copy()->addWeek());
+        $this->assertSame(['Weekly', 'Read alone'], array_column($events, 'title'));
+        $this->assertSame($monday->format('Y-m-d').' 09:00', $events[0]['starts_at']->format('Y-m-d H:i'));
+        $this->assertSame(1, $calendar->unreadable);
+    }
+
     public function test_office_plans_and_is_warned_about_a_conflict(): void
     {
         $this->login(UserRole::Office);

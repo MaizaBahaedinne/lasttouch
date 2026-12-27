@@ -8,14 +8,19 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Sabre\VObject\Component\VCalendar;
+use Sabre\VObject\ParseException;
 use Sabre\VObject\Reader;
 use Throwable;
 
 /** Agenda CalDAV de la boite mail (cPanel). Le site y ecrit ses rendez-vous et lit les autres. */
 class Calendar
 {
+    /** Nombre de rendez-vous illisibles a la derniere lecture. */
+    public int $unreadable = 0;
+
     public function enabled(): bool
     {
         return filled(config('services.caldav.url')) && filled(config('services.caldav.password'));
@@ -77,7 +82,7 @@ class Calendar
         $response = $this->http()->withHeaders(['Depth' => '1'])->withBody(<<<XML
             <?xml version="1.0" encoding="utf-8"?>
             <c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav">
-              <d:prop><c:calendar-data><c:expand start="$start" end="$end"/></c:calendar-data></d:prop>
+              <d:prop><d:getetag/><c:calendar-data/></d:prop>
               <c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="$start" end="$end"/></c:comp-filter></c:comp-filter></c:filter>
             </c:calendar-query>
             XML, 'application/xml; charset=utf-8')->send('REPORT', $this->url());
@@ -87,28 +92,63 @@ class Calendar
         if ($xml === false) {
             throw new RuntimeException('CalDAV: unreadable answer');
         }
-        $xml->registerXPathNamespace('c', 'urn:ietf:params:xml:ns:caldav');
+        $xml->registerXPathNamespace('d', 'DAV:');
         $events = [];
-        foreach ($xml->xpath('//c:calendar-data') ?: [] as $data) {
-            foreach (Reader::read((string) $data, Reader::OPTION_FORGIVING)->select('VEVENT') as $event) {
-                if (! isset($event->DTSTART) || (string) $event->STATUS === 'CANCELLED') {
-                    continue;
-                }
-                $zone = new \DateTimeZone(config('app.timezone'));
-                $begin = CarbonImmutable::instance($event->DTSTART->getDateTime($zone))->setTimezone($zone);
-                $allDay = ! $event->DTSTART->hasTime();
-                $finish = match (true) {
-                    isset($event->DTEND) => CarbonImmutable::instance($event->DTEND->getDateTime($zone))->setTimezone($zone),
-                    isset($event->DURATION) => $begin->add($event->DURATION->getDateInterval()),
-                    default => $allDay ? $begin->addDay() : $begin,
-                };
-                $events[] = ['uid' => (string) $event->UID, 'title' => (string) $event->SUMMARY, 'starts_at' => $begin,
-                    'ends_at' => $finish, 'all_day' => $allDay, 'address' => ((string) $event->LOCATION) ?: null];
+        $this->unreadable = 0;
+        foreach ($xml->xpath('//d:response') ?: [] as $item) {
+            $item->registerXPathNamespace('d', 'DAV:');
+            $item->registerXPathNamespace('c', 'urn:ietf:params:xml:ns:caldav');
+            $href = trim((string) ($item->xpath('d:href')[0] ?? ''));
+            if (str_ends_with($href, '/')) {
+                continue; // l'agenda lui-meme
             }
+            try {
+                array_push($events, ...$this->read((string) ($item->xpath('.//c:calendar-data')[0] ?? ''), $href, $from, $to));
+            } catch (Throwable $e) {
+                $this->unreadable++;
+                Log::warning('CalDAV: unreadable event', ['error' => $e->getMessage()]);
+            }
+        }
+        if ($this->unreadable && ! $events) {
+            throw new RuntimeException("CalDAV: $this->unreadable unreadable event(s)");
         }
         $ours = Appointment::whereIn('uid', array_column($events, 'uid'))->pluck('uid')->all();
 
         return array_values(array_filter($events, fn (array $event) => ! in_array($event['uid'], $ours, true)));
+    }
+
+    /** Un rendez-vous de l'agenda, avec ses repetitions entre les deux dates. */
+    private function read(string $ics, string $href, CarbonInterface $from, CarbonInterface $to): array
+    {
+        $zone = new \DateTimeZone(config('app.timezone'));
+        try {
+            $calendar = Reader::read(trim($ics), Reader::OPTION_FORGIVING);
+            $calendar->select('VEVENT') ?: throw new ParseException('No event');
+        } catch (ParseException $e) {
+            // Certains serveurs donnent un contenu vide ou coupe dans la liste : on relit le fichier seul.
+            $path = parse_url($href, PHP_URL_PATH) ?: throw $e;
+            $response = $this->http()->get(preg_replace('~^(https?://[^/]+).*$~', '$1', $this->url()).$path);
+            $this->check($response->status());
+            $calendar = Reader::read(trim($response->body()), Reader::OPTION_FORGIVING);
+        }
+
+        $events = [];
+        foreach ($calendar->expand($from, $to, $zone)->select('VEVENT') as $event) {
+            if (! isset($event->DTSTART) || (string) $event->STATUS === 'CANCELLED') {
+                continue;
+            }
+            $begin = CarbonImmutable::instance($event->DTSTART->getDateTime($zone))->setTimezone($zone);
+            $allDay = ! $event->DTSTART->hasTime();
+            $finish = match (true) {
+                isset($event->DTEND) => CarbonImmutable::instance($event->DTEND->getDateTime($zone))->setTimezone($zone),
+                isset($event->DURATION) => $begin->add($event->DURATION->getDateInterval()),
+                default => $allDay ? $begin->addDay() : $begin,
+            };
+            $events[] = ['uid' => (string) $event->UID, 'title' => (string) $event->SUMMARY, 'starts_at' => $begin,
+                'ends_at' => $finish, 'all_day' => $allDay, 'address' => ((string) $event->LOCATION) ?: null];
+        }
+
+        return $events;
     }
 
     private function http(): PendingRequest
