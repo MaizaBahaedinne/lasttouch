@@ -10,6 +10,7 @@
             <div class="max-w-md">
                 <img src="{{ asset('brand/logo-white.svg').'?v=5' }}" alt="{{ config('company.name') }}" width="256" height="72" class="-ms-2.5 h-18 w-auto" loading="lazy">
                 <p class="mt-4 text-lg">{{ __('site.intro') }}</p>
+                @include('site.partials.social')
             </div>
             <div class="flex flex-col items-start gap-5 lg:items-end">
                 <a href="tel:{{ config('company.phone') }}" aria-label="{{ __('site.call') }}: {{ config('company.phone_display') }}" class="text-3xl font-bold whitespace-nowrap underline-offset-8 hover:underline sm:text-4xl xl:text-5xl"><bdi dir="ltr">{{ config('company.phone_display') }}</bdi></a>

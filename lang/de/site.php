@@ -4,7 +4,7 @@ return [
     'title' => 'Installation und Wartung in den Emiraten, bis zum letzten Schliff',
     'intro' => 'Klimatechnik, Sanitär, Elektrik und Innenausbau aus einer Hand.',
     'whatsapp' => 'Per WhatsApp schreiben', 'call' => 'Anrufen',
-    'rights' => 'Alle Rechte vorbehalten.', 'made_by' => 'Mit Liebe gemacht von',
+    'rights' => 'Alle Rechte vorbehalten.', 'social' => 'Folgen Sie uns', 'made_by' => 'Mit Liebe gemacht von',
     'services_title' => 'Unsere Leistungen',
     'contact_title' => 'Kontakt',
     'address' => 'Büro S1-132, Dubai Investment Park First, Dubai',

@@ -4,7 +4,7 @@ return [
     'title' => 'Installation and maintenance across the UAE, down to the last touch',
     'intro' => 'Air conditioning, plumbing, electrical work and interior finishes, handled by one company.',
     'whatsapp' => 'Message us on WhatsApp', 'call' => 'Call us',
-    'rights' => 'All rights reserved.', 'made_by' => 'Made with love by',
+    'rights' => 'All rights reserved.', 'social' => 'Follow us', 'made_by' => 'Made with love by',
     'services_title' => 'What we do',
     'contact_title' => 'Contact',
     'address' => 'Office S1-132, Dubai Investment Park First, Dubai',

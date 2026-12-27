@@ -87,6 +87,16 @@ class SiteTest extends TestCase
             ->assertDontSee('googletagmanager');
     }
 
+    public function test_footer_shows_only_known_social_pages(): void
+    {
+        config(['company.profiles' => []]);
+        $this->get('/en')->assertDontSee('aria-label="Follow us"', false);
+
+        config(['company.profiles' => ['https://www.facebook.com/lasttouch', 'https://maps.app.goo.gl/abc', 'https://notfacebook.com/x']]);
+        $this->get('/en')->assertSee('href="https://www.facebook.com/lasttouch"', false)
+            ->assertSee('aria-label="Google Maps"', false)->assertDontSee('href="https://notfacebook.com/x"', false);
+    }
+
     public function test_every_page_has_its_own_title(): void
     {
         foreach (array_keys(config('company.locales')) as $locale) {

@@ -4,7 +4,7 @@ return [
     'title' => "Installation et maintenance partout aux Émirats, jusqu'à la dernière touche",
     'intro' => 'Climatisation, plomberie, électricité et finitions intérieures, confiées à une seule entreprise.',
     'whatsapp' => 'Écrire sur WhatsApp', 'call' => 'Appeler',
-    'rights' => 'Tous droits réservés.', 'made_by' => 'Fait avec amour par',
+    'rights' => 'Tous droits réservés.', 'social' => 'Suivez-nous', 'made_by' => 'Fait avec amour par',
     'services_title' => 'Nos services',
     'contact_title' => 'Contact',
     'address' => 'Bureau S1-132, Dubai Investment Park First, Dubaï',
