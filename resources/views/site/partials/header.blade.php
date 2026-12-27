@@ -5,10 +5,10 @@
     $locales = config('company.locales');
     $slug = fn (string $service) => str_replace('_', '-', $service);
 @endphp
-<header class="sticky top-0 z-30 border-b border-ink/10 bg-white">
+<header class="sticky top-0 z-30 border-b border-white/10 bg-night text-white">
     <div class="wrap relative flex h-20 items-center justify-between gap-6">
         <a href="{{ route('home') }}" class="-ms-2 shrink-0">
-            <img src="{{ asset('brand/logo.svg') }}" alt="{{ $locale === 'ar' ? 'اللمسة الأخيرة' : config('company.name') }}" width="199" height="56" class="h-12 w-auto sm:h-14">
+            <img src="{{ asset('brand/logo-white.svg') }}" alt="{{ $locale === 'ar' ? 'اللمسة الأخيرة' : config('company.name') }}" width="199" height="56" class="h-12 w-auto sm:h-14">
         </a>
 
         <nav class="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8" aria-label="{{ __('site.menu.open') }}">
@@ -49,11 +49,11 @@
                 {{ __('site.menu.open') }}
                 <svg viewBox="0 0 24 18" width="24" height="18" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M0 2h24M0 9h24M0 16h24"/></svg>
             </summary>
-            <nav class="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-ink/10 bg-white px-5 pt-2 pb-8 shadow-xl shadow-ink/15" aria-label="{{ __('site.menu.open') }}">
-                <details class="border-b border-ink/15">
+            <nav class="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-night px-5 pt-2 pb-8 shadow-2xl shadow-black/50" aria-label="{{ __('site.menu.open') }}">
+                <details class="border-b border-white/15">
                     <summary class="flex items-center justify-between py-4 text-lg font-semibold">{{ __('site.menu.services') }}<span class="chevron me-1"></span></summary>
                     @foreach (config('company.service_groups') as $group => $services)
-                        <p class="mt-1 font-semibold text-copper">{{ __("site.groups.$group") }}</p>
+                        <p class="mt-1 font-semibold text-glow">{{ __("site.groups.$group") }}</p>
                         <ul class="pb-3">
                             @foreach ($services as $service)
                                 <li><a href="{{ route('service', $slug($service)) }}" class="block py-2.5">{{ __("site.services.$service") }}</a></li>
@@ -62,7 +62,7 @@
                     @endforeach
                 </details>
                 @foreach ($links as $link)
-                    <a href="{{ route($link) }}" class="block border-b border-ink/15 py-4 text-lg font-semibold aria-current:text-copper" @if ($current === $link) aria-current="page" @endif>{{ __("site.menu.$link") }}</a>
+                    <a href="{{ route($link) }}" class="block border-b border-white/15 py-4 text-lg font-semibold aria-current:text-glow" @if ($current === $link) aria-current="page" @endif>{{ __("site.menu.$link") }}</a>
                 @endforeach
                 <a href="{{ route('contact') }}#quote" class="btn btn-main mt-6 block">{{ __('site.menu.quote') }}</a>
                 <ul class="mt-5 grid grid-cols-4 text-center text-sm">

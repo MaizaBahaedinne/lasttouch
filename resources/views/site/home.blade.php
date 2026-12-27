@@ -4,70 +4,63 @@
 @section('description', __('site.intro'))
 
 @section('content')
-    <section class="on-dark relative overflow-hidden bg-ink text-white">
-        <div class="wrap">
-            <div class="py-14 md:flex md:min-h-[38rem] md:w-1/2 md:flex-col md:justify-center md:pe-10">
-                <h1 class="h1">{{ __('site.title') }}</h1>
-                <p class="mt-5 max-w-prose text-lg">{{ __('site.intro') }}</p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="#quote" class="btn btn-main">{{ __('site.menu.quote') }}</a>
-                    <a href="https://wa.me/{{ ltrim(config('company.phone'), '+') }}" class="btn btn-line">WhatsApp</a>
+    @php($slug = fn (string $key) => str_replace('_', '-', $key))
+
+    <section class="relative overflow-hidden lg:min-h-[min(calc(100svh-5rem),54rem)]">
+        <div class="wrap relative z-10 lg:pointer-events-none lg:flex lg:min-h-[inherit] lg:items-center">
+            <div class="py-12 lg:w-[45%] lg:pe-10">
+                <h1 class="h1">@foreach (explode(' ', __('site.title')) as $word)<span class="word inline-block" style="--i:{{ $loop->index }}">{{ $word }}</span> @endforeach</h1>
+                <div class="after-words lg:pointer-events-auto">
+                    <p class="mt-6 max-w-prose text-lg">{{ __('site.intro') }}</p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#quote" class="btn btn-main">{{ __('site.menu.quote') }}</a>
+                        <a href="https://wa.me/{{ ltrim(config('company.phone'), '+') }}" class="btn btn-line">WhatsApp</a>
+                    </div>
                 </div>
             </div>
         </div>
-        {{-- Coupe de mur : reseaux, platre, puis carrelage pose sauf le dernier carreau --}}
-        <svg viewBox="640 0 800 620" preserveAspectRatio="xMinYMid slice" role="img" aria-label="{{ __('site.illustration') }}" class="h-72 w-full md:absolute md:inset-y-0 md:end-0 md:h-full md:w-1/2 rtl:-scale-x-100">
-            <g fill="none" stroke-linejoin="round">
-                <path d="M720 0V160q0 40 40 40H1100M690 620V480q0-40 40-40H1100" stroke="#7d3519" stroke-width="30"/>
-                <path d="M714 0V160q0 46 46 46M684 620V480q0-46 46-46H1100M760 194H1100" stroke="#d9784d" stroke-width="8"/>
-                <path d="M820 0V100H1100M740 320H1100M860 620V530H1100" stroke="#6f8f8b" stroke-width="10"/>
-            </g>
-            <g fill="#d9784d"><rect x="694" y="80" width="52" height="28"/><rect x="820" y="414" width="28" height="52"/><rect x="840" y="174" width="28" height="52"/></g>
-            <rect x="780" y="290" width="76" height="60" fill="#e9ece8"/><circle cx="804" cy="320" r="6" fill="#10312f"/><circle cx="832" cy="320" r="6" fill="#10312f"/>
-            <path d="M930 0L890 100L965 200L905 320L985 420L925 520L970 620H1440V0Z" fill="#0a2220"/>
-            <path d="M948 0L908 100L983 200L923 320L1003 420L943 520L988 620H1440V0Z" fill="#cfd5cf"/>
-            <g fill="#fff">
-                @foreach (range(0, 4) as $r)
-                    @foreach (range(0, 3) as $c)
-                        @continue($r === 3 && $c === 0)
-                        <rect x="{{ 1016 + $c * 126 }}" y="{{ $r * 126 - 2 }}" width="119" height="119"/>
-                    @endforeach
-                @endforeach
-            </g>
-            <g transform="rotate(-9 1060 430)"><rect x="1002" y="386" width="119" height="119" fill="#8f9a93"/><rect x="990" y="370" width="119" height="119" fill="#b4552d"/><path d="M990 370h119l-119 119z" fill="#c96a40"/></g>
-        </svg>
-    </section>
-
-    <section class="on-dark bg-night text-white">
-        <div class="wrap pt-16 pb-36 lg:pt-20">
-            <h2 class="h2">{{ __('site.home.behind') }}</h2>
-            <ul class="pipe">
-                @foreach (config('company.service_groups.behind') as $service)
-                    <li class="grid gap-x-10 gap-y-1 py-6 md:grid-cols-2">
-                        <h3 class="text-xl font-bold"><a class="underline-offset-4 hover:underline" href="{{ route('service', str_replace('_', '-', $service)) }}">{{ __("site.services.$service") }}</a></h3>
-                        <p>{{ __("site.desc.$service") }}</p>
-                    </li>
-                @endforeach
-            </ul>
+        <div class="relative h-[28rem] lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[54%]">
+            @if ($projects->isNotEmpty())
+                <img src="{{ $projects->first()->photoUrl() }}" alt="{{ $projects->first()->localTitle() }}" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover">
+            @endif
+            <canvas data-wall hidden class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+            <p class="pointer-events-none absolute end-0 bottom-0 hidden bg-night px-5 py-3 text-sm pointer-fine:lg:block">{{ __('site.motion.hint') }}</p>
         </div>
     </section>
 
-    <section class="broken relative -mt-[70px] bg-plaster">
-        <div class="wrap pt-32 pb-16 lg:pb-20">
-            <h2 class="h2">{{ __('site.home.seen') }}</h2>
-            <ul class="mt-10 grid gap-2 bg-[#bcc4bd] p-2 sm:grid-cols-2 lg:grid-cols-3">
+    <section class="wrap py-20 lg:py-28">
+        <h2 class="h2" data-reveal="title">{{ __('site.home.behind') }}</h2>
+        <ul class="stack mt-12 space-y-6">
+            @foreach (config('company.service_groups.behind') as $service)
+                <li style="--i:{{ $loop->index }}">
+                    <a href="{{ route('service', $slug($service)) }}" class="group grid overflow-hidden rounded-tr-tile border border-white/10 md:min-h-[24rem] md:grid-cols-2 {{ $loop->even ? 'bg-[#16403c]' : 'bg-ink' }}">
+                        <div class="flex flex-col justify-center p-7 md:p-12">
+                            <h3 class="text-2xl font-bold text-balance underline-offset-8 group-hover:underline lg:text-4xl lg:leading-tight">{{ __("site.services.$service") }}</h3>
+                            <p class="mt-4 max-w-md text-lg">{{ __("site.desc.$service") }}</p>
+                        </div>
+                        <div class="h-52 overflow-hidden bg-night/60 sm:h-72 md:h-auto">@include("site.motion.$service")</div>
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    </section>
+
+    <section class="on-light bg-plaster text-ink">
+        <div class="wrap py-20 lg:py-28">
+            <h2 class="h2" data-reveal="title">{{ __('site.home.seen') }}</h2>
+            <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
                 @foreach (config('company.service_groups.finish') as $service)
-                    <li class="flex">
-                        <a href="{{ route('service', str_replace('_', '-', $service)) }}" class="group flex min-h-44 flex-1 flex-col justify-between gap-5 bg-white p-6">
-                            <h3 class="text-xl font-bold underline-offset-4 group-hover:underline">{{ __("site.services.$service") }}</h3>
-                            <p>{{ __("site.desc.$service") }}</p>
+                    <li class="{{ $loop->index < 2 ? 'lg:col-span-3' : 'lg:col-span-2' }}" data-reveal="tile">
+                        <a href="{{ route('service', $slug($service)) }}" class="group flex h-full flex-col overflow-hidden rounded-tr-tile bg-ink text-white transition-colors duration-500 hover:bg-copper">
+                            <div class="{{ $loop->index < 2 ? 'h-56 lg:h-80' : 'h-56' }} overflow-hidden bg-night p-4">@include("site.motion.$service")</div>
+                            <div class="p-6"><h3 class="text-xl font-bold">{{ __("site.services.$service") }}</h3><p class="mt-2">{{ __("site.desc.$service") }}</p></div>
                         </a>
                     </li>
                 @endforeach
-                <li class="flex lg:translate-x-2 lg:-translate-y-1.5 lg:-rotate-3">
-                    <a href="#quote" class="flex min-h-44 flex-1 flex-col justify-between gap-5 bg-copper p-6 text-white hover:bg-ink lg:shadow-[-10px_12px_0_#8f9a93]">
-                        <h3 class="text-xl font-bold">{{ __('site.home.many') }}</h3>
-                        <p class="font-semibold underline underline-offset-4">{{ __('site.home.many_link') }}</p>
+                <li class="sm:col-span-1 lg:col-span-6" data-reveal="tile">
+                    <a href="#quote" class="flex h-full flex-col justify-between gap-4 rounded-tr-tile bg-copper p-7 text-white transition-colors duration-500 hover:bg-ink lg:flex-row lg:items-center lg:p-10">
+                        <span class="text-2xl font-bold lg:text-3xl">{{ __('site.home.many') }}</span>
+                        <span class="text-lg font-semibold underline underline-offset-8">{{ __('site.home.many_link') }}</span>
                     </a>
                 </li>
             </ul>
@@ -75,27 +68,34 @@
     </section>
 
     @if ($projects->isNotEmpty())
-        <section class="wrap py-16 lg:py-20">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <h2 class="h2">{{ __('site.home.work') }}</h2>
-                <a href="{{ route('projects') }}" class="font-semibold underline underline-offset-4 hover:text-copper">{{ __('site.home.work_link') }}</a>
-            </div>
-            <div class="mt-8 grid grid-cols-2 gap-2 lg:h-[46rem] lg:grid-cols-4 lg:grid-rows-2">
-                @foreach ($projects as $project)
-                    @include('site.partials.photo', ['class' => $loop->first ? 'aspect-[3/4] col-span-2 lg:row-span-2 lg:aspect-auto' : 'aspect-[3/4] lg:aspect-auto'])
-                @endforeach
+        <section data-gallery>
+            <div class="stage py-16 lg:py-0">
+                <div class="wrap mb-8 flex flex-wrap items-end justify-between gap-4">
+                    <h2 class="h2" data-reveal="title">{{ __('site.home.work') }}</h2>
+                    <a href="{{ route('projects') }}" class="font-semibold underline underline-offset-8 hover:text-glow">{{ __('site.home.work_link') }}</a>
+                </div>
+                <div class="rail">
+                    @foreach ($projects as $project)
+                        @include('site.partials.photo', ['class' => 'h-[26rem] shrink-0 snap-center lg:h-[64svh] '.($loop->odd ? 'w-[78vw] sm:w-[26rem] lg:w-[34rem]' : 'w-[70vw] sm:w-80 lg:w-[25rem]')])
+                    @endforeach
+                </div>
             </div>
         </section>
     @endif
 
-    <section class="bg-plaster">
-        <div class="wrap py-16 lg:py-20">
-            <h2 class="h2">{{ __('site.home.steps') }}</h2>
-            <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach (__('site.steps') as [$title, $text])
-                    <li class="border-t-4 border-copper pt-5"><h3 class="text-lg font-bold">{{ $title }}</h3><p class="mt-2">{{ $text }}</p></li>
-                @endforeach
-            </ol>
+    <section class="on-light bg-plaster text-ink">
+        <div class="wrap py-20 lg:py-28">
+            <h2 class="h2" data-reveal="title">{{ __('site.home.steps') }}</h2>
+            <div data-steps class="relative mt-14">
+                <div class="absolute inset-y-0 start-0 w-1 bg-ink/15 lg:inset-x-0 lg:bottom-auto lg:h-1 lg:w-auto">
+                    <div class="h-full w-full origin-top scale-y-(--done) bg-copper lg:origin-left lg:scale-x-(--done) lg:scale-y-100 rtl:lg:origin-right"></div>
+                </div>
+                <ol class="grid gap-10 ps-8 lg:grid-cols-4 lg:ps-0 lg:pt-8">
+                    @foreach (__('site.steps') as [$title, $text])
+                        <li><span class="text-5xl font-bold text-copper">{{ $loop->iteration }}</span><h3 class="mt-3 text-xl font-bold">{{ $title }}</h3><p class="mt-2">{{ $text }}</p></li>
+                    @endforeach
+                </ol>
+            </div>
         </div>
     </section>
 

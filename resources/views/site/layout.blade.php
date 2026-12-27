@@ -21,12 +21,22 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
     <link rel="icon" href="{{ asset('brand/icon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('brand/icon.png') }}">
+    <script>if (localStorage.motion === 'on' || (localStorage.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('motion')</script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white font-sans text-ink antialiased">
+<body class="overflow-x-clip bg-night font-sans text-white antialiased">
     @include('site.partials.header')
     <main>@yield('content')</main>
     @include('site.partials.footer')
+    <dialog class="viewer" aria-label="{{ __('site.menu.projects') }}">
+        <img alt="" class="max-h-[78svh] max-w-[92vw] rounded-tr-tile object-contain">
+        <p class="mt-4 text-center font-semibold" aria-live="polite"></p>
+        <div class="mt-4 flex justify-center gap-3">
+            <button type="button" data-previous class="btn btn-line px-5 py-2.5" aria-label="{{ __('site.motion.previous') }}"><span class="inline-block rtl:-scale-x-100">&larr;</span></button>
+            <button type="button" data-close class="btn btn-main px-5 py-2.5">{{ __('site.motion.close') }}</button>
+            <button type="button" data-next class="btn btn-line px-5 py-2.5" aria-label="{{ __('site.motion.next') }}"><span class="inline-block rtl:-scale-x-100">&rarr;</span></button>
+        </div>
+    </dialog>
 </body>
 </html>

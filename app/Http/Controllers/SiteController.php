@@ -13,7 +13,7 @@ class SiteController extends Controller
 {
     public function home(): View
     {
-        return view('site.home', ['projects' => Project::published()->limit(5)->get()]);
+        return view('site.home', ['projects' => Project::published()->limit(8)->get()]);
     }
 
     public function service(string $locale, string $service): View

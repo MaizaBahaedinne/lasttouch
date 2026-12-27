@@ -111,4 +111,12 @@ return [
         'ceilings' => ['Gipskartondecken, gerade oder geschwungen', 'Deckenfelder und indirektes Licht', 'Leichte Trennwände', 'Nischen und TV-Wände'],
         'plaster' => ['Putz an Wänden und Decken', 'Gesimse und Stuckleisten', 'Kuppeln, Bögen und Reliefmuster', 'Risse und Ausbesserungen'],
     ],
+    'motion' => [
+        'pause' => 'Animationen anhalten',
+        'play' => 'Animationen abspielen',
+        'close' => 'Schließen',
+        'previous' => 'Vorheriges Foto',
+        'next' => 'Nächstes Foto',
+        'hint' => 'Fahren Sie über die Wand und sehen Sie dahinter',
+    ],
 ];

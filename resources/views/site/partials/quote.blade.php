@@ -1,12 +1,12 @@
-<section id="quote" class="on-dark bg-ink text-white">
+<section id="quote" class="bg-moss text-white">
     <div class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_1.4fr] lg:py-20">
         <div>
-            <h2 class="h2">{{ __('site.form.title') }}</h2>
+            <h2 class="h2" data-reveal="title">{{ __('site.form.title') }}</h2>
             <p class="mt-4 mb-8 text-lg">{{ __('site.form.text') }}</p>
             @include('site.partials.address')
         </div>
         @if (session('sent'))
-            <div role="status" class="self-start bg-white p-8 text-ink">
+            <div role="status" class="on-light self-start rounded-tr-tile bg-white p-8 text-ink">
                 <p class="text-xl font-bold">{{ __('site.form.sent_title') }}</p>
                 <p class="mt-2">{{ __('site.form.sent') }}</p>
                 <a class="btn btn-line mt-6" href="https://wa.me/{{ ltrim(config('company.phone'), '+') }}">{{ __('site.whatsapp') }}</a>
@@ -43,7 +43,7 @@
                 </div>
                 <div class="order-3 sm:col-span-2">
                     <label for="photos" class="mb-2 block font-semibold">{{ __('site.form.photos') }}</label>
-                    <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple class="field file:me-4 file:border-0 file:bg-plaster file:px-4 file:py-2 file:font-semibold file:text-ink" {{ $attrs('photos') }}>
+                    <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple class="field file:me-4 file:border-0 file:bg-white file:px-4 file:py-2 file:font-semibold file:text-ink" {{ $attrs('photos') }}>
                     @include('site.partials.error', ['f' => 'photos'])
                 </div>
                 <div class="hidden" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>

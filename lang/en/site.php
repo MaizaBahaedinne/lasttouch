@@ -111,4 +111,12 @@ return [
         'ceilings' => ['Plasterboard ceilings, flat or curved', 'Coffers and indirect lighting', 'Light partitions', 'Niches and TV walls'],
         'plaster' => ['Wall and ceiling plaster', 'Cornices and mouldings', 'Domes, arches and relief patterns', 'Cracks and repairs'],
     ],
+    'motion' => [
+        'pause' => 'Pause animations',
+        'play' => 'Play animations',
+        'close' => 'Close',
+        'previous' => 'Previous photo',
+        'next' => 'Next photo',
+        'hint' => 'Move over the wall to see what is behind it',
+    ],
 ];

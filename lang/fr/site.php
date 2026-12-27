@@ -111,4 +111,12 @@ return [
         'ceilings' => ['Plafonds en plaques de plâtre, droits ou courbes', 'Caissons et éclairage indirect', 'Cloisons légères', 'Niches et murs TV'],
         'plaster' => ['Plâtre des murs et plafonds', 'Corniches et moulures', 'Coupoles, arcs et motifs en relief', 'Fissures et reprises'],
     ],
+    'motion' => [
+        'pause' => 'Arrêter les animations',
+        'play' => 'Relancer les animations',
+        'close' => 'Fermer',
+        'previous' => 'Photo précédente',
+        'next' => 'Photo suivante',
+        'hint' => 'Passez sur le mur pour voir ce qui se cache derrière',
+    ],
 ];

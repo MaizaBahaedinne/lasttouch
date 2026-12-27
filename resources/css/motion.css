@@ -1,0 +1,50 @@
+/* Illustrations animees : en marche seulement quand elles sont a l'ecran (.run).
+   L'image de depart (0 %) est toujours complete, pour les visiteurs sans animation. */
+.mg { overflow: visible; }
+.mg [class*='mg-'] { transform-box: fill-box; transform-origin: center; animation-play-state: paused !important; }
+.mg.run [class*='mg-'] { animation-play-state: running !important; }
+
+.mg-flow { animation: mg-flow 2s linear infinite; }
+.mg-fast { animation-duration: 1.6s; }
+.mg-turn { animation: mg-turn var(--d, 12s) linear infinite; }
+.mg-quick { animation-duration: 2.4s; }
+.mg-back { animation-direction: reverse; }
+.mg-drop { animation: mg-drop 1.8s cubic-bezier(.6, 0, 1, .6) infinite; }
+.mg-light { animation: mg-light 4.5s ease-in-out calc(var(--i) * .5s) infinite; }
+.mg-lay { animation: mg-lay 7s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .11s) infinite; }
+.mg-last { animation: mg-last 7s cubic-bezier(.3, 0, .2, 1) .5s infinite; }
+.mg-slide { animation: mg-slide 7s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .14s) infinite; }
+.mg-unroll { animation: mg-unroll 7s ease-in-out infinite; }
+.mg-lower { animation: mg-lower 7s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .22s) infinite; }
+.mg .mg-spread { transform-origin: left; animation: mg-spread 7s ease-in-out infinite; }
+.mg-trowel { animation: mg-trowel 7s ease-in-out infinite; }
+
+@keyframes mg-flow { to { stroke-dashoffset: -120; } }
+@keyframes mg-turn { to { transform: rotate(1turn); } }
+@keyframes mg-drop { 0%, 20% { transform: none; opacity: 1; } 90%, 100% { transform: translateY(190px); opacity: 0; } }
+@keyframes mg-light { 0%, 55%, 100% { opacity: 1; } 75% { opacity: .15; } }
+@keyframes mg-lay { 0%, 62% { transform: none; opacity: 1; } 70%, 74% { transform: scale(.3); opacity: 0; } 84%, 100% { transform: none; opacity: 1; } }
+@keyframes mg-last { 0%, 58% { transform: none; opacity: 1; } 64%, 82% { transform: translate(18px, -46px) rotate(24deg) scale(1.35); opacity: 0; } 86% { opacity: 1; } 93%, 100% { transform: none; opacity: 1; } }
+@keyframes mg-slide { 0%, 62% { transform: none; } 72%, 73% { transform: translateX(-115%); } 88%, 100% { transform: none; } }
+@keyframes mg-unroll { 0%, 60% { transform: none; } 70%, 72% { transform: translateY(-285px); } 94%, 100% { transform: none; } }
+@keyframes mg-lower { 0%, 62% { transform: none; opacity: 1; } 71%, 73% { transform: translateY(-46px) scale(.92); opacity: 0; } 85%, 100% { transform: none; opacity: 1; } }
+@keyframes mg-spread { 0%, 55% { transform: none; } 68%, 72% { transform: scaleX(.04); } 92%, 100% { transform: none; } }
+@keyframes mg-trowel { 0%, 55% { transform: none; } 68%, 72% { transform: translateX(-288px); } 92%, 100% { transform: none; } }
+
+/* Entrees au defilement : actives seulement si le script tourne (.motion sur <html>). */
+.live.motion [data-reveal] { transition: transform .9s cubic-bezier(.16, 1, .3, 1), clip-path 1.1s cubic-bezier(.7, 0, .15, 1); }
+.live.motion [data-reveal='title']:not(.in) { clip-path: inset(0 0 100% 0); transform: translateY(1.2rem); }
+.live.motion [data-reveal='title'] { clip-path: inset(-.2em -.2em -.3em -.2em); }
+.live.motion [data-reveal='tile'] { clip-path: inset(0 0 0 0); }
+.live.motion [data-reveal='tile']:not(.in) { clip-path: inset(100% 0 0 0); }
+
+.motion .word { animation: word .9s cubic-bezier(.16, 1, .3, 1) calc(.15s + var(--i) * .07s) backwards; }
+@keyframes word { from { opacity: 0; transform: translateY(.7em) rotate(4deg); } }
+.motion .after-words { animation: word .9s cubic-bezier(.16, 1, .3, 1) .8s backwards; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    header details[open] > :not(summary) { animation: drop .3s cubic-bezier(.16, 1, .3, 1); }
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+@keyframes drop { from { opacity: 0; translate: 0 -.6rem; } }

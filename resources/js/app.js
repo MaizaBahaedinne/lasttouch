@@ -1,3 +1,6 @@
+import './motion';
+import './viewer';
+
 // Menus : un seul ouvert a la fois, fermeture au clic exterieur ou avec Echap.
 const menus = [...document.querySelectorAll('header details')];
 
