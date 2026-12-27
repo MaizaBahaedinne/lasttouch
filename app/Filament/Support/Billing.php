@@ -26,7 +26,7 @@ class Billing
 {
     public static function clientSelect(): Select
     {
-        return Select::make('client_id')->label(__('crm.client'))->relationship('client', 'name')
+        return Select::make('client_id')->label(ucfirst(__('crm.client')))->relationship('client', 'name')
             ->searchable(['name', 'phone', 'contact'])->preload();
     }
 

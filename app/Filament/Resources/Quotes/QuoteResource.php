@@ -75,7 +75,7 @@ class QuoteResource extends Resource
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('number')->label(__('crm.number'))->searchable()->sortable(),
-                TextColumn::make('client.name')->label(__('crm.client'))->searchable()->description(fn (Quote $record) => $record->title),
+                TextColumn::make('client.name')->label(ucfirst(__('crm.client')))->searchable()->description(fn (Quote $record) => $record->title),
                 TextColumn::make('valid_until')->label(__('crm.valid_until'))->date('d/m/Y')->sortable()
                     ->color(fn (Quote $record) => $record->isEditable() && $record->valid_until->lt(today()) ? 'danger' : null),
                 TextColumn::make('total')->label(__('crm.total'))->money('AED')->sortable(),

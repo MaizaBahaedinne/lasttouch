@@ -44,8 +44,16 @@ Dans *PHP > Edit PHP Configs* : `upload_max_filesize = 16M` et `post_max_size = 
     CACHE_STORE=database
     QUEUE_CONNECTION=sync
     FILESYSTEM_DISK=local
-    MAIL_MAILER=log
-    COMPANY_EMAIL=info@lasttouch.ae
+    COMPANY_EMAIL=contact@lasttouch.ae
+    MAIL_MAILER=smtp
+    MAIL_SCHEME=smtps
+    MAIL_HOST=mail.lasttouch.ae
+    MAIL_PORT=465
+    MAIL_USERNAME=contact@lasttouch.ae
+    MAIL_PASSWORD='mot_de_passe_de_la_boite'
+    MAIL_FROM_ADDRESS=contact@lasttouch.ae
+    MAIL_FROM_NAME="Last Touch"
+    CALDAV_URL=https://mail.lasttouch.ae:2080/calendars/contact@lasttouch.ae/calendar
 
 `APP_KEY` reste vide : le script le remplit. Ne plus le changer ensuite.
 
@@ -63,6 +71,14 @@ Noter le mot de passe administrateur affiche a la fin.
     for u in /en /admin/login /.env /.git/HEAD; do curl -s -o /dev/null -w "$u %{http_code}\n" https://lasttouch.ae$u; done
 
 Attendu : 200, 200, puis 403 ou 404 pour les deux derniers.
+
+## Mail et agenda
+
+    cd /home/lasttouch.ae/public_html
+    runuser -u "$(stat -c %U .)" -- /usr/local/lsws/lsphp85/bin/php artisan lasttouch:check
+
+Attendu : `E-mail : OK` et `Agenda : OK`. Une attente puis une erreur de connexion veut
+dire que le pare-feu du VPS bloque les ports sortants 465 (mail) ou 2080 (agenda).
 
 ## Mettre a jour
 

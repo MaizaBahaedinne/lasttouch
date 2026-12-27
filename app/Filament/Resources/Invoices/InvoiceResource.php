@@ -78,7 +78,7 @@ class InvoiceResource extends Resource
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('number')->label(__('crm.number'))->searchable()->sortable()->placeholder(__('crm.no_number')),
-                TextColumn::make('client.name')->label(__('crm.client'))->searchable()->description(fn (Invoice $record) => $record->title),
+                TextColumn::make('client.name')->label(ucfirst(__('crm.client')))->searchable()->description(fn (Invoice $record) => $record->title),
                 TextColumn::make('due_on')->label(__('crm.due_on'))->date('d/m/Y')->sortable()
                     ->color(fn (Invoice $record) => $record->isOverdue() ? 'danger' : null)
                     ->description(fn (Invoice $record) => $record->isOverdue() ? __('crm.overdue') : null),
@@ -91,7 +91,6 @@ class InvoiceResource extends Resource
                 Filter::make('overdue')->label(__('crm.overdue'))->query(fn (Builder $query) => $query->overdue()),
             ])
             ->recordActions([
-                Billing::pdf(),
                 Action::make('issue')->label(__('crm.issue'))->icon(Heroicon::OutlinedCheckBadge)->color('success')
                     ->visible(fn (Invoice $record) => $record->isEditable())
                     ->requiresConfirmation()->modalDescription(__('crm.issue_hint'))
@@ -117,6 +116,7 @@ class InvoiceResource extends Resource
                         Notification::make()->success()->title(__('crm.saved'))->send();
                     }),
                 ActionGroup::make([
+                    Billing::pdf(),
                     Billing::whatsapp(),
                     Billing::email(),
                     Action::make('cancel')->label(__('crm.cancel_invoice'))->icon(Heroicon::OutlinedNoSymbol)->color('danger')

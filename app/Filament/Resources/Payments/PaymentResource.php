@@ -43,8 +43,8 @@ class PaymentResource extends Resource
             ->defaultSort('paid_on', 'desc')
             ->columns([
                 TextColumn::make('paid_on')->label(__('crm.date'))->date('d/m/Y')->sortable(),
-                TextColumn::make('invoice.number')->label(__('crm.invoice'))->searchable(),
-                TextColumn::make('invoice.client.name')->label(__('crm.client'))->searchable(),
+                TextColumn::make('invoice.number')->label(ucfirst(__('crm.invoice')))->searchable(),
+                TextColumn::make('invoice.client.name')->label(ucfirst(__('crm.client')))->searchable(),
                 TextColumn::make('method')->label(__('crm.method'))->badge(),
                 TextColumn::make('reference')->label(__('crm.reference'))->searchable()->toggleable(),
                 TextColumn::make('user.name')->label(__('crm.entered_by'))->toggleable(isToggledHiddenByDefault: true),
