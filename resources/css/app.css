@@ -26,7 +26,7 @@
 
 @layer components {
     .wrap { @apply mx-auto w-full max-w-7xl px-5 lg:px-8; }
-    .h1 { @apply text-4xl leading-[1.15] font-bold text-balance sm:text-5xl xl:text-6xl xl:leading-[1.12]; }
+    .h1 { @apply text-[clamp(1.6rem,8.4vw,2.25rem)] leading-[1.15] font-bold text-balance sm:text-5xl xl:text-6xl xl:leading-[1.12]; }
     .h2 { @apply text-3xl leading-tight font-bold text-balance lg:text-5xl lg:leading-tight; }
     /* Les lettres arabes montent et descendent plus que les latines */
     [dir='rtl'] :is(.h1, .h2) { line-height: 1.4; }

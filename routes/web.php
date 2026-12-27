@@ -6,7 +6,7 @@ use App\Http\Middleware\SetSiteLocale;
 use Illuminate\Support\Facades\Route;
 
 // L'anglais est la langue de base ; les visiteurs changent de langue dans le menu.
-Route::redirect('/', '/en');
+Route::permanentRedirect('/', '/en');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
 
 // PDF d'un devis ou d'une facture : lien signe, valable un temps limite.
@@ -24,6 +24,7 @@ Route::prefix('{locale}')
         Route::view('/about', 'site.about')->name('about');
         // Pour l'equipe et les imprimeurs : hors menu, hors sitemap, lien dans /admin.
         Route::view('/brand', 'site.brand')->name('brand');
+        Route::view('/privacy', 'site.privacy')->name('privacy');
         Route::view('/contact', 'site.contact')->name('contact');
         Route::post('/contact', [SiteController::class, 'quote'])->name('quote')->middleware('throttle:6,1');
     });

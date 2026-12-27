@@ -63,8 +63,9 @@
             </div>
         </div>
 
-        <div class="flex flex-col gap-2 border-t border-ivory/20 py-6 text-sm sm:flex-row sm:justify-between">
+        <div class="flex flex-col gap-2 border-t border-ivory/20 py-6 text-sm sm:flex-row sm:flex-wrap sm:justify-between">
             <p>&copy; <bdi>{{ date('Y') }}</bdi> {{ $name }}. {{ __('site.rights') }}</p>
+            <p class="flex flex-wrap gap-x-5"><a href="{{ route('privacy') }}" class="underline-offset-4 hover:underline">{{ __('seo.privacy') }}</a>@if (config('services.google.analytics'))<button type="button" data-cookies class="cursor-pointer underline-offset-4 hover:underline">{{ __('seo.cookies') }}</button>@endif</p>
             <p>{{ __('site.made_by') }} <a href="https://persomy.com" target="_blank" rel="noopener" class="font-bold underline-offset-4 hover:underline"><bdi>Persomy.com</bdi></a> <span class="text-accent" aria-hidden="true">&#9829;&#xFE0E;</span></p>
         </div>
     </div>

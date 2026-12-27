@@ -1,11 +1,21 @@
 {!! '<?xml version="1.0" encoding="UTF-8"?>' !!}
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-@foreach (array_keys(config('company.locales')) as $locale)
-@foreach (['home', 'projects', 'about', 'contact'] as $page)
-    <url><loc>{{ route($page, ['locale' => $locale]) }}</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+@php
+    $locales = array_keys(config('company.locales'));
+    $pages = [
+        ...array_map(fn ($page) => [$page, []], ['home', 'projects', 'about', 'contact', 'privacy']),
+        ...array_map(fn ($service) => ['service', ['service' => str_replace('_', '-', $service)]], config('company.services')),
+    ];
+@endphp
+@foreach ($locales as $locale)
+@foreach ($pages as [$name, $parameters])
+    <url>
+        <loc>{{ route($name, [...$parameters, 'locale' => $locale]) }}</loc>
+@foreach ($locales as $other)
+        <xhtml:link rel="alternate" hreflang="{{ $other }}" href="{{ route($name, [...$parameters, 'locale' => $other]) }}"/>
 @endforeach
-@foreach (config('company.services') as $service)
-    <url><loc>{{ route('service', ['locale' => $locale, 'service' => str_replace('_', '-', $service)]) }}</loc></url>
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ route($name, [...$parameters, 'locale' => 'en']) }}"/>
+    </url>
 @endforeach
 @endforeach
 </urlset>

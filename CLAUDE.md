@@ -14,5 +14,6 @@ Site vitrine (en, ar RTL, fr, de) et gestion interne (`/admin`) dans une seule a
 - CRM dans `/admin` : demandes, clients, devis, factures, paiements, planning. Textes : `lang/*/crm.php` (ecrans) et `lang/*/document.php` (PDF, messages aux clients).
 - Factures : brouillon modifiable, puis `Invoice::issue()` donne le numero et fige tout. Montants calcules en centimes dans `Billable`. TVA 5 % seulement si le TRN est rempli (Reglages de facturation).
 - Agenda : `Support/Calendar` (CalDAV cPanel) ecrit les rendez-vous du site et lit les autres. PDF : `Support/Pdf` (mPDF, polices dans `resources/fonts`), liens signes `/documents/...`.
+- SEO : `Support/Seo` (titres, schema.org), textes et questions dans `lang/*/seo.php`, images de partage `public/brand/og-*.png`. Google Analytics (`GOOGLE_ANALYTICS_ID`) ne se charge qu'apres accord. Ne jamais inventer d'avis, de prix ou de delai.
 - Serveur : CyberPanel, guide `deploy/CYBERPANEL.md`. `public/build` est dans Git : lancer `npm run build` avant chaque push.
 - Ne jamais copier la licence ou le contrat (passeport, signature) dans ce dossier.

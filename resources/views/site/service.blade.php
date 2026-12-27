@@ -6,8 +6,9 @@
 @section('content')
     <section class="wrap grid items-center gap-10 py-14 lg:min-h-[34rem] lg:grid-cols-2 lg:py-20">
         <div>
+            <nav class="mb-5 text-sm" aria-label="{{ __('seo.home') }}"><a href="{{ route('home') }}" class="underline underline-offset-4">{{ __('seo.home') }}</a> <span aria-hidden="true">/</span> {{ __("site.services.$service") }}</nav>
             <h1 class="h1">@foreach (explode(' ', __("site.services.$service")) as $word)<span class="word inline-block" style="--i:{{ $loop->index }}">{{ $word }}</span> @endforeach</h1>
-            <p class="mt-6 max-w-prose text-lg">{{ __("site.desc.$service") }}</p>
+            <p class="mt-6 max-w-prose text-lg">{{ __("seo.detail.$service") }}</p>
             <a href="#quote" class="btn btn-main mt-8">{{ __('site.menu.quote') }}</a>
         </div>
         <div class="aspect-[4/3] overflow-hidden rounded-tr-tile bg-main p-4">@include("site.motion.$service")</div>
@@ -34,6 +35,8 @@
             </div>
         </section>
     @endif
+
+    @include('site.partials.questions')
 
     @include('site.partials.quote')
 

@@ -1,0 +1,100 @@
+<?php
+
+/* Titres et descriptions pour Google, questions-reponses et page de confidentialite. */
+return [
+    'faq' => 'Fragen und Antworten',
+    'home' => 'Startseite',
+    'privacy' => 'Datenschutz',
+    'cookies' => 'Cookie-Auswahl',
+    'cookie_text' => 'Dürfen wir mit Google Analytics Besuche zählen? Das hilft uns, diese Website zu verbessern.',
+    'accept' => 'Zustimmen',
+    'refuse' => 'Ablehnen',
+    'og' => 'Klima, Sanitär, Elektrik und Innenausbau',
+    'meta' => [
+        'home' => ['Klima, Sanitär, Elektrik & Innenausbau in Dubai', 'Last Touch installiert, repariert und wartet Klima, Sanitär und Elektrik und übernimmt den Innenausbau: Fliesen, Decken, Holz, Putz. Dubai und ganze VAE.'],
+        'projects' => ['Decken, Stuck & Innenausbau: Projekte in Dubai', 'Fotos von unseren Baustellen: dekorative Decken, vergoldeter Stuck, Reliefputz und Innenausbau von Last Touch.'],
+        'about' => ['Über uns: Installationsfirma mit Lizenz in Dubai', 'Last Touch ist der Name von Al Lamsa Al Akhera Installation and Maintenance L.L.C, Lizenz 1592586, im Dubai Investment Park.'],
+        'contact' => ['Angebot anfragen: Telefon, WhatsApp, Büro in Dubai', 'Anfrage mit Fotos senden, anrufen oder per WhatsApp schreiben: +971 56 102 1116. Büro in Dubai Investment Park First, Dubai.'],
+        'privacy' => ['Datenschutz und Cookies', 'Was Last Touch mit Ihren Angaben macht und wie Sie sie löschen lassen.'],
+        'air_conditioning' => ['Klimaanlage in Dubai: Einbau, Wartung, Reparatur', 'Einbau, Reinigung, Wartung und Reparatur von Split- und Kanalklimaanlagen, Lüftung und Luftfiltern in Dubai und den ganzen VAE.'],
+        'electromechanical' => ['Wasserpumpen & Motoren in Dubai: Reparatur', 'Einbau, Reparatur und regelmäßige Wartung von Wasserpumpen, Motoren, Steuerungen und technischen Anlagen in Dubai und den VAE.'],
+        'plumbing' => ['Sanitär & Leck-Reparatur in Dubai, VAE', 'Lecks, verstopfte Abflüsse, Armaturen, Warmwassergeräte und komplette Bad- und Kücheninstallation in Dubai und den VAE. Foto senden.'],
+        'electrical' => ['Elektroinstallation & Beleuchtung in Dubai', 'Steckdosen, Schalter, Verteiler, Spots, Kronleuchter und LED-Streifen: Einbau und Fehlersuche in Dubai und den ganzen VAE.'],
+        'tiling' => ['Fliesenleger in Dubai: Boden und Wand', 'Feinsteinzeug, Keramik und Marmor für Böden, Wände, Bäder, Küchen, Terrassen und Poolränder in Dubai und den ganzen VAE.'],
+        'carpentry' => ['Schreinerarbeiten & Holzböden in Dubai', 'Innentüren, Einbauschränke, TV-Möbel, Parkett und Holzböden: Einbau und Reparatur in Dubai und den ganzen VAE.'],
+        'wallpaper' => ['Tapezieren in Dubai: Tapeten anbringen, entfernen', 'Tapeten anbringen und entfernen, Wände vorbereiten, Muster- und Panoramatapeten mit passendem Rapport in Dubai und den VAE.'],
+        'ceilings' => ['Abgehängte Decken & Trennwände in Dubai', 'Gipskartondecken, Kassetten, indirekte Beleuchtung, leichte Trennwände, Nischen und TV-Wände in Dubai und den ganzen VAE.'],
+        'plaster' => ['Putz, Stuck & dekorative Decken in Dubai', 'Wand- und Deckenputz, Stuckleisten, Kuppeln, Bögen, Reliefmuster und Rissreparatur in Dubai und den ganzen VAE.'],
+    ],
+    'detail' => [
+        'air_conditioning' => 'In den Emiraten läuft die Klimaanlage fast das ganze Jahr, und Staub setzt Filter und Wärmetauscher schnell zu. Wir bauen Split- und Kanalgeräte ein, warten vorhandene Anlagen und suchen die Ursache, wenn ein Raum nicht mehr kühlt.',
+        'electromechanical' => 'Pumpen und Motoren vergisst man leicht, bis der Wasserdruck fällt. Wir bauen sie ein, prüfen sie regelmäßig und ersetzen Verschleißteile, bevor sie ausfallen.',
+        'plumbing' => 'Vom tropfenden Hahn bis zu allen Leitungen eines neuen Bades: Wir übernehmen Wasserzufuhr, Abfluss und Sanitärobjekte. Ein Foto oder kurzes Video hilft uns, die richtigen Teile mitzubringen.',
+        'electrical' => 'Wir montieren und ersetzen Steckdosen, Schalter, Verteiler und Leuchten und suchen die Ursache, wenn eine Sicherung immer wieder auslöst. Licht planen wir zusammen mit der Decke, damit die Kabel vorher liegen.',
+        'tiling' => 'Ein guter Fliesenboden beginnt mit dem Untergrund. Wir prüfen, ob er eben und trocken ist, dichten Feuchträume ab und verlegen dann Feinsteinzeug, Keramik oder Marmor.',
+        'carpentry' => 'Wir montieren und reparieren Innentüren, Schränke, TV-Möbel und Holzböden. Gemessen wird vor Ort, denn Wände sind selten ganz gerade.',
+        'wallpaper' => 'Eine Tapete zeigt jeden Fehler der Wand. Wir entfernen die alte, glätten die Fläche und bringen die neue mit passendem Muster an.',
+        'ceilings' => 'Eine abgehängte Decke verbirgt Kabel und Luftkanäle und bringt das Licht genau dorthin, wo Sie es möchten. Wir bauen gerade und gebogene Decken, Kassetten, Trennwände, Nischen und TV-Wände.',
+        'plaster' => 'Putz kann eine glatte Wand zum Streichen sein oder der ganze Charakter eines Majlis. Wir machen beides: Putz und Ausbesserung, aber auch Stuckleisten, Kuppeln, Bögen und Reliefs.',
+    ],
+    'questions' => [
+        'home' => [
+            ['In welchen Gebieten arbeiten Sie?', 'Unser Büro ist im Dubai Investment Park in Dubai. Wir arbeiten in den ganzen VAE: Dubai, Abu Dhabi, Schardscha, Adschman, Umm al-Qaiwain, Ras al-Chaima und Fudschaira.'],
+            ['Was macht Last Touch?', 'Wir installieren, reparieren und warten Klimaanlagen, Sanitär, Elektroinstallation und Pumpen. Außerdem übernehmen wir den Innenausbau: Fliesen, Holzarbeiten und Holzböden, Tapeten, abgehängte Decken und Putz.'],
+            ['Wie bekomme ich ein Angebot?', 'Senden Sie das Formular auf dieser Website oder eine WhatsApp an +971 56 102 1116 mit Standort und ein paar Fotos. Wir messen vor Ort, dann erhalten Sie Leistung und Preis schriftlich.'],
+            ['Ist Last Touch eine lizenzierte Firma?', 'Ja. Last Touch ist der Name von Al Lamsa Al Akhera Installation and Maintenance L.L.C, Gewerbelizenz 1592586, ausgestellt in Dubai.'],
+        ],
+        'air_conditioning' => [
+            ['Wie oft sollte eine Klimaanlage in den VAE gewartet werden?', 'Zweimal im Jahr ist für eine Wohnung ein guter Rhythmus: vor und nach dem Sommer. Die Filter öfter reinigen, bei täglichem Betrieb etwa einmal im Monat.'],
+            ['Warum läuft meine Klimaanlage, kühlt aber nicht?', 'Häufige Ursachen sind verschmutzte Filter oder Wärmetauscher, zu wenig Kältemittel, ein verstopfter Ablauf oder ein defekter Lüfter oder Kondensator. Zuerst den Filter reinigen. Hilft das nicht, muss das Gerät vor Ort geprüft werden.'],
+            ['Warum tropft die Klimaanlage in den Raum?', 'Meist ist der Ablauf verstopft und das Kondenswasser läuft über. Gerät ausschalten, um Decke und Wand zu schützen, dann Ablauf und Wärmetauscher reinigen lassen.'],
+        ],
+        'electromechanical' => [
+            ['Warum ist der Wasserdruck in meiner Villa niedrig?', 'Übliche Ursachen sind eine schwache Pumpe, ein falsch eingestellter Druckschalter, ein verstopfter Filter oder ein Leck. Sind alle Hähne betroffen, zuerst die Pumpe prüfen.'],
+            ['Wie oft sollte eine Wasserpumpe geprüft werden?', 'Ein- bis zweimal im Jahr in einem Wohnhaus, in größeren Gebäuden öfter. Ungewohnte Geräusche, Vibrationen oder häufiges Anlaufen sollten sofort geprüft werden.'],
+            ['Kann man eine Pumpe reparieren, statt sie zu ersetzen?', 'Oft ja, wenn nur Dichtung, Lager oder Kondensator verschlissen sind. Ein Austausch lohnt sich, wenn der Motor durchgebrannt ist oder es keine Teile mehr gibt.'],
+        ],
+        'plumbing' => [
+            ['Woran erkenne ich ein verstecktes Leck?', 'Alle Hähne schließen und den Wasserzähler ansehen. Läuft er weiter, tritt Wasser aus. Feuchte Flecken, abblätternde Farbe oder eine ungewöhnliche Rechnung sind weitere Zeichen.'],
+            ['Was tue ich zuerst, wenn ein Rohr leckt?', 'Haupthahn schließen, den Strom in der Nähe des Wassers abschalten und ein Gefäß unterstellen. Dann ein Foto und den Standort senden.'],
+            ['Können Sie ein ganzes Bad renovieren?', 'Ja. Wir übernehmen auch Fliesen, Elektroinstallation, Decken und Schreinerarbeiten: eine Firma vom Rohr bis zur letzten Fliese.'],
+        ],
+        'electrical' => [
+            ['Warum löst meine Sicherung ständig aus?', 'Entweder hängen zu viele Geräte an einem Stromkreis, oder ein Gerät oder Kabel ist defekt. Alles an diesem Kreis ausstecken und wieder einschalten. Löst sie weiter aus, nicht erzwingen, sondern prüfen lassen.'],
+            ['Können Sie einen schweren Kronleuchter montieren?', 'Ja. Entscheidend ist die Befestigung: Er muss an der tragenden Decke hängen, nicht an der abgehängten. Nennen Sie uns Gewicht und Raumhöhe.'],
+            ['Wann plant man bei einer Renovierung das Licht?', 'Bevor die Decke geschlossen wird. Die Lage von Spots und LED-Streifen bestimmt Kabelwege und Öffnungen.'],
+        ],
+        'tiling' => [
+            ['Feinsteinzeug, Keramik oder Marmor: Was passt?', 'Feinsteinzeug ist hart und nimmt kaum Wasser auf, ideal für Boden und Terrasse. Keramik ist leichter und gut für Wände. Marmor ist schön, braucht aber Schutz und milde Reiniger.'],
+            ['Kann man neue Fliesen auf alte verlegen?', 'Manchmal, wenn die alten fest und eben sind und die Türen genug Höhe lassen. Im Bad ist Entfernen oft besser, weil man die Abdichtung prüfen kann.'],
+            ['Warum lösen sich Bodenfliesen oder klingen hohl?', 'Meist fehlt Kleber, der Untergrund hat sich bewegt oder es gibt keine Dehnungsfuge. Oft lassen sich einzelne Fliesen ersetzen, ohne den ganzen Boden zu erneuern.'],
+        ],
+        'carpentry' => [
+            ['Welcher Holzboden passt zum Klima der VAE?', 'Mehrschichtparkett ist meist sicherer als Massivholz, weil es sich bei wechselnder Feuchte und Klimatisierung weniger bewegt. Die Dielen vor dem Verlegen im Raum ruhen lassen.'],
+            ['Meine Tür klemmt. Muss sie ersetzt werden?', 'Oft nicht. Scharniere einstellen, die Kante hobeln oder das Schloss tauschen reicht in vielen Fällen. Ersetzen muss man sie, wenn das Holz gequollen oder gebrochen ist.'],
+            ['Bauen Sie Schränke nach Maß?', 'Wir montieren Einbauschränke und TV-Möbel passend zu Ihrem Raum. Senden Sie ungefähre Maße und ein Foto der Wand, genau gemessen wird beim Besuch.'],
+        ],
+        'wallpaper' => [
+            ['Wie viele Rollen Tapete brauche ich?', 'Breite der Wände und Raumhöhe messen und den Rapport auf dem Etikett lesen. Große Muster brauchen mehr Material. Senden Sie uns die Maße, wir rechnen mit Ihnen.'],
+            ['Kann man im Bad tapezieren?', 'Ja, mit abwaschbarer Vinyltapete, guter Lüftung und ohne direkten Wasserkontakt. Den Duschbereich aussparen.'],
+            ['Muss die alte Tapete vorher ab?', 'In den meisten Fällen ja. Neue Tapete auf alter kann sich lösen oder die alten Nähte zeigen.'],
+        ],
+        'ceilings' => [
+            ['Wie viel Höhe braucht eine abgehängte Decke?', 'Oft etwa 10 bis 15 cm, mehr mit Klimakanälen oder tiefen Leuchten. Wir messen vor Ort, bevor wir einen Entwurf vorschlagen.'],
+            ['Geht eine abgehängte Decke im Bad?', 'Ja, mit feuchtebeständigen Platten und guter Lüftung. Eine Revisionsklappe für Ventile und Geräte einplanen.'],
+            ['Was unterscheidet eine Trennwand von einer Mauer?', 'Eine leichte Trennwand ist ein Metallrahmen mit Platten. Sie ist schnell gebaut und trägt keine Gebäudelast. Dämmung, Steckdosen und Regale sind möglich, wenn man sie vorher einplant.'],
+        ],
+        'plaster' => [
+            ['Sind Risse in der Wand gefährlich?', 'Feine Risse im Putz sind häufig und lassen sich reparieren. Ein breiter, wachsender oder durch die Tragstruktur laufender Riss muss zuerst von einem Ingenieur geprüft werden.'],
+            ['Kann man beschädigten Stuck wiederherstellen?', 'Meist ja. Wir übernehmen das vorhandene Profil, ersetzen das fehlende Stück und glätten den Übergang, bis er nach dem Streichen verschwindet.'],
+            ['Wie lange muss neuer Putz vor dem Streichen trocknen?', 'Das hängt von Dicke, Material und Lüftung ab: von wenigen Tagen bei dünnem bis zu mehreren Wochen bei dickem Putz. Er muss trocken und gleichmäßig hell sein.'],
+        ],
+    ],
+    'privacy_text' => [
+        ['Was Sie uns senden', 'Bei einer Anfrage erhalten wir Name, Telefonnummer, Gebiet, Nachricht und Fotos. Wir nutzen sie nur, um zu antworten, die Baustelle zu besuchen und Angebot, Arbeit und Rechnung vorzubereiten.'],
+        ['Wer sie sieht', 'Nur unser Team und die Firmen, die unsere Website und E-Mails hosten. Wir verkaufen Ihre Angaben nicht. Bei WhatsApp gelten zusätzlich dessen eigene Regeln.'],
+        ['Cookies', 'Die Website nutzt Cookies, die für das Formular und die Sicherheit nötig sind. Google Analytics läuft nur mit Ihrer Zustimmung: Es zählt Besuche, Klicks auf Telefon und WhatsApp und gesendete Anfragen, ohne Ihren Namen oder Ihre Nummer. Sie können Ihre Auswahl unten auf der Seite ändern.'],
+        ['Wie lange', 'So lange es für Ihre Anfrage und die Arbeiten nötig ist, danach so lange, wie das Gesetz es für Rechnungen verlangt.'],
+        ['Ihre Rechte', 'Sie können Ihre Angaben ansehen, berichtigen oder löschen lassen: :email.'],
+    ],
+];

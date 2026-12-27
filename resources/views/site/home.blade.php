@@ -92,5 +92,7 @@
         </div>
     </section>
 
+    @include('site.partials.questions')
+
     @include('site.partials.quote', ['service' => ''])
 @endsection

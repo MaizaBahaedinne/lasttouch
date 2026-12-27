@@ -1,0 +1,100 @@
+<?php
+
+/* Titres et descriptions pour Google, questions-reponses et page de confidentialite. */
+return [
+    'faq' => 'Questions and answers',
+    'home' => 'Home',
+    'privacy' => 'Privacy',
+    'cookies' => 'Cookie choices',
+    'cookie_text' => 'May we use Google Analytics to count visits? It helps us improve this site.',
+    'accept' => 'Accept',
+    'refuse' => 'Refuse',
+    'og' => 'AC, plumbing, electrical and interior finishing',
+    'meta' => [
+        'home' => ['AC, Plumbing, Electrical & Finishing in Dubai, UAE', 'Last Touch installs, repairs and maintains AC, plumbing and electrical systems, and finishes interiors: tiles, ceilings, wood, plaster. Dubai and all the UAE.'],
+        'projects' => ['Ceilings, Plaster & Interior Projects in Dubai, UAE', 'Photos from our sites: decorative ceilings, gilded mouldings, plaster relief and interior finishing by Last Touch.'],
+        'about' => ['About Us: Licensed Maintenance Company in Dubai', 'Last Touch is the name of Al Lamsa Al Akhera Installation and Maintenance L.L.C, licence 1592586, based in Dubai Investment Park.'],
+        'contact' => ['Get a Quote: Phone, WhatsApp and Address in Dubai', 'Send your request with photos, call or write on WhatsApp: +971 56 102 1116. Office in Dubai Investment Park First, Dubai.'],
+        'privacy' => ['Privacy and Cookies', 'What Last Touch does with the details you send, and how to have them deleted.'],
+        'air_conditioning' => ['AC Installation, Repair & Maintenance in Dubai', 'We install, clean, service and repair split and ducted air conditioning, ventilation and air filters in homes and offices in Dubai and the UAE.'],
+        'electromechanical' => ['Water Pump & Motor Repair and Maintenance in Dubai', 'Installation, repair and regular maintenance of water pumps, motors, control panels and technical equipment in Dubai and across the UAE.'],
+        'plumbing' => ['Plumbing & Leak Repair in Dubai, UAE', 'Leaks, blocked drains, taps, water heaters and complete bathroom and kitchen plumbing in Dubai and across the UAE. Send a photo on WhatsApp.'],
+        'electrical' => ['Electrical Fittings, Lighting & Repairs in Dubai', 'Sockets, switches, distribution boards, spotlights, chandeliers and LED strips: installation and fault finding in Dubai and across the UAE.'],
+        'tiling' => ['Floor & Wall Tiling in Dubai, UAE', 'Porcelain, ceramic and marble tiling for floors, walls, bathrooms, kitchens, terraces and pool surrounds in Dubai and across the UAE.'],
+        'carpentry' => ['Carpentry & Wood Flooring in Dubai, UAE', 'Interior doors, fitted cupboards, TV units, parquet and wood floors: made to fit, installed and repaired in Dubai and across the UAE.'],
+        'wallpaper' => ['Wallpaper Fixing & Removal in Dubai, UAE', 'Wallpaper installation and removal, wall preparation, patterned and panoramic paper with matched joints, in Dubai and across the UAE.'],
+        'ceilings' => ['False Ceilings & Light Partitions in Dubai', 'Gypsum board false ceilings, coffers, indirect lighting, light partitions, niches and TV walls in Dubai and across the UAE.'],
+        'plaster' => ['Plaster, Cornices & Decorative Ceilings in Dubai', 'Wall and ceiling plaster, cornices, domes, arches, relief patterns and crack repair by Last Touch in Dubai and across the UAE.'],
+    ],
+    'detail' => [
+        'air_conditioning' => 'In the UAE, air conditioning runs most of the year and dust reaches filters and coils quickly. We install new split and ducted units, service existing ones, and look for the cause when a room no longer cools.',
+        'electromechanical' => 'Pumps and motors are easy to forget until the water pressure drops or the building goes quiet. We install them, check them regularly and replace worn parts before they stop.',
+        'plumbing' => 'From a dripping tap to all the pipes of a new bathroom, we handle water supply, drainage and sanitary ware. A photo or short video helps us arrive with the right parts.',
+        'electrical' => 'We fit and replace sockets, switches, boards and lights, and find the cause when a circuit keeps tripping. Lighting is planned together with the ceiling, so the cables are in place before it is closed.',
+        'tiling' => 'A good tiled floor starts with what is under it. We check that the surface is level and dry, protect wet rooms against water, then lay porcelain, ceramic or marble.',
+        'carpentry' => 'We install and repair interior doors, cupboards, TV units and wood floors. Measurements are taken on site, because walls are rarely perfectly straight.',
+        'wallpaper' => 'Wallpaper shows every defect in the wall behind it. We remove the old paper, repair and smooth the surface, then hang the new one with the patterns matched.',
+        'ceilings' => 'A false ceiling hides cables and air ducts, and lets you place the light exactly where you want it. We build flat and curved ceilings, coffers, light partitions, niches and TV walls.',
+        'plaster' => 'Plaster can be a smooth wall ready for paint, or the whole character of a majlis. We do both: plastering and repairs, but also cornices, domes, arches and relief patterns.',
+    ],
+    'questions' => [
+        'home' => [
+            ['Which areas do you cover?', 'Our office is in Dubai Investment Park, Dubai. We work across the UAE: Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.'],
+            ['What does Last Touch do?', 'We install, repair and maintain air conditioning, plumbing, electrical fittings and pumps. We also finish interiors: tiling, carpentry and wood floors, wallpaper, false ceilings and plaster.'],
+            ['How do I get a quote?', 'Send the form on this site or a WhatsApp message to +971 56 102 1116 with your location and a few photos. We visit to measure, then give you the work and price in writing.'],
+            ['Is Last Touch a licensed company?', 'Yes. Last Touch is the name used by Al Lamsa Al Akhera Installation and Maintenance L.L.C, commercial licence 1592586, issued in Dubai.'],
+        ],
+        'air_conditioning' => [
+            ['How often should an AC be serviced in the UAE?', 'Twice a year is a good rhythm for a home: once before summer and once after. Clean the filters more often, about once a month when the unit runs every day.'],
+            ['Why is my AC running but not cooling?', 'The most common causes are a dirty filter or coil, a lack of refrigerant, a blocked drain or a faulty fan or capacitor. Clean the filter first. If nothing changes, the unit needs to be checked on site.'],
+            ['Why does my AC leak water inside?', 'Usually the drain pipe is blocked, so condensed water overflows. Switch the unit off to protect the ceiling and wall, then have the drain and coil cleaned.'],
+        ],
+        'electromechanical' => [
+            ['Why is the water pressure low in my villa?', 'The usual causes are a tired pump, a wrongly set pressure switch, a blocked filter or a leak. Check whether all taps are affected: if so, start with the pump.'],
+            ['How often should a water pump be checked?', 'Once or twice a year for a home, more often for a building that depends on it. Unusual noise, vibration or frequent starts mean it should be checked now.'],
+            ['Can a pump be repaired instead of replaced?', 'Often, yes, when only the seal, bearing or capacitor is worn. Replacement makes more sense when the motor is burnt or the parts are no longer available.'],
+        ],
+        'plumbing' => [
+            ['How do I know if I have a hidden water leak?', 'Close every tap and look at the water meter. If it still moves, water is escaping. Damp patches, peeling paint or an unusual bill are other signs.'],
+            ['What should I do first when a pipe leaks?', 'Close the main water valve, switch off electricity near the water, and put a container under the leak. Then send us a photo and your location.'],
+            ['Can you renovate a whole bathroom?', 'Yes. We also do tiling, electrical fittings, ceilings and carpentry, so one company handles the work from the pipes to the last tile.'],
+        ],
+        'electrical' => [
+            ['Why does my circuit breaker keep tripping?', 'Either too many appliances share one circuit, or an appliance or cable is faulty. Unplug everything on that circuit and switch it on again. If it still trips, do not force it: have it checked.'],
+            ['Can you install a heavy chandelier?', 'Yes. The important point is the fixing: a heavy chandelier must hang from the structure, not from the false ceiling. Tell us its weight and the ceiling height.'],
+            ['When should lighting be planned in a renovation?', 'Before the ceiling is closed. The position of spotlights and LED strips decides where cables and openings go.'],
+        ],
+        'tiling' => [
+            ['Porcelain, ceramic or marble: which one should I choose?', 'Porcelain is hard and absorbs very little water, so it suits floors and terraces. Ceramic is lighter and works well on walls. Marble is beautiful but needs sealing and gentle cleaners.'],
+            ['Can new tiles be laid over old ones?', 'Sometimes, if the old tiles are solid and level and the doors allow the extra height. In a bathroom, removing them is often better because the waterproofing can be checked.'],
+            ['Why do floor tiles lift or sound hollow?', 'Usually there is not enough adhesive, the base has moved, or there was no room for expansion. Loose tiles can often be replaced without redoing the whole floor.'],
+        ],
+        'carpentry' => [
+            ['Which wood floor suits the UAE climate?', 'Engineered wood is usually safer than solid wood, because its layers move less when humidity and air conditioning change. Let the boards rest in the room before laying them.'],
+            ['My door sticks or no longer closes. Must I replace it?', 'Often not. Adjusting the hinges, planing the edge or replacing the lock is enough in many cases. Replacement is needed when the wood is swollen or broken.'],
+            ['Do you make cupboards to measure?', 'We install fitted cupboards and TV units for your room. Send the approximate size and a photo of the wall, and we take exact measurements during the visit.'],
+        ],
+        'wallpaper' => [
+            ['How many rolls of wallpaper do I need?', 'Measure the width of the walls and the height of the room, and read the pattern repeat on the label. Large patterns need more paper. Send us the measurements and we will calculate it with you.'],
+            ['Can wallpaper be used in a bathroom?', 'Yes, with a washable vinyl paper, good ventilation and no direct contact with water. Avoid the shower area.'],
+            ['Do I have to remove the old wallpaper first?', 'In most cases, yes. New paper on top of old can come loose or show the old joints.'],
+        ],
+        'ceilings' => [
+            ['How much height does a false ceiling take?', 'Often around 10 to 15 cm, and more when air conditioning ducts or deep lights must fit above it. We measure on site before proposing a design.'],
+            ['Can a false ceiling be used in a bathroom?', 'Yes, with moisture-resistant boards and good ventilation. Plan an access panel for valves and equipment above it.'],
+            ['What is the difference between a partition and a wall?', 'A light partition is a metal frame covered with boards. It is quick to build and carries no weight from the building. It can hold insulation, sockets and shelves if they are planned in advance.'],
+        ],
+        'plaster' => [
+            ['Are cracks in a wall serious?', 'Fine cracks in plaster are common and can be repaired. A crack that is wide, grows or crosses the structure must first be checked by an engineer.'],
+            ['Can damaged cornices be restored?', 'Usually, yes. We copy the existing profile, replace the missing part and smooth the joint so that it disappears after painting.'],
+            ['How long must new plaster dry before painting?', 'It depends on the thickness, the product and the ventilation: from a few days for a thin coat to several weeks for a thick one. It must be dry and even in colour before painting.'],
+        ],
+    ],
+    'privacy_text' => [
+        ['What you send us', 'When you ask for a quote, we receive your name, phone number, area, message and photos. We use them only to answer you, visit the site, and prepare the quote, the work and the invoice.'],
+        ['Who can see it', 'Only our team, and the companies that host our website and e-mail. We do not sell your details. If you contact us on WhatsApp, its own rules also apply.'],
+        ['Cookies', 'The site uses cookies needed for the form and its security. Google Analytics is used only if you accept it: it counts visits, clicks on the phone and WhatsApp buttons, and requests sent, without your name or number. You can change your choice at the bottom of the page.'],
+        ['How long we keep it', 'As long as needed for your request and the work, then for the time required by law for invoices.'],
+        ['Your choices', 'You can ask to see, correct or delete your details by writing to :email.'],
+    ],
+];

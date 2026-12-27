@@ -1,0 +1,100 @@
+<?php
+
+/* Titres et descriptions pour Google, questions-reponses et page de confidentialite. */
+return [
+    'faq' => 'Questions et réponses',
+    'home' => 'Accueil',
+    'privacy' => 'Confidentialité',
+    'cookies' => 'Choix des cookies',
+    'cookie_text' => 'Acceptez-vous Google Analytics pour compter les visites ? Cela nous aide à améliorer le site.',
+    'accept' => 'Accepter',
+    'refuse' => 'Refuser',
+    'og' => 'Climatisation, plomberie, électricité et finitions',
+    'meta' => [
+        'home' => ['Climatisation, plomberie et finitions à Dubaï', 'Last Touch installe, répare et entretient climatisation, plomberie et électricité, et réalise les finitions : carrelage, plafonds, bois, plâtre. Dubaï et Émirats.'],
+        'projects' => ['Plafonds, plâtre et intérieurs réalisés à Dubaï', 'Photos de nos chantiers : plafonds décoratifs, moulures dorées, plâtre en relief et finitions intérieures par Last Touch.'],
+        'about' => ['À propos : entreprise de maintenance à Dubaï', 'Last Touch est le nom de Al Lamsa Al Akhera Installation and Maintenance L.L.C, licence 1592586, installée à Dubai Investment Park.'],
+        'contact' => ['Demander un devis à Dubaï : téléphone, WhatsApp', 'Envoyez votre demande avec des photos, appelez ou écrivez sur WhatsApp : +971 56 102 1116. Bureau à Dubai Investment Park First, Dubaï.'],
+        'privacy' => ['Confidentialité et cookies', 'Ce que Last Touch fait des informations envoyées, et comment les faire supprimer.'],
+        'air_conditioning' => ['Climatisation à Dubaï : pose, entretien, dépannage', 'Pose, nettoyage, entretien et réparation de climatiseurs split et gainables, ventilation et filtres, à Dubaï et dans tous les Émirats.'],
+        'electromechanical' => ['Pompes à eau et moteurs à Dubaï : réparation', 'Installation, réparation et entretien régulier des pompes à eau, moteurs, tableaux de commande et équipements techniques à Dubaï et aux Émirats.'],
+        'plumbing' => ['Plombier à Dubaï : fuites, sanitaires, rénovation', 'Fuites, canalisations bouchées, robinets, chauffe-eau et plomberie complète de salle de bain et cuisine à Dubaï et aux Émirats. Envoyez une photo.'],
+        'electrical' => ['Électricité et éclairage à Dubaï : pose, dépannage', 'Prises, interrupteurs, tableaux, spots, lustres et rubans LED : installation et recherche de panne à Dubaï et dans tous les Émirats.'],
+        'tiling' => ['Carrelage sol et mur à Dubaï, Émirats', 'Pose de porcelaine, céramique et marbre : sols, murs, salles de bain, cuisines, terrasses et tours de piscine à Dubaï et aux Émirats.'],
+        'carpentry' => ['Menuiserie et parquet à Dubaï, Émirats', 'Portes intérieures, placards, meubles TV, parquet et sols en bois : pose et réparation à Dubaï et dans tous les Émirats.'],
+        'wallpaper' => ['Pose de papier peint à Dubaï, Émirats', 'Pose et retrait de papier peint, préparation des murs, papier à motifs et panoramique avec raccords, à Dubaï et dans tous les Émirats.'],
+        'ceilings' => ['Faux plafonds et cloisons légères à Dubaï', 'Faux plafonds en plaques de plâtre, caissons, éclairage indirect, cloisons, niches et murs TV à Dubaï et dans tous les Émirats.'],
+        'plaster' => ['Plâtre, corniches et plafonds décoratifs à Dubaï', 'Enduits de murs et plafonds, corniches, coupoles, arches, décors en relief et réparation de fissures à Dubaï et aux Émirats.'],
+    ],
+    'detail' => [
+        'air_conditioning' => 'Aux Émirats, la climatisation tourne presque toute l\'année et la poussière atteint vite les filtres et les batteries. Nous posons des splits et des gainables, entretenons les appareils en place et cherchons la cause quand une pièce ne refroidit plus.',
+        'electromechanical' => 'On oublie facilement les pompes et les moteurs, jusqu\'au jour où la pression baisse. Nous les installons, les contrôlons régulièrement et remplaçons les pièces usées avant l\'arrêt.',
+        'plumbing' => 'Du robinet qui goutte à toute la tuyauterie d\'une nouvelle salle de bain, nous gérons l\'arrivée d\'eau, l\'évacuation et les sanitaires. Une photo ou une courte vidéo nous aide à venir avec les bonnes pièces.',
+        'electrical' => 'Nous posons et remplaçons prises, interrupteurs, tableaux et luminaires, et cherchons la cause quand un circuit saute. L\'éclairage se prévoit avec le plafond, pour que les câbles soient en place avant sa fermeture.',
+        'tiling' => 'Un bon carrelage commence par ce qu\'il y a dessous. Nous vérifions que le support est plat et sec, protégeons les pièces humides contre l\'eau, puis posons porcelaine, céramique ou marbre.',
+        'carpentry' => 'Nous posons et réparons portes intérieures, placards, meubles TV et sols en bois. Les mesures sont prises sur place, car les murs sont rarement parfaitement droits.',
+        'wallpaper' => 'Le papier peint montre tous les défauts du mur. Nous retirons l\'ancien, réparons et lissons la surface, puis posons le nouveau avec les motifs bien raccordés.',
+        'ceilings' => 'Un faux plafond cache les câbles et les gaines, et place la lumière exactement où vous la voulez. Nous réalisons plafonds droits ou courbes, caissons, cloisons légères, niches et murs TV.',
+        'plaster' => 'Le plâtre peut être un mur lisse prêt à peindre, ou tout le caractère d\'un majlis. Nous faisons les deux : enduits et reprises, mais aussi corniches, coupoles, arches et décors en relief.',
+    ],
+    'questions' => [
+        'home' => [
+            ['Dans quelles zones travaillez-vous ?', 'Notre bureau est à Dubai Investment Park, à Dubaï. Nous travaillons dans tous les Émirats : Dubaï, Abou Dhabi, Charjah, Ajman, Oumm al Qaïwaïn, Ras el Khaïmah et Fujaïrah.'],
+            ['Que fait Last Touch ?', 'Nous installons, réparons et entretenons climatisation, plomberie, installations électriques et pompes. Nous réalisons aussi les finitions : carrelage, menuiserie et parquet, papier peint, faux plafonds et plâtre.'],
+            ['Comment obtenir un devis ?', 'Envoyez le formulaire de ce site ou un message WhatsApp au +971 56 102 1116 avec votre adresse et quelques photos. Nous venons mesurer, puis vous recevez les travaux et le prix par écrit.'],
+            ['Last Touch est-elle une entreprise licenciée ?', 'Oui. Last Touch est le nom utilisé par Al Lamsa Al Akhera Installation and Maintenance L.L.C, licence commerciale 1592586, délivrée à Dubaï.'],
+        ],
+        'air_conditioning' => [
+            ['À quelle fréquence entretenir une climatisation aux Émirats ?', 'Deux fois par an est un bon rythme pour un logement : avant et après l\'été. Nettoyez les filtres plus souvent, environ une fois par mois si l\'appareil tourne tous les jours.'],
+            ['Pourquoi ma climatisation tourne-t-elle sans refroidir ?', 'Les causes les plus fréquentes : filtre ou batterie sales, manque de gaz, évacuation bouchée, ventilateur ou condensateur en panne. Nettoyez d\'abord le filtre. Si rien ne change, il faut contrôler l\'appareil sur place.'],
+            ['Pourquoi ma climatisation coule-t-elle à l\'intérieur ?', 'Le plus souvent, l\'évacuation est bouchée et l\'eau de condensation déborde. Éteignez l\'appareil pour protéger le plafond et le mur, puis faites nettoyer l\'évacuation et la batterie.'],
+        ],
+        'electromechanical' => [
+            ['Pourquoi la pression d\'eau est-elle faible dans ma villa ?', 'Les causes habituelles : pompe fatiguée, pressostat mal réglé, filtre bouché ou fuite. Vérifiez si tous les robinets sont touchés : dans ce cas, commencez par la pompe.'],
+            ['À quelle fréquence contrôler une pompe à eau ?', 'Une à deux fois par an pour un logement, plus souvent pour un immeuble. Un bruit inhabituel, des vibrations ou des démarrages fréquents demandent un contrôle immédiat.'],
+            ['Peut-on réparer une pompe au lieu de la remplacer ?', 'Souvent oui, si seul le joint, le roulement ou le condensateur est usé. Le remplacement est préférable si le moteur est brûlé ou si les pièces n\'existent plus.'],
+        ],
+        'plumbing' => [
+            ['Comment savoir si j\'ai une fuite cachée ?', 'Fermez tous les robinets et regardez le compteur d\'eau. S\'il tourne encore, de l\'eau s\'échappe. Des taches d\'humidité, une peinture qui cloque ou une facture inhabituelle sont d\'autres signes.'],
+            ['Que faire en premier quand un tuyau fuit ?', 'Fermez l\'arrivée d\'eau générale, coupez l\'électricité près de l\'eau et placez un récipient sous la fuite. Envoyez-nous ensuite une photo et votre adresse.'],
+            ['Pouvez-vous rénover toute une salle de bain ?', 'Oui. Nous faisons aussi le carrelage, les installations électriques, les plafonds et la menuiserie : une seule entreprise, des tuyaux au dernier carreau.'],
+        ],
+        'electrical' => [
+            ['Pourquoi mon disjoncteur saute-t-il sans arrêt ?', 'Soit trop d\'appareils sont sur le même circuit, soit un appareil ou un câble est défectueux. Débranchez tout sur ce circuit et réenclenchez. S\'il saute encore, n\'insistez pas : faites-le contrôler.'],
+            ['Pouvez-vous poser un lustre lourd ?', 'Oui. Le point important est la fixation : un lustre lourd doit être accroché à la structure, pas au faux plafond. Indiquez-nous son poids et la hauteur du plafond.'],
+            ['Quand prévoir l\'éclairage dans une rénovation ?', 'Avant de fermer le plafond. La position des spots et des rubans LED décide du passage des câbles et des ouvertures.'],
+        ],
+        'tiling' => [
+            ['Porcelaine, céramique ou marbre : que choisir ?', 'La porcelaine est dure et absorbe très peu d\'eau : idéale au sol et en terrasse. La céramique, plus légère, convient bien aux murs. Le marbre est superbe mais demande une protection et des produits doux.'],
+            ['Peut-on carreler sur un ancien carrelage ?', 'Parfois, si l\'ancien est solide et plat et si les portes acceptent la hauteur en plus. Dans une salle de bain, mieux vaut souvent le retirer pour contrôler l\'étanchéité.'],
+            ['Pourquoi des carreaux se soulèvent-ils ou sonnent-ils creux ?', 'En général, il manque de la colle, le support a bougé ou il n\'y a pas de joint de dilatation. On peut souvent remplacer les carreaux abîmés sans refaire tout le sol.'],
+        ],
+        'carpentry' => [
+            ['Quel parquet choisir pour le climat des Émirats ?', 'Le parquet contrecollé est en général plus sûr que le bois massif : ses couches bougent moins quand l\'humidité et la climatisation varient. Laissez les lames reposer dans la pièce avant la pose.'],
+            ['Ma porte frotte ou ne ferme plus : faut-il la changer ?', 'Souvent non. Régler les charnières, raboter le bord ou changer la serrure suffit dans beaucoup de cas. Il faut la remplacer si le bois est gonflé ou cassé.'],
+            ['Faites-vous des placards sur mesure ?', 'Nous posons des placards et des meubles TV adaptés à votre pièce. Envoyez les dimensions approximatives et une photo du mur ; nous prenons les mesures exactes pendant la visite.'],
+        ],
+        'wallpaper' => [
+            ['Combien de rouleaux de papier peint faut-il ?', 'Mesurez la largeur des murs et la hauteur de la pièce, et lisez le raccord indiqué sur l\'étiquette. Les grands motifs demandent plus de papier. Envoyez-nous les mesures, nous ferons le calcul avec vous.'],
+            ['Peut-on mettre du papier peint dans une salle de bain ?', 'Oui, avec un papier vinyle lavable, une bonne ventilation et sans contact direct avec l\'eau. Évitez la zone de douche.'],
+            ['Faut-il retirer l\'ancien papier peint ?', 'Dans la plupart des cas, oui. Un nouveau papier posé sur l\'ancien peut se décoller ou laisser voir les anciens joints.'],
+        ],
+        'ceilings' => [
+            ['Quelle hauteur prend un faux plafond ?', 'Souvent 10 à 15 cm environ, et plus s\'il doit cacher des gaines de climatisation ou des luminaires profonds. Nous mesurons sur place avant de proposer un dessin.'],
+            ['Peut-on poser un faux plafond dans une salle de bain ?', 'Oui, avec des plaques résistantes à l\'humidité et une bonne ventilation. Prévoyez une trappe d\'accès pour les vannes et les équipements.'],
+            ['Quelle différence entre une cloison et un mur ?', 'Une cloison légère est une ossature métallique couverte de plaques. Elle se monte vite et ne porte pas le bâtiment. Elle peut recevoir isolation, prises et étagères si c\'est prévu à l\'avance.'],
+        ],
+        'plaster' => [
+            ['Une fissure dans un mur est-elle grave ?', 'Les petites fissures du plâtre sont courantes et se réparent. Une fissure large, qui grandit ou qui traverse la structure doit d\'abord être vue par un ingénieur.'],
+            ['Peut-on restaurer une corniche abîmée ?', 'En général oui. Nous copions le profil existant, remplaçons la partie manquante et lissons le raccord pour qu\'il disparaisse après la peinture.'],
+            ['Combien de temps le plâtre doit-il sécher avant la peinture ?', 'Cela dépend de l\'épaisseur, du produit et de l\'aération : de quelques jours pour une couche fine à plusieurs semaines pour une couche épaisse. Il doit être sec et de couleur uniforme.'],
+        ],
+    ],
+    'privacy_text' => [
+        ['Ce que vous nous envoyez', 'Quand vous demandez un devis, nous recevons votre nom, votre téléphone, votre quartier, votre message et vos photos. Ils servent seulement à vous répondre, à visiter le chantier et à préparer le devis, les travaux et la facture.'],
+        ['Qui peut les voir', 'Seulement notre équipe et les sociétés qui hébergent notre site et nos e-mails. Nous ne vendons pas vos informations. Si vous écrivez sur WhatsApp, ses propres règles s\'appliquent aussi.'],
+        ['Cookies', 'Le site utilise les cookies nécessaires au formulaire et à sa sécurité. Google Analytics est utilisé seulement si vous l\'acceptez : il compte les visites, les clics sur téléphone et WhatsApp et les demandes envoyées, sans votre nom ni votre numéro. Vous pouvez changer d\'avis en bas de page.'],
+        ['Combien de temps', 'Le temps nécessaire à votre demande et aux travaux, puis la durée demandée par la loi pour les factures.'],
+        ['Vos choix', 'Vous pouvez demander à voir, corriger ou supprimer vos informations en écrivant à :email.'],
+    ],
+];

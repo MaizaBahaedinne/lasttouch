@@ -92,3 +92,21 @@ Les photos ajoutees depuis `/admin` et les demandes des clients sont conservees.
 ## En cas d'erreur
 
     tail -n 50 /home/lasttouch.ae/public_html/storage/logs/laravel-*.log
+
+## Google, Bing et statistiques
+
+Dans le `.env` du serveur (tout est facultatif, rien ne s'affiche si c'est vide) :
+
+```
+APP_ENV=production
+APP_URL=https://lasttouch.ae
+GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+GOOGLE_SITE_VERIFICATION=
+BING_SITE_VERIFICATION=
+COMPANY_PROFILES=https://lien-google-maps,https://lien-instagram
+```
+
+- `APP_URL` doit etre exactement l'adresse publique : le site y renvoie `http://`, `www.` et `/index.php`.
+- Verification : mettre seulement le code (la valeur de `content="..."`), pas toute la balise. Inutile si la verification se fait par DNS.
+- Apres chaque changement du `.env` : `bash deploy/install.sh`.
+- Sitemap a envoyer : `https://lasttouch.ae/sitemap.xml`.

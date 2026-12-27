@@ -13,6 +13,9 @@ return [
     'phone_display' => '+971 56 102 1116',
     'email' => env('COMPANY_EMAIL', 'contact@lasttouch.ae'),
 
+    // Pages officielles (Google Maps, Instagram, Facebook...), separees par des virgules.
+    'profiles' => array_values(array_filter(array_map('trim', explode(',', (string) env('COMPANY_PROFILES'))))),
+
     // Taux applique seulement si le numero fiscal (TRN) est rempli dans /admin.
     'vat_rate' => 5,
 

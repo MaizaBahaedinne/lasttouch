@@ -35,6 +35,12 @@ return [
         ],
     ],
 
+    'google' => [
+        'analytics' => env('GOOGLE_ANALYTICS_ID'), // G-XXXXXXXXXX
+        'verification' => env('GOOGLE_SITE_VERIFICATION'),
+    ],
+    'bing' => ['verification' => env('BING_SITE_VERIFICATION')],
+
     // Agenda de la boite mail (cPanel). Vide : aucun echange avec l'agenda.
     'caldav' => [
         'url' => env('CALDAV_URL'),

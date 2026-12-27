@@ -39,7 +39,7 @@ class SiteTest extends TestCase
     {
         $this->get("/$locale")->assertOk()
             ->assertSee("lang=\"$locale\" dir=\"$dir\"", false)
-            ->assertSee(trans('site.title', [], $locale))
+            ->assertSee(trans('seo.meta.home.0', [], $locale))
             ->assertSee('brand/logo-white.svg')
             ->assertSee(config('company.legal_name'))
             ->assertDontSee('site.services.');
@@ -62,6 +62,40 @@ class SiteTest extends TestCase
         $this->get('/sitemap.xml')->assertDontSee('/brand');
     }
 
+    public function test_search_engines_get_one_address_and_complete_data(): void
+    {
+        config(['app.url' => 'https://lasttouch.ae']);
+        $this->app->detectEnvironment(fn () => 'production');
+        foreach (['http://lasttouch.ae/en?a=1', 'https://www.lasttouch.ae/en?a=1', 'https://lasttouch.ae/index.php/en?a=1'] as $copy) {
+            $this->get($copy)->assertStatus(301)->assertRedirect('https://lasttouch.ae/en?a=1');
+        }
+        $html = $this->get('https://lasttouch.ae/fr/services/air-conditioning')->assertOk()
+            ->assertSee('<link rel="canonical" href="https://lasttouch.ae/fr/services/air-conditioning">', false)
+            ->assertSee('content="https://lasttouch.ae/brand/og-fr.png"', false)
+            ->assertDontSee('data-consent', false)->getContent();
+
+        preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $html, $json);
+        $graph = collect(json_decode($json[1], true, flags: JSON_THROW_ON_ERROR)['@graph'])->keyBy('@type');
+        $this->assertSame('+971561021116', $graph['HomeAndConstructionBusiness']['telephone']);
+        $this->assertCount(3, $graph['FAQPage']['mainEntity']);
+        foreach ($graph['FAQPage']['mainEntity'] as $question) {
+            $this->assertStringContainsString(e($question['name']), $html);
+        }
+
+        config(['services.google.analytics' => 'G-TEST', 'services.google.verification' => 'abc']);
+        $this->get('https://lasttouch.ae/en')->assertSee('data-id="G-TEST"', false)->assertSee('content="abc"', false)
+            ->assertDontSee('googletagmanager');
+    }
+
+    public function test_every_page_has_its_own_title(): void
+    {
+        foreach (array_keys(config('company.locales')) as $locale) {
+            $meta = require lang_path("$locale/seo.php");
+            $this->assertCount(14, array_unique(array_column($meta['meta'], 0)));
+            $this->assertFileExists(public_path("brand/og-$locale.png"));
+        }
+    }
+
     public function test_root_opens_english(): void
     {
         $this->get('/', ['Accept-Language' => 'fr'])->assertRedirect('/en');
@@ -74,7 +108,7 @@ class SiteTest extends TestCase
 
     public function test_translation_files_have_the_same_keys(): void
     {
-        foreach (['site', 'admin', 'brand', 'crm', 'document'] as $file) {
+        foreach (['site', 'admin', 'brand', 'crm', 'document', 'seo'] as $file) {
             $expected = array_keys(\Arr::dot(require lang_path("en/$file.php")));
             foreach (['ar', 'fr', 'de'] as $locale) {
                 $this->assertSame($expected, array_keys(\Arr::dot(require lang_path("$locale/$file.php"))));
@@ -86,7 +120,7 @@ class SiteTest extends TestCase
     public function test_every_page_opens(string $locale, string $dir): void
     {
         $this->seed(ProjectSeeder::class);
-        $pages = ['', '/projects', '/about', '/contact'];
+        $pages = ['', '/projects', '/about', '/contact', '/privacy'];
         foreach (config('company.services') as $service) {
             $pages[] = '/services/'.str_replace('_', '-', $service);
         }
@@ -111,7 +145,7 @@ class SiteTest extends TestCase
     public function test_sitemap_lists_all_pages(): void
     {
         $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
-        $this->assertCount(52, $xml->url);
+        $this->assertCount(56, $xml->url);
     }
 
     public function test_quote_request_is_saved_with_private_photos(): void

@@ -6,7 +6,7 @@
             @include('site.partials.address')
         </div>
         @if (session('sent'))
-            <div role="status" class="self-start rounded-tr-tile bg-ivory p-8 text-main on-light">
+            <div role="status" data-lead-sent class="self-start rounded-tr-tile bg-ivory p-8 text-main on-light">
                 <p class="text-xl font-bold">{{ __('site.form.sent_title') }}</p>
                 <p class="mt-2">{{ __('site.form.sent') }}</p>
                 <a class="btn btn-line mt-6" href="https://wa.me/{{ ltrim(config('company.phone'), '+') }}">{{ __('site.whatsapp') }}</a>

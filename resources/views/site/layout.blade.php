@@ -2,17 +2,32 @@
     $locale = app()->getLocale();
     $dir = in_array($locale, config('company.rtl_locales')) ? 'rtl' : 'ltr';
     $alternate = fn (string $code) => route(Route::currentRouteName(), [...Route::current()->parameters(), 'locale' => $code]);
+    [$title, $description] = App\Support\Seo::meta() ?? [$__env->yieldContent('title'), $__env->yieldContent('description')];
+    $regions = ['en' => 'en_AE', 'ar' => 'ar_AE', 'fr' => 'fr_FR', 'de' => 'de_DE'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $locale }}" dir="{{ $dir }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') | {{ config('company.name') }}</title>
-    <meta name="description" content="@yield('description')">
-    <meta property="og:title" content="@yield('title') | {{ config('company.name') }}">
-    <meta property="og:description" content="@yield('description')">
-    <meta property="og:image" content="{{ asset('brand/icon.png').'?v=4' }}">
+    <title>{{ $title }} | {{ config('company.name') }}</title>
+    <meta name="description" content="{{ $description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('company.name') }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ $alternate($locale) }}">
+    <meta property="og:image" content="{{ asset("brand/og-$locale.png") }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ config('company.name') }}: {{ __('seo.og') }}">
+    <meta property="og:locale" content="{{ $regions[$locale] }}">
+    @foreach (array_diff_key($regions, [$locale => 1]) as $region)
+        <meta property="og:locale:alternate" content="{{ $region }}">
+    @endforeach
+    <meta name="twitter:card" content="summary_large_image">
+    @if (config('services.google.verification'))<meta name="google-site-verification" content="{{ config('services.google.verification') }}">@endif
+    @if (config('services.bing.verification'))<meta name="msvalidate.01" content="{{ config('services.bing.verification') }}">@endif
     @yield('head')
     <link rel="canonical" href="{{ $alternate($locale) }}">
     @foreach (config('company.locales') as $code => $label)
@@ -23,6 +38,7 @@
     <link rel="icon" href="{{ asset('brand/icon.svg').'?v=4' }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('brand/icon.png').'?v=4' }}">
     <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+    {{ App\Support\Seo::jsonLd() }}
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -30,6 +46,7 @@
     @include('site.partials.header')
     <main>@yield('content')</main>
     @include('site.partials.footer')
+    @include('site.partials.consent')
     <dialog class="viewer on-dark" aria-label="{{ __('site.menu.projects') }}">
         <img alt="" class="max-h-[78svh] max-w-[92vw] rounded-tr-tile object-contain">
         <p class="mt-4 text-center font-semibold" aria-live="polite"></p>
