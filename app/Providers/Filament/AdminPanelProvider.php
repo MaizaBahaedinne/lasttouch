@@ -7,6 +7,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
@@ -30,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->passwordReset()
             ->profile()
             ->brandName(config('company.name'))
             ->brandLogo(fn () => asset('brand/logo.svg').'?v=4')
@@ -39,10 +41,15 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::hex('#E8772E'),
             ])
+            ->navigationGroups(array_map(
+                fn (string $group) => NavigationGroup::make(fn () => __("crm.groups.$group")),
+                ['clients', 'billing', 'planning', 'website'],
+            ))
             ->navigationItems([
                 NavigationItem::make(fn () => __('brand.open'))
                     ->url(fn () => route('brand', ['locale' => app()->getLocale()]), shouldOpenInNewTab: true)
                     ->icon(Heroicon::OutlinedSwatch)
+                    ->group(fn () => __('crm.groups.website'))
                     ->sort(90),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

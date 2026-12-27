@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\SiteController;
 use App\Http\Middleware\SetSiteLocale;
 use Illuminate\Support\Facades\Route;
@@ -7,6 +8,10 @@ use Illuminate\Support\Facades\Route;
 // L'anglais est la langue de base ; les visiteurs changent de langue dans le menu.
 Route::redirect('/', '/en');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
+
+// PDF d'un devis ou d'une facture : lien signe, valable un temps limite.
+Route::get('/documents/{type}/{id}', DocumentController::class)->name('document')
+    ->whereIn('type', ['quote', 'invoice'])->whereNumber('id')->middleware(['signed', 'throttle:30,1']);
 
 Route::prefix('{locale}')
     ->whereIn('locale', array_keys(config('company.locales')))

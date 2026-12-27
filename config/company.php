@@ -11,7 +11,10 @@ return [
     'license_number' => '1592586',
     'phone' => '+971561021116',
     'phone_display' => '+971 56 102 1116',
-    'email' => env('COMPANY_EMAIL', 'info@allamsaalakhera.com'),
+    'email' => env('COMPANY_EMAIL', 'contact@lasttouch.ae'),
+
+    // Taux applique seulement si le numero fiscal (TRN) est rempli dans /admin.
+    'vat_rate' => 5,
 
     // Activites autorisees par la licence : ne rien ajouter sans modification de celle-ci.
     'services' => [

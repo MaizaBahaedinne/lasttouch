@@ -74,7 +74,7 @@ class SiteTest extends TestCase
 
     public function test_translation_files_have_the_same_keys(): void
     {
-        foreach (['site', 'admin', 'brand'] as $file) {
+        foreach (['site', 'admin', 'brand', 'crm', 'document'] as $file) {
             $expected = array_keys(\Arr::dot(require lang_path("en/$file.php")));
             foreach (['ar', 'fr', 'de'] as $locale) {
                 $this->assertSame($expected, array_keys(\Arr::dot(require lang_path("$locale/$file.php"))));

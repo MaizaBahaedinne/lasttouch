@@ -3,10 +3,14 @@
 namespace App\Filament\Resources\Leads;
 
 use App\Enums\LeadStatus;
+use App\Filament\Pages\Planning;
+use App\Filament\Resources\Clients\ClientResource;
 use App\Filament\Resources\Leads\Pages\ManageLeads;
+use App\Filament\Resources\Quotes\QuoteResource;
 use App\Models\Lead;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
@@ -27,6 +31,11 @@ class LeadResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedInboxArrowDown;
 
     protected static ?int $navigationSort = 1;
+
+    public static function getNavigationGroup(): string
+    {
+        return __('crm.groups.clients');
+    }
 
     public static function getModelLabel(): string
     {
@@ -84,6 +93,19 @@ class LeadResource extends Resource
             ->recordActions([
                 Action::make('whatsapp')->label('WhatsApp')->icon(Heroicon::OutlinedChatBubbleLeftRight)
                     ->url(fn (Lead $record): string => $record->whatsappUrl(), shouldOpenInNewTab: true),
+                ActionGroup::make([
+                    Action::make('client')->label(__('crm.open_client'))->icon(Heroicon::OutlinedUser)
+                        ->action(fn (Lead $record) => redirect(ClientResource::getUrl('edit', ['record' => $record->toClient()]))),
+                    Action::make('quote')->label(__('crm.new_quote'))->icon(Heroicon::OutlinedDocumentText)
+                        ->action(fn (Lead $record) => redirect(QuoteResource::createUrl($record->toClient(), $record))),
+                    Action::make('appointment')->label(__('crm.new_appointment'))->icon(Heroicon::OutlinedCalendarDays)
+                        ->action(function (Lead $record) {
+                            $client = $record->toClient();
+                            $record->update(['status' => LeadStatus::Visit]);
+
+                            return redirect(Planning::createUrl($client));
+                        }),
+                ])->label(__('crm.next_step'))->icon(Heroicon::OutlinedArrowRightCircle)->button()->size('sm'),
                 EditAction::make(),
                 DeleteAction::make(),
             ]);

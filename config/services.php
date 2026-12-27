@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // Agenda de la boite mail (cPanel). Vide : aucun echange avec l'agenda.
+    'caldav' => [
+        'url' => env('CALDAV_URL'),
+        'username' => env('CALDAV_USERNAME', env('MAIL_USERNAME')),
+        'password' => env('CALDAV_PASSWORD', env('MAIL_PASSWORD')),
+    ],
+
 ];

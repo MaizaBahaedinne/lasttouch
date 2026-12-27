@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRole;
 use App\Http\Requests\QuoteRequest;
+use App\Mail\NewLead;
 use App\Models\Lead;
 use App\Models\Project;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class SiteController extends Controller
@@ -40,11 +44,15 @@ class SiteController extends Controller
             return $done;
         }
 
-        Lead::create([
+        $lead = Lead::create([
             ...$request->safe()->except('photos'),
             'photos' => array_map(fn ($photo) => $photo->store('leads', 'local'), $request->file('photos', [])),
             'locale' => app()->getLocale(),
         ]);
+
+        // Apres la reponse au visiteur : une panne de mail ne fait pas perdre la demande.
+        $locale = User::where('role', UserRole::Admin)->where('is_active', true)->value('locale') ?? 'en';
+        defer(fn () => rescue(fn () => Mail::to(config('company.email'))->locale($locale)->send(new NewLead($lead))));
 
         return $done;
     }
