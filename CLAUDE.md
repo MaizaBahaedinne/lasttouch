@@ -6,7 +6,7 @@ Site vitrine (en, ar RTL, fr, de) et gestion interne (`/admin`) dans une seule a
 - Base : MariaDB de `C:\xampp1`, port **3307**, base `allamsaalakhera`. Tests sur SQLite en memoire.
 - Lancer : `C:\php8.5\php.exe artisan serve` ; apres un changement CSS : `npm run build`.
 - Infos publiques et activites de la licence : `config/company.php`. Ne pas proposer d'activite hors licence.
-- Animations : illustrations SVG dans `resources/views/site/motion` (une par service), CSS dans `motion.css`, logo en matieres de l'accueil dans `motion/materials.blade.php`. Tout doit rester lisible sans animation.
+- Animations : illustrations SVG dans `resources/views/site/motion` (une par service), CSS dans `motion.css`, logo de l'accueil (mur ouvert et chambre finie) dans `motion/materials.blade.php`. Tout doit rester lisible sans animation.
 - Couleurs : bleu #12406E, gris #9FADBA (jamais pour du texte sur fond clair), blanc casse #F7F9FB, gris clair #E4E9EE (deuxieme fond ; classes `ivory` et `cream` dans le code), police Alexandria. Charte de l'equipe : `/{langue}/brand`, logos dans `public/brand`.
 - Tout texte visible existe dans les 4 langues : `lang/*/site.php`, `lang/*/brand.php` et `lang/*/admin.php`.
 - L'anglais est la langue de base (`/` ouvre `/en`) ; ordre : en, ar, fr, de.

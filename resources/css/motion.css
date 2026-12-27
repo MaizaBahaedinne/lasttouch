@@ -43,10 +43,16 @@
 .motion .after-words { animation: word .9s cubic-bezier(.16, 1, .3, 1) .8s backwards; }
 
 
-/* Accueil : le logo se pose une fois, piece par piece, puis reste immobile. */
+/* Accueil : le mur apparait, la derniere piece se pose, puis la lampe s'allume. */
 .motion .m-piece { animation: piece .9s cubic-bezier(.16, 1, .3, 1) calc(.2s + var(--i) * .16s) backwards; }
 .materials .m-last { transform-box: fill-box; transform-origin: center; }
 .motion .m-last { animation: last-tile .8s cubic-bezier(.3, 0, .2, 1) .95s backwards; }
+.materials :is(.m-spin, .m-needle) { transform-box: fill-box; transform-origin: center; }
+.motion .m-spin { animation: mg-turn 16s linear infinite; }
+.motion .m-needle { animation: needle 6s ease-in-out infinite; }
+.motion .m-lamp { animation: lamp .7s ease-out 1.9s backwards; }
+@keyframes needle { 50% { transform: rotate(-26deg); } }
+@keyframes lamp { from { opacity: 0; } 30% { opacity: .7; } 45% { opacity: .2; } }
 @keyframes piece { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes last-tile { from { opacity: 0; transform: translate(26px, -26px) rotate(9deg); } }
 @media (prefers-reduced-motion: no-preference) {
