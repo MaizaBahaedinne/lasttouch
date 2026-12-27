@@ -1,3 +1,9 @@
 # Le projet est dans htdocs : interdire tout acces direct (.env, code source...).
 # Le site se lance avec "php artisan serve" ou un VirtualHost pointant sur /public.
 Require all denied
+
+# OpenLiteSpeed ignore "Require" : meme interdiction, en reecriture.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [F,L]
+</IfModule>

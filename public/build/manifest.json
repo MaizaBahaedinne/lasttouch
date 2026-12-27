@@ -1,0 +1,69 @@
+{
+  "_alexandria-400-normal-B5n5wvSf.woff2": {
+    "file": "assets/alexandria-400-normal-B5n5wvSf.woff2",
+    "src": "_alexandria-400-normal-B5n5wvSf.woff2"
+  },
+  "_alexandria-400-normal-D5pDyOgi.woff": {
+    "file": "assets/alexandria-400-normal-D5pDyOgi.woff",
+    "src": "_alexandria-400-normal-D5pDyOgi.woff"
+  },
+  "_alexandria-400-normal-DeffmtNo.woff2": {
+    "file": "assets/alexandria-400-normal-DeffmtNo.woff2",
+    "src": "_alexandria-400-normal-DeffmtNo.woff2"
+  },
+  "_alexandria-400-normal-MkoPfOyj.woff": {
+    "file": "assets/alexandria-400-normal-MkoPfOyj.woff",
+    "src": "_alexandria-400-normal-MkoPfOyj.woff"
+  },
+  "_alexandria-600-normal-BS7IWR5e.woff": {
+    "file": "assets/alexandria-600-normal-BS7IWR5e.woff",
+    "src": "_alexandria-600-normal-BS7IWR5e.woff"
+  },
+  "_alexandria-600-normal-CG1onHtq.woff2": {
+    "file": "assets/alexandria-600-normal-CG1onHtq.woff2",
+    "src": "_alexandria-600-normal-CG1onHtq.woff2"
+  },
+  "_alexandria-600-normal-Cb47BBea.woff2": {
+    "file": "assets/alexandria-600-normal-Cb47BBea.woff2",
+    "src": "_alexandria-600-normal-Cb47BBea.woff2"
+  },
+  "_alexandria-600-normal-Cuiz3iHe.woff": {
+    "file": "assets/alexandria-600-normal-Cuiz3iHe.woff",
+    "src": "_alexandria-600-normal-Cuiz3iHe.woff"
+  },
+  "_alexandria-700-normal-9QjHO7f_.woff2": {
+    "file": "assets/alexandria-700-normal-9QjHO7f_.woff2",
+    "src": "_alexandria-700-normal-9QjHO7f_.woff2"
+  },
+  "_alexandria-700-normal-BBRdbUeB.woff": {
+    "file": "assets/alexandria-700-normal-BBRdbUeB.woff",
+    "src": "_alexandria-700-normal-BBRdbUeB.woff"
+  },
+  "_alexandria-700-normal-D0In6rsA.woff2": {
+    "file": "assets/alexandria-700-normal-D0In6rsA.woff2",
+    "src": "_alexandria-700-normal-D0In6rsA.woff2"
+  },
+  "_alexandria-700-normal-DzvlhbG_.woff": {
+    "file": "assets/alexandria-700-normal-DzvlhbG_.woff",
+    "src": "_alexandria-700-normal-DzvlhbG_.woff"
+  },
+  "_fonts-DSO_pMNl.css": {
+    "file": "assets/fonts-DSO_pMNl.css",
+    "src": "_fonts-DSO_pMNl.css"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-C0aJHtyO.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-zr9lxd74.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

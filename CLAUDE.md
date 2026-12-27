@@ -9,4 +9,5 @@ Site vitrine (en, ar RTL, fr, de) et gestion interne (`/admin`) dans une seule a
 - Tout texte visible existe dans les 4 langues : `lang/*/site.php` et `lang/*/admin.php`.
 - L'anglais est la langue de base (`/` ouvre `/en`) ; ordre : en, ar, fr, de.
 - Realisations et demandes de devis se gerent dans `/admin`. Photos des clients : disque prive (`local`) ; photos du site : `SitePhoto::store` (WebP, sans GPS).
+- Serveur : CyberPanel, guide `deploy/CYBERPANEL.md`. `public/build` est dans Git : lancer `npm run build` avant chaque push.
 - Ne jamais copier la licence ou le contrat (passeport, signature) dans ce dossier.

@@ -14,17 +14,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(ProjectSeeder::class);
-
         if (User::where('role', UserRole::Admin)->exists()) {
             return;
         }
+
+        $this->call(ProjectSeeder::class);
 
         $password = Str::password(16, symbols: false);
 
         $admin = User::create([
             'name' => 'Administrator',
-            'email' => 'admin@allamsaalakhera.com',
+            'email' => 'admin@lasttouch.ae',
             'password' => $password,
             'role' => UserRole::Admin,
             'locale' => 'fr',
