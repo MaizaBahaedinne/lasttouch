@@ -28,17 +28,16 @@
         </div>
     </section>
 
-    <section class="wrap py-20 lg:py-28">
+    <section class="wrap py-16 lg:py-20">
         <h2 class="h2" data-reveal="title">{{ __('site.home.behind') }}</h2>
-        <ul class="stack mt-12 space-y-6">
+        {{-- Mobile : grille 2 x 2. Ordinateur : liste a gauche, une seule illustration a droite. --}}
+        <ul data-tour class="tour relative mt-10 grid grid-cols-2 gap-3 lg:flex lg:min-h-[27rem] lg:flex-col lg:justify-center lg:gap-0 lg:pe-[56%]">
             @foreach (config('company.service_groups.behind') as $service)
-                <li style="--i:{{ $loop->index }}">
-                    <a href="{{ route('service', $slug($service)) }}" class="group grid overflow-hidden rounded-tr-tile border border-white/10 md:min-h-[24rem] md:grid-cols-2 {{ $loop->even ? 'bg-[#16403c]' : 'bg-ink' }}">
-                        <div class="flex flex-col justify-center p-7 md:p-12">
-                            <h3 class="text-2xl font-bold text-balance underline-offset-8 group-hover:underline lg:text-4xl lg:leading-tight">{{ __("site.services.$service") }}</h3>
-                            <p class="mt-4 max-w-md text-lg">{{ __("site.desc.$service") }}</p>
-                        </div>
-                        <div class="h-52 overflow-hidden bg-night/60 sm:h-72 md:h-auto">@include("site.motion.$service")</div>
+                <li class="{{ $loop->first ? 'active' : '' }}">
+                    <a href="{{ route('service', $slug($service)) }}" class="flex h-full flex-col overflow-hidden rounded-tr-3xl bg-ink lg:block lg:overflow-visible lg:rounded-none lg:bg-transparent lg:py-4">
+                        <div class="scene h-32 p-3 sm:h-48 lg:h-auto lg:p-8">@include("site.motion.$service")</div>
+                        <h3 class="p-3 pt-1 text-sm font-semibold hyphens-auto wrap-anywhere sm:p-4 sm:text-base lg:p-0 lg:text-2xl lg:font-bold">{{ __("site.services.$service") }}</h3>
+                        <div class="more hidden lg:grid"><p class="overflow-hidden text-lg">{{ __("site.desc.$service") }}</p></div>
                     </a>
                 </li>
             @endforeach

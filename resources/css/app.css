@@ -47,8 +47,18 @@
     details[open] > summary .chevron { @apply translate-y-0.5 rotate-225 rtl:rotate-135; }
     .panel { @apply absolute top-full z-20 mt-3 rounded-tr-tile bg-white text-ink shadow-2xl shadow-black/40; }
 
-    /* Cartes des services caches : elles s'empilent au defilement */
-    @media (min-height: 40rem) { .stack > li { position: sticky; top: calc(6.5rem + var(--i) * .75rem); } }
+    /* Services caches : le service actif montre son texte et son illustration */
+    @media (min-width: 64rem) {
+        .tour > li { @apply border-s-4 border-white/15 ps-6 transition-colors duration-300; }
+        .tour > li.active { @apply border-glow; }
+        .tour h3 { @apply text-white/75 transition-colors duration-300; }
+        .tour .active h3 { @apply text-white; }
+        .tour .more { grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+        .tour .active .more { grid-template-rows: 1fr; }
+        .tour .more p::before { content: ""; @apply block h-2; }
+        .tour .scene { @apply invisible absolute inset-y-0 end-0 w-[52%] scale-95 rounded-tr-tile bg-ink opacity-0 transition-all duration-500; }
+        .tour .active .scene { @apply visible scale-100 opacity-100; }
+    }
 
     /* Galerie : defilement horizontal simple, ou fixe a l'ecran quand le script l'active */
     .rail { @apply flex snap-x gap-4 overflow-x-auto pb-6; padding-inline: max(1.25rem, calc((100vw - 76rem) / 2)); scrollbar-color: var(--color-copper) transparent; }

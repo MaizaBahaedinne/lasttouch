@@ -28,6 +28,23 @@ document.querySelectorAll('[data-reveal]').forEach((el) => {
 });
 waiting.forEach((_, parent) => entry.observe(parent));
 
+// Services caches : ils defilent seuls jusqu'a ce que le visiteur en choisisse un.
+const tour = document.querySelector('[data-tour]');
+if (tour) {
+    const items = [...tour.children];
+    let chosen = false, inView = false;
+    const activate = (item) => items.forEach((other) => other.classList.toggle('active', other === item));
+    items.forEach((item) => ['pointerenter', 'focusin'].forEach((type) => item.addEventListener(type, () => {
+        chosen = true;
+        activate(item);
+    })));
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }, { threshold: 0.4 }).observe(tour);
+    setInterval(() => {
+        if (chosen || !inView || still() || document.hidden) return;
+        activate(items[(items.findIndex((item) => item.classList.contains('active')) + 1) % items.length]);
+    }, 4000);
+}
+
 const canvas = document.querySelector('[data-wall]');
 if (canvas) refreshers.push(wall(canvas, still));
 
