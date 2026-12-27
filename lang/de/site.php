@@ -113,8 +113,6 @@ return [
         'plaster' => ['Putz an Wänden und Decken', 'Gesimse und Stuckleisten', 'Kuppeln, Bögen und Reliefmuster', 'Risse und Ausbesserungen'],
     ],
     'motion' => [
-        'pause' => 'Animationen anhalten',
-        'play' => 'Animationen abspielen',
         'close' => 'Schließen',
         'previous' => 'Vorheriges Foto',
         'next' => 'Nächstes Foto',

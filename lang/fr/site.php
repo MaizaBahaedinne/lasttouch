@@ -113,8 +113,6 @@ return [
         'plaster' => ['Plâtre des murs et plafonds', 'Corniches et moulures', 'Coupoles, arcs et motifs en relief', 'Fissures et reprises'],
     ],
     'motion' => [
-        'pause' => 'Arrêter les animations',
-        'play' => 'Relancer les animations',
         'close' => 'Fermer',
         'previous' => 'Photo précédente',
         'next' => 'Photo suivante',

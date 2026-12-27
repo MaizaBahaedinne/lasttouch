@@ -5,18 +5,6 @@
     $link = 'block py-1.5 text-ivory/85 underline-offset-4 hover:text-ivory hover:underline';
 @endphp
 <footer class="on-dark bg-deep text-ivory">
-    {{-- Frise zellige : le meme motif que le logo en matieres de l'accueil --}}
-    <svg class="block h-12 w-full" aria-hidden="true">
-        <pattern id="frieze" width="48" height="48" patternUnits="userSpaceOnUse">
-            <g transform="translate(24 24) scale(.5647)">
-                <path d="M-43-43h86v86h-86z" fill="#23513f"/>
-                <path d="M0-41L12-29H29V-12L41 0 29 12V29H12L0 41-12 29H-29V12L-41 0-29-12V-29H-12z" fill="#0f2f24" stroke="#f6c9a3" stroke-width="2.5"/>
-                <path d="M0-20L6-14H14V-6L20 0 14 6V14H6L0 20-6 14H-14V6L-20 0-14-6V-14H-6z" fill="#e8772e"/>
-            </g>
-        </pattern>
-        <rect width="100%" height="48" fill="url(#frieze)"/>
-    </svg>
-
     <div class="wrap">
         <div class="flex flex-col gap-10 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
             <div class="max-w-md">
@@ -72,7 +60,6 @@
                         <li><a href="{{ $here($code) }}" lang="{{ $code }}" class="block border-b-2 border-transparent py-1.5 hover:border-ivory/60 aria-current:border-accent aria-current:font-bold" @if ($code === app()->getLocale()) aria-current="true" @endif>{{ $label }}</a></li>
                     @endforeach
                 </ul>
-                <button type="button" hidden data-motion-toggle data-pause="{{ __('site.motion.pause') }}" data-play="{{ __('site.motion.play') }}" class="cursor-pointer self-start py-1 underline underline-offset-4 lg:self-end"></button>
             </div>
         </div>
 

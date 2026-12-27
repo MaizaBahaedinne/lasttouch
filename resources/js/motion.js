@@ -88,18 +88,11 @@ let width = innerWidth;
 addEventListener('resize', () => { if (width !== innerWidth || wide.matches) { width = innerWidth; setupGallery(); follow(); } });
 addEventListener('load', () => { setupGallery(); follow(); });
 
-// Bouton du pied de page : arreter ou relancer les animations.
-const toggle = document.querySelector('[data-motion-toggle]');
+// Animations coupees si l'appareil du visiteur le demande.
 function apply() {
-    const paused = localStorage.getItem('motion') === 'off' || (reduced.matches && localStorage.getItem('motion') !== 'on');
-    root.classList.toggle('motion', !paused);
-    if (toggle) {
-        toggle.hidden = false;
-        toggle.textContent = paused ? toggle.dataset.play : toggle.dataset.pause;
-    }
+    root.classList.toggle('motion', !reduced.matches);
     root.classList.add('live'); // sans ce script, rien n'est masque
     refreshers.forEach((refresh) => refresh());
 }
-toggle?.addEventListener('click', () => { localStorage.setItem('motion', still() ? 'on' : 'off'); apply(); });
 reduced.addEventListener('change', apply);
 apply();

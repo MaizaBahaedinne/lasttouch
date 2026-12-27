@@ -22,7 +22,7 @@
     <link rel="icon" href="{{ asset('favicon.ico').'?v=4' }}" sizes="32x32">
     <link rel="icon" href="{{ asset('brand/icon.svg').'?v=4' }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('brand/icon.png').'?v=4' }}">
-    <script>if (localStorage.motion === 'on' || (localStorage.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('motion')</script>
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

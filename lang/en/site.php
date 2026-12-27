@@ -113,8 +113,6 @@ return [
         'plaster' => ['Wall and ceiling plaster', 'Cornices and mouldings', 'Domes, arches and relief patterns', 'Cracks and repairs'],
     ],
     'motion' => [
-        'pause' => 'Pause animations',
-        'play' => 'Play animations',
         'close' => 'Close',
         'previous' => 'Previous photo',
         'next' => 'Next photo',
