@@ -12,6 +12,7 @@
         </div>
         <div class="mx-auto h-64 lg:h-96">@include('site.motion.mark')</div>
     </section>
+    @include('site.partials.partners')
     <section class="bg-cream">
         <div class="wrap py-14 lg:py-20">
             <h2 class="h2" data-reveal="title">{{ __('site.about.facts') }}</h2>

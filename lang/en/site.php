@@ -69,6 +69,16 @@ return [
         'activities' => 'Licensed activities',
         'office' => 'Office',
     ],
+    'trust' => [
+        'title' => 'German management, expert teams',
+        'points' => [
+            ['German management', 'Our management is German and follows each job up to the final check.'],
+            ['Several languages', 'Our website and our quotes are in English, Arabic, French and German.'],
+            ['Professional work', 'An expert team for each trade, from the technical systems to the finishes.'],
+        ],
+        'partners' => 'Our partners',
+        'roles' => ['emaar' => 'Partner', 'damac' => 'Official supplier to DAMAC', 'binghatti' => 'Partner'],
+    ],
     'form' => [
         'title' => 'Tell us about the job',
         'text' => 'A photo of the problem helps us prepare the visit.',

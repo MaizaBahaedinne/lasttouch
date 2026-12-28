@@ -64,6 +64,18 @@ class SiteTest extends TestCase
         $this->get('/sitemap.xml')->assertDontSee('/brand');
     }
 
+    #[DataProvider('locales')]
+    public function test_partners_are_on_home_and_about(string $locale, string $dir): void
+    {
+        foreach (["/$locale", "/$locale/about"] as $page) {
+            $this->get($page)->assertOk()->assertSee(trans('site.trust.title', [], $locale))->assertDontSee('site.trust.');
+        }
+        foreach (config('company.partners') as $partner => $name) {
+            $this->assertFileExists(public_path("brand/partners/$partner.svg"));
+            $this->get("/$locale")->assertSee("alt=\"$name\"", false)->assertSee(trans("site.trust.roles.$partner", [], $locale));
+        }
+    }
+
     public function test_search_engines_get_one_address_and_complete_data(): void
     {
         config(['app.url' => 'https://lasttouch.ae']);

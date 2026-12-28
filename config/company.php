@@ -22,6 +22,9 @@ return [
         'tiling', 'carpentry', 'wallpaper', 'ceilings', 'plaster',
     ],
 
+    // Partenaires affiches sur le site : logo dans public/brand/partners, role dans lang/*/site.php.
+    'partners' => ['emaar' => 'Emaar', 'damac' => 'DAMAC', 'binghatti' => 'Binghatti'],
+
     // Classement des services dans le menu et sur l'accueil.
     'service_groups' => [
         'behind' => ['plumbing', 'electrical', 'air_conditioning', 'electromechanical'],

@@ -69,6 +69,16 @@ return [
         'activities' => 'Lizenzierte Tätigkeiten',
         'office' => 'Büro',
     ],
+    'trust' => [
+        'title' => 'Deutsche Leitung, erfahrene Fachteams',
+        'points' => [
+            ['Deutsche Leitung', 'Unsere Leitung ist deutsch und begleitet jeden Auftrag bis zur Endkontrolle.'],
+            ['Mehrere Sprachen', 'Unsere Website und unsere Angebote gibt es auf Englisch, Arabisch, Französisch und Deutsch.'],
+            ['Professionelle Arbeit', 'Ein Fachteam für jedes Gewerk, von der Technik bis zum Ausbau.'],
+        ],
+        'partners' => 'Unsere Partner',
+        'roles' => ['emaar' => 'Partner', 'damac' => 'Offizieller Lieferant von DAMAC', 'binghatti' => 'Partner'],
+    ],
     'form' => [
         'title' => 'Erzählen Sie uns von Ihrem Vorhaben',
         'text' => 'Ein Foto des Problems hilft uns, den Termin vorzubereiten.',

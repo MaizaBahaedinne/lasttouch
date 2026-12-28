@@ -66,6 +66,17 @@
     .pinned .stage { @apply sticky top-20 flex h-[calc(100svh-5rem)] flex-col justify-center overflow-clip; }
     .pinned .rail { @apply w-max snap-none overflow-visible pb-0; will-change: transform; }
 
+    /* Partenaires : une seule rangee fixe sans animation, bande qui defile avec */
+    .partners { @apply overflow-hidden; }
+    .partners ul { @apply flex flex-wrap justify-center gap-y-10; }
+    .partners ul[aria-hidden] { @apply hidden; }
+    .partners li { @apply flex w-72 shrink-0 flex-col items-center gap-4 px-8 text-center text-sm font-semibold; }
+    .partners img { @apply h-10 w-45 object-contain; }
+    .motion .partners-track { @apply flex w-max; animation: partners 36s linear infinite; }
+    .motion .partners ul { @apply flex shrink-0 flex-nowrap; }
+    .partners:hover .partners-track { animation-play-state: paused; }
+    [dir='rtl'] .partners-track { --to: 25%; }
+
     .field { @apply block w-full rounded-none border-0 border-b-2 border-ivory/50 bg-ivory/10 px-4 py-3.5 text-base text-ivory transition-colors focus:border-accent focus:bg-ivory/15 aria-invalid:border-[#ffb59a]; }
     .field option { @apply bg-ivory text-main; }
 
@@ -73,4 +84,5 @@
     dialog.viewer::backdrop { background: rgb(6 18 32 / .95); }
     dialog.viewer[open] img { animation: open .45s cubic-bezier(.16, 1, .3, 1); }
 }
+@keyframes partners { to { transform: translateX(var(--to, -25%)); } }
 @keyframes open { from { clip-path: inset(50% 0 50% 0); } }

@@ -69,6 +69,16 @@ return [
         'activities' => 'Activités autorisées',
         'office' => 'Bureau',
     ],
+    'trust' => [
+        'title' => 'Direction allemande, équipes expertes',
+        'points' => [
+            ['Direction allemande', 'Notre direction est allemande et suit chaque chantier jusqu\'au contrôle final.'],
+            ['Plusieurs langues', 'Notre site et nos devis sont en anglais, arabe, français et allemand.'],
+            ['Un travail professionnel', 'Une équipe experte pour chaque métier, des installations techniques aux finitions.'],
+        ],
+        'partners' => 'Nos partenaires',
+        'roles' => ['emaar' => 'Partenaire', 'damac' => 'Fournisseur officiel de DAMAC', 'binghatti' => 'Partenaire'],
+    ],
     'form' => [
         'title' => 'Parlez-nous de vos travaux',
         'text' => 'Une photo du problème nous aide à préparer la visite.',

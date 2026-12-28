@@ -20,6 +20,8 @@
         <div class="mx-auto w-full max-w-sm lg:max-w-[min(34rem,calc(100svh-12rem))]">@include('site.motion.materials')</div>
     </section>
 
+    @include('site.partials.partners')
+
     <section class="on-dark bg-main text-ivory">
         <div class="wrap py-16 lg:py-20">
         <h2 class="h2" data-reveal="title">{{ __('site.home.behind') }}</h2>
