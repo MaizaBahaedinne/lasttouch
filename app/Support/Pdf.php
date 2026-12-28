@@ -23,7 +23,7 @@ class Pdf
 
         File::ensureDirectoryExists($temp = storage_path('framework/mpdf'));
         $pdf = new Mpdf([
-            'tempDir' => $temp, 'format' => 'A4', 'margin_top' => 14, 'margin_bottom' => 24, 'margin_left' => 15, 'margin_right' => 15,
+            'tempDir' => $temp, 'format' => 'A4', 'margin_top' => 16, 'margin_bottom' => 27, 'margin_left' => 16, 'margin_right' => 16, 'margin_footer' => 10,
             'fontDir' => [resource_path('fonts')],
             'fontdata' => ['alexandria' => ['R' => 'Alexandria-400.ttf', 'B' => 'Alexandria-700.ttf', 'useOTL' => 0xFF, 'useKashida' => 0]],
             'default_font' => 'alexandria',

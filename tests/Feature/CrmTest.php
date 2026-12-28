@@ -212,6 +212,14 @@ class CrmTest extends TestCase
         Livewire::test(ListClients::class)->assertActionHidden(TestAction::make('delete')->table($known));
     }
 
+    public function test_arabic_item_is_not_cut_inside_a_letter(): void
+    {
+        // La lettre meem contient l'octet 0x85, pris pour un retour a la ligne sans le mode unicode.
+        $client = Client::create(['name' => 'Villa', 'phone' => '0500000001', 'locale' => 'ar']);
+        $quote = Quote::create(['client_id' => $client->id, 'title' => 'Majlis', 'items' => [['description' => "سقف معلق\nمع إضاءة", 'quantity' => 1, 'price' => 10]]])->fresh();
+        $this->view('documents.pdf', ['document' => $quote, 'invoice' => false])->assertSee('سقف معلق</span><br>مع إضاءة', false);
+    }
+
     public function test_quote_is_sent_by_email_with_its_pdf_in_the_client_language(): void
     {
         $this->login();
