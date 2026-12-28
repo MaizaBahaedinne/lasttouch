@@ -1,7 +1,7 @@
 @php
     $name = app()->getLocale() === 'ar' ? 'اللمسة الأخيرة' : config('company.name');
     $locales = config('company.locales');
-    $here = fn (string $code) => route(Route::currentRouteName(), [...Route::current()->parameters(), 'locale' => $code]);
+    $here = App\Support\Seo::localized(...);
     $link = 'block py-1.5 text-ivory/85 underline-offset-4 hover:text-ivory hover:underline';
 @endphp
 <footer class="on-dark bg-deep text-ivory">
@@ -35,7 +35,7 @@
             <nav class="col-span-2 sm:col-span-1" aria-labelledby="footer-company">
                 <h2 id="footer-company" class="mb-3 text-lg font-bold">{{ $name }}</h2>
                 <ul>
-                    @foreach (['projects', 'about', 'contact'] as $page)
+                    @foreach (['services', 'projects', 'about', 'contact'] as $page)
                         <li><a class="{{ $link }}" href="{{ route($page) }}">{{ __("site.menu.$page") }}</a></li>
                     @endforeach
                 </ul>
@@ -58,7 +58,7 @@
             <div class="flex flex-col gap-3 lg:items-end">
                 <ul class="flex flex-wrap gap-x-5" aria-label="{{ __('site.menu.language') }}">
                     @foreach ($locales as $code => $label)
-                        <li><a href="{{ $here($code) }}" lang="{{ $code }}" class="block border-b-2 border-transparent py-1.5 hover:border-ivory/60 aria-current:border-accent aria-current:font-bold" @if ($code === app()->getLocale()) aria-current="true" @endif>{{ $label }}</a></li>
+                        <li><a href="{{ $here($code) }}" lang="{{ $code }}" data-language="{{ $code }}" class="block border-b-2 border-transparent py-1.5 hover:border-ivory/60 aria-current:border-accent aria-current:font-bold" @if ($code === app()->getLocale()) aria-current="true" @endif>{{ $label }}</a></li>
                     @endforeach
                 </ul>
             </div>

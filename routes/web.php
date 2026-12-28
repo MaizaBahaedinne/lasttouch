@@ -18,6 +18,7 @@ Route::prefix('{locale}')
     ->middleware(SetSiteLocale::class)
     ->group(function () {
         Route::get('/', [SiteController::class, 'home'])->name('home');
+        Route::view('/services', 'site.services')->name('services');
         Route::get('/services/{service}', [SiteController::class, 'service'])->name('service')
             ->whereIn('service', str_replace('_', '-', config('company.services')));
         Route::get('/projects', [SiteController::class, 'projects'])->name('projects');

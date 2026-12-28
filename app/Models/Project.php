@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use App\Support\SitePhoto;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 /** Photo de chantier montree sur le site, avec un titre par langue. */
 #[Fillable(['title', 'service', 'photo', 'in_progress', 'is_published', 'position'])]
@@ -18,12 +18,17 @@ class Project extends Model
 
     protected static function booted(): void
     {
-        static::updated(function (Project $project) {
-            if ($project->wasChanged('photo')) {
-                Storage::disk('public')->delete($project->getPrevious()['photo']);
+        static::saving(function (Project $project) {
+            if ($project->isDirty('photo')) {
+                [$project->width, $project->height] = SitePhoto::variants($project->photo) ?? [null, null];
             }
         });
-        static::deleted(fn (Project $project) => Storage::disk('public')->delete($project->photo));
+        static::updated(function (Project $project) {
+            if ($project->wasChanged('photo')) {
+                SitePhoto::delete($project->getPrevious()['photo']);
+            }
+        });
+        static::deleted(fn (Project $project) => SitePhoto::delete($project->photo));
     }
 
     public function scopePublished(Builder $query): void
@@ -34,6 +39,11 @@ class Project extends Model
     public function localTitle(): string
     {
         return ($this->title[app()->getLocale()] ?? null) ?: $this->title['en'];
+    }
+
+    public function srcset(): string
+    {
+        return SitePhoto::srcset($this->photo, $this->width);
     }
 
     public function photoUrl(): string

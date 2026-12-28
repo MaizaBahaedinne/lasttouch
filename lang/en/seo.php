@@ -10,7 +10,17 @@ return [
     'accept' => 'Accept',
     'refuse' => 'Refuse',
     'og' => 'AC, plumbing, electrical and interior finishing',
+    'breadcrumb' => 'Breadcrumb',
+    'all_services' => 'All services',
+    'missing' => ['title' => 'Page not found', 'text' => 'This address does not exist or has changed. Here are our services, or contact us directly.'],
+    'overview' => [
+        'title' => 'Technical services and interior fit-out in Dubai',
+        'intro' => 'Choose one job, or give us the whole project. The same company handles what is behind the wall and what you see every day, in Dubai and across the UAE.',
+        'behind' => ['MEP services and maintenance', 'MEP means mechanical, electrical and plumbing: the systems that keep a building comfortable. We install, repair and maintain them.'],
+        'finish' => ['Interior fit-out and finishing', 'Ceilings, walls, floors and woodwork: the work that turns an empty or tired space into a finished room.'],
+    ],
     'meta' => [
+        'services' => ['MEP, Maintenance & Interior Fit-Out Dubai', 'All Last Touch services: AC, plumbing, electrical fittings and pumps, plus ceilings, plaster, tiling, carpentry and wallpaper in Dubai and the UAE.'],
         'home' => ['AC, Plumbing, Electrical & Finishing in Dubai, UAE', 'Last Touch installs, repairs and maintains AC, plumbing and electrical systems, and finishes interiors: tiles, ceilings, wood, plaster. Dubai and all the UAE.'],
         'projects' => ['Ceilings, Plaster & Interior Projects in Dubai, UAE', 'Photos from our sites: decorative ceilings, gilded mouldings, plaster relief and interior finishing by Last Touch.'],
         'about' => ['About Us: Licensed Maintenance Company in Dubai', 'Last Touch is the name of Al Lamsa Al Akhera Installation and Maintenance L.L.C, licence 1592586, based in Dubai Investment Park.'],
@@ -93,7 +103,7 @@ return [
     'privacy_text' => [
         ['What you send us', 'When you ask for a quote, we receive your name, phone number, area, message and photos. We use them only to answer you, visit the site, and prepare the quote, the work and the invoice.'],
         ['Who can see it', 'Only our team, and the companies that host our website and e-mail. We do not sell your details. If you contact us on WhatsApp, its own rules also apply.'],
-        ['Cookies', 'The site uses cookies needed for the form and its security. Google Analytics is used only if you accept it: it counts visits, clicks on the phone and WhatsApp buttons, and requests sent, without your name or number. You can change your choice at the bottom of the page.'],
+        ['Cookies', 'The site uses cookies needed for the form and its security. Google Analytics is used only if you accept it: it counts visits, services and photos viewed, language changes, forms started and sent, and clicks on the phone, WhatsApp and e-mail links, without your name, number or message. You can change your choice at the bottom of the page.'],
         ['How long we keep it', 'As long as needed for your request and the work, then for the time required by law for invoices.'],
         ['Your choices', 'You can ask to see, correct or delete your details by writing to :email.'],
     ],

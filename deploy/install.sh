@@ -71,6 +71,7 @@ main() {
     [ -e public/storage ] || as "$php" artisan storage:link
     # Cree l'administrateur et les premieres photos, la premiere fois seulement.
     as "$php" artisan db:seed --force
+    as "$php" artisan lasttouch:photos
     as "$php" artisan optimize
 
     echo "TERMINE : https://$domain et https://$domain/admin"

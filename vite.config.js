@@ -12,6 +12,7 @@ export default defineConfig({
                 bunny('Alexandria', {
                     weights: [400, 600, 700],
                     subsets: ['latin', 'arabic'],
+                    preload: [{ weight: 400 }, { weight: 700 }],
                 }),
             ],
         }),

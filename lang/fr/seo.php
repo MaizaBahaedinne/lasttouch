@@ -10,7 +10,17 @@ return [
     'accept' => 'Accepter',
     'refuse' => 'Refuser',
     'og' => 'Climatisation, plomberie, électricité et finitions',
+    'breadcrumb' => 'Fil d\'Ariane',
+    'all_services' => 'Tous les services',
+    'missing' => ['title' => 'Page introuvable', 'text' => 'Cette adresse n\'existe pas ou a changé. Voici nos services, ou contactez-nous directement.'],
+    'overview' => [
+        'title' => 'Services techniques et aménagement intérieur à Dubaï',
+        'intro' => 'Choisissez un seul travail ou confiez-nous tout le projet. La même entreprise s\'occupe de ce qui est derrière le mur et de ce que vous voyez chaque jour, à Dubaï et dans tous les Émirats.',
+        'behind' => ['Services techniques et maintenance', 'Climatisation, électricité et plomberie : les équipements qui rendent un bâtiment confortable. Nous les installons, les réparons et les entretenons.'],
+        'finish' => ['Aménagement intérieur et finitions', 'Plafonds, murs, sols et bois : les travaux qui transforment un espace vide ou fatigué en une pièce finie.'],
+    ],
     'meta' => [
+        'services' => ['Maintenance technique et aménagement à Dubaï', 'Tous les services Last Touch : climatisation, plomberie, électricité, pompes, plafonds, plâtre, carrelage, menuiserie et papier peint à Dubaï et aux Émirats.'],
         'home' => ['Climatisation, plomberie et finitions à Dubaï', 'Last Touch installe, répare et entretient climatisation, plomberie et électricité, et réalise les finitions : carrelage, plafonds, bois, plâtre. Dubaï et Émirats.'],
         'projects' => ['Plafonds, plâtre et intérieurs réalisés à Dubaï', 'Photos de nos chantiers : plafonds décoratifs, moulures dorées, plâtre en relief et finitions intérieures par Last Touch.'],
         'about' => ['À propos : entreprise de maintenance à Dubaï', 'Last Touch est le nom de Al Lamsa Al Akhera Installation and Maintenance L.L.C, licence 1592586, installée à Dubai Investment Park.'],
@@ -93,7 +103,7 @@ return [
     'privacy_text' => [
         ['Ce que vous nous envoyez', 'Quand vous demandez un devis, nous recevons votre nom, votre téléphone, votre quartier, votre message et vos photos. Ils servent seulement à vous répondre, à visiter le chantier et à préparer le devis, les travaux et la facture.'],
         ['Qui peut les voir', 'Seulement notre équipe et les sociétés qui hébergent notre site et nos e-mails. Nous ne vendons pas vos informations. Si vous écrivez sur WhatsApp, ses propres règles s\'appliquent aussi.'],
-        ['Cookies', 'Le site utilise les cookies nécessaires au formulaire et à sa sécurité. Google Analytics est utilisé seulement si vous l\'acceptez : il compte les visites, les clics sur téléphone et WhatsApp et les demandes envoyées, sans votre nom ni votre numéro. Vous pouvez changer d\'avis en bas de page.'],
+        ['Cookies', 'Le site utilise les cookies nécessaires au formulaire et à sa sécurité. Google Analytics est utilisé seulement si vous l\'acceptez : il compte les visites, les services et photos vus, les changements de langue, les formulaires commencés et envoyés, et les clics sur téléphone, WhatsApp et e-mail, sans votre nom, votre numéro ni votre message. Vous pouvez changer d\'avis en bas de page.'],
         ['Combien de temps', 'Le temps nécessaire à votre demande et aux travaux, puis la durée demandée par la loi pour les factures.'],
         ['Vos choix', 'Vous pouvez demander à voir, corriger ou supprimer vos informations en écrivant à :email.'],
     ],

@@ -1,7 +1,7 @@
 @php
     $locale = app()->getLocale();
     $dir = in_array($locale, config('company.rtl_locales')) ? 'rtl' : 'ltr';
-    $alternate = fn (string $code) => route(Route::currentRouteName(), [...Route::current()->parameters(), 'locale' => $code]);
+    $alternate = App\Support\Seo::localized(...);
     [$title, $description] = App\Support\Seo::meta() ?? [$__env->yieldContent('title'), $__env->yieldContent('description')];
     $regions = ['en' => 'en_AE', 'ar' => 'ar_AE', 'fr' => 'fr_FR', 'de' => 'de_DE'];
 @endphp
@@ -16,7 +16,8 @@
     <meta property="og:site_name" content="{{ config('company.name') }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:url" content="{{ $alternate($locale) }}">
+    @unless (isset($exception))<meta property="og:url" content="{{ $alternate($locale) }}">@endunless
+
     <meta property="og:image" content="{{ asset("brand/og-$locale.png") }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -31,20 +32,22 @@
 
     @if (config('services.bing.verification'))<meta name="msvalidate.01" content="{{ config('services.bing.verification') }}">@endif
     @yield('head')
+    @unless (isset($exception))
     <link rel="canonical" href="{{ $alternate($locale) }}">
     @foreach (config('company.locales') as $code => $label)
         <link rel="alternate" hreflang="{{ $code }}" href="{{ $alternate($code) }}">
     @endforeach
     <link rel="alternate" hreflang="x-default" href="{{ $alternate('en') }}">
+    {{ App\Support\Seo::jsonLd() }}
+    @endunless
     <link rel="icon" href="{{ asset('favicon.ico').'?v=5' }}" sizes="32x32">
     <link rel="icon" href="{{ asset('brand/icon.svg').'?v=5' }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('brand/icon.png').'?v=5' }}">
     <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
-    {{ App\Support\Seo::jsonLd() }}
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="overflow-x-clip bg-ivory font-sans text-main antialiased">
+<body class="overflow-x-clip bg-ivory font-sans text-main antialiased" @isset($service) data-service="{{ $service }}" @endisset>
     @include('site.partials.header')
     <main>@yield('content')</main>
     @include('site.partials.footer')

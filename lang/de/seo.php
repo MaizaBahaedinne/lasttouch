@@ -10,7 +10,17 @@ return [
     'accept' => 'Zustimmen',
     'refuse' => 'Ablehnen',
     'og' => 'Klima, Sanitär, Elektrik und Innenausbau',
+    'breadcrumb' => 'Brotkrumen-Navigation',
+    'all_services' => 'Alle Leistungen',
+    'missing' => ['title' => 'Seite nicht gefunden', 'text' => 'Diese Adresse gibt es nicht oder sie hat sich geändert. Hier sind unsere Leistungen, oder schreiben Sie uns direkt.'],
+    'overview' => [
+        'title' => 'Haustechnik und Innenausbau in Dubai',
+        'intro' => 'Wählen Sie eine einzelne Arbeit oder geben Sie uns das ganze Projekt. Dieselbe Firma kümmert sich um das, was hinter der Wand liegt, und um das, was Sie jeden Tag sehen: in Dubai und den ganzen VAE.',
+        'behind' => ['Haustechnik und Wartung', 'Klima, Elektrik und Sanitär: die Technik, die ein Gebäude angenehm macht. Wir installieren, reparieren und warten sie.'],
+        'finish' => ['Innenausbau', 'Decken, Wände, Böden und Holz: die Arbeiten, die aus einer leeren oder alten Fläche einen fertigen Raum machen.'],
+    ],
     'meta' => [
+        'services' => ['Haustechnik, Wartung & Innenausbau in Dubai', 'Alle Leistungen von Last Touch: Klima, Sanitär, Elektrik, Pumpen, Decken, Putz, Fliesen, Holzarbeiten und Tapeten in Dubai und den ganzen VAE.'],
         'home' => ['Klima, Sanitär, Elektrik & Innenausbau in Dubai', 'Last Touch installiert, repariert und wartet Klima, Sanitär und Elektrik und übernimmt den Innenausbau: Fliesen, Decken, Holz, Putz. Dubai und ganze VAE.'],
         'projects' => ['Decken, Stuck & Innenausbau: Projekte in Dubai', 'Fotos von unseren Baustellen: dekorative Decken, vergoldeter Stuck, Reliefputz und Innenausbau von Last Touch.'],
         'about' => ['Über uns: Installationsfirma mit Lizenz in Dubai', 'Last Touch ist der Name von Al Lamsa Al Akhera Installation and Maintenance L.L.C, Lizenz 1592586, im Dubai Investment Park.'],
@@ -93,7 +103,7 @@ return [
     'privacy_text' => [
         ['Was Sie uns senden', 'Bei einer Anfrage erhalten wir Name, Telefonnummer, Gebiet, Nachricht und Fotos. Wir nutzen sie nur, um zu antworten, die Baustelle zu besuchen und Angebot, Arbeit und Rechnung vorzubereiten.'],
         ['Wer sie sieht', 'Nur unser Team und die Firmen, die unsere Website und E-Mails hosten. Wir verkaufen Ihre Angaben nicht. Bei WhatsApp gelten zusätzlich dessen eigene Regeln.'],
-        ['Cookies', 'Die Website nutzt Cookies, die für das Formular und die Sicherheit nötig sind. Google Analytics läuft nur mit Ihrer Zustimmung: Es zählt Besuche, Klicks auf Telefon und WhatsApp und gesendete Anfragen, ohne Ihren Namen oder Ihre Nummer. Sie können Ihre Auswahl unten auf der Seite ändern.'],
+        ['Cookies', 'Die Website nutzt Cookies, die für das Formular und die Sicherheit nötig sind. Google Analytics läuft nur mit Ihrer Zustimmung: Es zählt Besuche, angesehene Leistungen und Fotos, Sprachwechsel, begonnene und gesendete Formulare sowie Klicks auf Telefon, WhatsApp und E-Mail, ohne Ihren Namen, Ihre Nummer oder Ihre Nachricht. Sie können Ihre Auswahl unten auf der Seite ändern.'],
         ['Wie lange', 'So lange es für Ihre Anfrage und die Arbeiten nötig ist, danach so lange, wie das Gesetz es für Rechnungen verlangt.'],
         ['Ihre Rechte', 'Sie können Ihre Angaben ansehen, berichtigen oder löschen lassen: :email.'],
     ],

@@ -10,11 +10,11 @@ Site vitrine (en, ar RTL, fr, de) et gestion interne (`/admin`) dans une seule a
 - Couleurs : bleu #12406E, gris #9FADBA (jamais pour du texte sur fond clair), blanc casse #F7F9FB, gris clair #E4E9EE (deuxieme fond ; classes `ivory` et `cream` dans le code), police Alexandria. Charte de l'equipe : `/{langue}/brand`, logos dans `public/brand`.
 - Tout texte visible existe dans les 4 langues : `lang/*/site.php`, `lang/*/brand.php` et `lang/*/admin.php`.
 - L'anglais est la langue de base (`/` ouvre `/en`) ; ordre : en, ar, fr, de.
-- Realisations et demandes de devis se gerent dans `/admin`. Photos des clients : disque prive (`local`) ; photos du site : `SitePhoto::store` (WebP, sans GPS).
+- Realisations et demandes de devis se gerent dans `/admin`. Photos des clients : disque prive (`local`) ; photos du site : `SitePhoto::store` (WebP, sans GPS), petites versions par `lasttouch:photos`.
 - CRM dans `/admin` : demandes, clients, devis, factures, paiements, planning. Textes : `lang/*/crm.php` (ecrans) et `lang/*/document.php` (PDF, messages aux clients).
 - Factures : brouillon modifiable, puis `Invoice::issue()` donne le numero et fige tout. Montants calcules en centimes dans `Billable`. TVA 5 % seulement si le TRN est rempli (Reglages de facturation).
 - Agenda : `Support/Calendar` (CalDAV cPanel) ecrit les rendez-vous du site et lit les autres. PDF : `Support/Pdf` (mPDF, polices dans `resources/fonts`), liens signes `/documents/...`.
-- SEO : `Support/Seo` (titres, schema.org), textes et questions dans `lang/*/seo.php`, images de partage `public/brand/og-*.png`. Google Analytics (`GOOGLE_ANALYTICS_ID`) ne se charge qu'apres accord. Ne jamais inventer d'avis, de prix ou de delai.
+- SEO : `Support/Seo` (titres, schema.org), textes et questions dans `lang/*/seo.php`, images de partage `public/brand/og-*.png`. Google Analytics (`GOOGLE_ANALYTICS_ID`) ne se charge qu'apres accord. Ne jamais inventer d'avis, de prix ou de delai. Suivi du chantier SEO : `docs/SEO-*.md`. « Interior fit-out » : nom de groupe seulement, pas un service.
 - Reseaux sociaux : page `/admin/social-links` (`Support/Social`), affiches dans le pied de page seulement si remplis.
 - Serveur : CyberPanel, guide `deploy/CYBERPANEL.md`. `public/build` est dans Git : lancer `npm run build` avant chaque push.
 - Ne jamais copier la licence ou le contrat (passeport, signature) dans ce dossier.

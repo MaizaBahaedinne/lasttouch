@@ -33,26 +33,6 @@
     {
       "alias": "alexandria",
       "family": "Alexandria",
-      "weight": 600,
-      "style": "normal",
-      "file": "assets/alexandria-600-normal-Cb47BBea.woff2",
-      "as": "font",
-      "type": "font/woff2",
-      "crossorigin": "anonymous"
-    },
-    {
-      "alias": "alexandria",
-      "family": "Alexandria",
-      "weight": 600,
-      "style": "normal",
-      "file": "assets/alexandria-600-normal-CG1onHtq.woff2",
-      "as": "font",
-      "type": "font/woff2",
-      "crossorigin": "anonymous"
-    },
-    {
-      "alias": "alexandria",
-      "family": "Alexandria",
       "weight": 700,
       "style": "normal",
       "file": "assets/alexandria-700-normal-9QjHO7f_.woff2",

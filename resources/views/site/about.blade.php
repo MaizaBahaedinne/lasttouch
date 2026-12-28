@@ -6,6 +6,7 @@
 @section('content')
     <section class="wrap grid items-center gap-10 py-14 lg:min-h-[34rem] lg:grid-cols-[1.4fr_1fr] lg:py-20">
         <div>
+            @include('site.partials.breadcrumbs', ['class' => 'mb-5'])
             <h1 class="h1">@foreach (explode(' ', __('site.about.title')) as $word)<span class="word inline-block" style="--i:{{ $loop->index }}">{{ $word }}</span> @endforeach</h1>
             <div class="mt-6 max-w-prose space-y-4 text-lg"><p>{{ __('site.about.text') }}</p><p>{{ __('site.about.why') }}</p></div>
         </div>

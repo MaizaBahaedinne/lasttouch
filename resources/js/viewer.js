@@ -10,6 +10,7 @@ function show(next) {
     image.alt = links[index].querySelector('img').alt;
     dialog.querySelector('img').replaceWith(image);
     dialog.querySelector('p').textContent = image.alt;
+    document.dispatchEvent(new CustomEvent('photo', { detail: links[index].dataset.photo }));
 }
 
 if (dialog && links.length) {

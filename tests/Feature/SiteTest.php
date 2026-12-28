@@ -10,6 +10,7 @@ use App\Filament\Resources\Projects\Pages\ManageProjects;
 use App\Models\Lead;
 use App\Models\Project;
 use App\Models\User;
+use App\Support\SitePhoto;
 use Database\Seeders\ProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -111,11 +112,53 @@ class SiteTest extends TestCase
         $this->get('/en')->assertDontSee('aria-label="Follow us"', false);
     }
 
+    public function test_every_sitemap_page_declares_its_own_clean_address(): void
+    {
+        preg_match_all('~<loc>(.*?)</loc>~', $this->get('/sitemap.xml')->getContent(), $pages);
+        foreach ($pages[1] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $path = preg_replace('~^(https?://[^/]+)/\w\w~', '', $url);
+            $this->assertStringContainsString("<link rel=\"canonical\" href=\"$url\">", $html);
+            $this->assertStringContainsString("<meta property=\"og:url\" content=\"$url\">", $html);
+            foreach (['en', 'ar', 'fr', 'de'] as $code) {
+                $this->assertStringContainsString("hreflang=\"$code\" href=\"".url("/$code$path").'"', $html);
+            }
+            $this->assertStringNotContainsString('?view=', $html);
+        }
+        $this->get('/fr/about?view=site.about&status=200')->assertStatus(301)->assertRedirect('/fr/about');
+    }
+
+    public function test_unknown_address_shows_a_helpful_page_in_the_right_language(): void
+    {
+        $this->get('/fr/rien')->assertNotFound()->assertSee('Page introuvable')->assertSee('lang="fr"', false)
+            ->assertSee('content="noindex"', false)->assertDontSee('rel="canonical"', false)->assertSee(url('/fr/services/plumbing'));
+        $this->get('/ar/services/rien')->assertNotFound()->assertSee('dir="rtl"', false);
+        $this->get('/rien')->assertNotFound()->assertSee('Page not found');
+    }
+
+    public function test_photos_have_small_versions(): void
+    {
+        $photo = UploadedFile::fake()->image('a.jpg', 1600, 900)->getContent();
+        $project = Project::create(['photo' => SitePhoto::store($photo), 'title' => ['en' => 'Hall'], 'is_published' => true]);
+        $small = str_replace('.webp', '-480.webp', $project->photo);
+        $this->assertSame([1600, 900], [$project->width, $project->height]);
+        Storage::disk('public')->assertExists($small);
+        $this->get('/en/projects')->assertSee("$small 480w", false)->assertSee('width="1600" height="900"', false)->assertSee('fetchpriority="high"', false);
+
+        Project::query()->update(['width' => null]);
+        $this->get('/en/projects')->assertOk()->assertDontSee('srcset', false);
+        $this->artisan('lasttouch:photos')->assertSuccessful();
+        $this->assertSame(1600, $project->fresh()->width);
+
+        $project->delete();
+        Storage::disk('public')->assertMissing([$small, $project->photo]);
+    }
+
     public function test_every_page_has_its_own_title(): void
     {
         foreach (array_keys(config('company.locales')) as $locale) {
             $meta = require lang_path("$locale/seo.php");
-            $this->assertCount(14, array_unique(array_column($meta['meta'], 0)));
+            $this->assertCount(15, array_unique(array_column($meta['meta'], 0)));
             $this->assertFileExists(public_path("brand/og-$locale.png"));
         }
     }
@@ -144,7 +187,7 @@ class SiteTest extends TestCase
     public function test_every_page_opens(string $locale, string $dir): void
     {
         $this->seed(ProjectSeeder::class);
-        $pages = ['', '/projects', '/about', '/contact', '/privacy'];
+        $pages = ['', '/projects', '/about', '/contact', '/privacy', '/services'];
         foreach (config('company.services') as $service) {
             $pages[] = '/services/'.str_replace('_', '-', $service);
         }
@@ -169,7 +212,7 @@ class SiteTest extends TestCase
     public function test_sitemap_lists_all_pages(): void
     {
         $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
-        $this->assertCount(56, $xml->url);
+        $this->assertCount(60, $xml->url);
     }
 
     public function test_quote_request_is_saved_with_private_photos(): void

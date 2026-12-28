@@ -3,7 +3,7 @@
 @php
     $locales = array_keys(config('company.locales'));
     $pages = [
-        ...array_map(fn ($page) => [$page, []], ['home', 'projects', 'about', 'contact', 'privacy']),
+        ...array_map(fn ($page) => [$page, []], ['home', 'services', 'projects', 'about', 'contact', 'privacy']),
         ...array_map(fn ($service) => ['service', ['service' => str_replace('_', '-', $service)]], config('company.services')),
     ];
 @endphp

@@ -100,7 +100,7 @@ Dans le `.env` du serveur (tout est facultatif, rien ne s'affiche si c'est vide)
 ```
 APP_ENV=production
 APP_URL=https://lasttouch.ae
-GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+GOOGLE_ANALYTICS_ID=G-DJKFVZ7SPM
 GOOGLE_SITE_VERIFICATION=
 BING_SITE_VERIFICATION=
 ```

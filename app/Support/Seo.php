@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\HtmlString;
 
@@ -24,6 +25,33 @@ class Seo
         return is_array($meta) ? $meta : null;
     }
 
+    /** Adresse de la page dans une autre langue ; accueil si la page n'existe pas (404). */
+    public static function localized(string $locale): string
+    {
+        $route = Route::current();
+        $names = $route?->parameterNames() ?? [];
+
+        // parameters() contient aussi des valeurs internes de Route::view : garder celles de l'adresse.
+        return in_array('locale', $names, true)
+            ? route($route->getName(), [...Arr::only($route->parameters(), $names), 'locale' => $locale])
+            : route('home', ['locale' => $locale]);
+    }
+
+    /** @return list<array{0: string, 1: string}> nom et adresse, de l'accueil a la page */
+    public static function breadcrumbs(): array
+    {
+        $page = self::page();
+        $trail = [[__('seo.home'), route('home')]];
+        if (in_array($page, config('company.services'), true)) {
+            $trail[] = [__('site.menu.services'), route('services')];
+            $trail[] = [__("site.services.$page"), url()->current()];
+        } else {
+            $trail[] = [__('site.menu')[$page] ?? __("seo.$page"), url()->current()];
+        }
+
+        return $trail;
+    }
+
     /** @return list<array{0: string, 1: string}> */
     public static function questions(): array
     {
@@ -34,7 +62,6 @@ class Seo
     {
         $page = self::page();
         $url = url()->current();
-        $home = route('home');
         $isService = in_array($page, config('company.services'), true);
         $business = ['@id' => url('/').'#business'];
         [$title, $description] = self::meta() ?? [config('company.name'), ''];
@@ -66,11 +93,9 @@ class Seo
                 'inLanguage' => app()->getLocale(), 'isPartOf' => ['@id' => url('/').'#website'], 'about' => $business],
         ];
         if ($page !== 'home') {
-            $name = $isService ? __("site.services.$page") : (__('site.menu')[$page] ?? $title);
-            $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => __('seo.home'), 'item' => $home],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => $name, 'item' => $url],
-            ]];
+            $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => array_map(fn (array $item, int $i) => [
+                '@type' => 'ListItem', 'position' => $i + 1, 'name' => $item[0], 'item' => $item[1],
+            ], $trail = self::breadcrumbs(), array_keys($trail))];
         }
         if ($isService) {
             $graph[] = ['@type' => 'Service', 'name' => __("site.services.$page"), 'description' => __("seo.detail.$page"), 'url' => $url,

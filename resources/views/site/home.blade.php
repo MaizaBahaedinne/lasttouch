@@ -69,7 +69,7 @@
                 </div>
                 <div class="rail">
                     @foreach ($projects as $project)
-                        @include('site.partials.photo', ['class' => 'h-[26rem] shrink-0 snap-center lg:h-[64svh] '.($loop->odd ? 'w-[78vw] sm:w-[26rem] lg:w-[34rem]' : 'w-[70vw] sm:w-80 lg:w-[25rem]')])
+                        @include('site.partials.photo', ['class' => 'h-[26rem] shrink-0 snap-center lg:h-[64svh] '.($loop->odd ? 'w-[78vw] sm:w-[26rem] lg:w-[34rem]' : 'w-[70vw] sm:w-80 lg:w-[25rem]'), 'rail' => true])
                     @endforeach
                 </div>
             </div>
