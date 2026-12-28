@@ -1,12 +1,12 @@
 /**
  * Statistiques, chargees seulement apres accord. Aucun nom, numero ou message n'est envoye.
- * Code G-... : Google Analytics direct. Code GTM-... : Tag Manager (evenements dans dataLayer).
+ * Google Analytics (G-...) recoit les evenements. Tag Manager (GTM-...) sert aux autres balises ;
+ * s'il est seul, il recoit les evenements dans dataLayer.
  */
 const banner = document.querySelector('[data-consent]');
 
 if (banner) {
-    const id = banner.dataset.id;
-    const tagManager = id.startsWith('GTM-');
+    const { analytics, manager } = banner.dataset;
     const page = { site_language: document.documentElement.lang };
     if (document.body.dataset.service) page.service = document.body.dataset.service;
     const read = () => { try { return localStorage.getItem('analytics'); } catch { return null; } };
@@ -17,25 +17,31 @@ if (banner) {
     function gtag() { window.dataLayer.push(arguments); }
     const track = (name, data = {}) => {
         if (!allowed) return;
-        tagManager ? window.dataLayer.push({ event: name, ...page, ...data }) : gtag('event', name, { ...page, ...data });
+        analytics ? gtag('event', name, { ...page, ...data }) : window.dataLayer.push({ event: name, ...page, ...data });
+    };
+
+    const load = (file, id) => {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/${file}?id=${encodeURIComponent(id)}`;
+        document.head.append(script);
     };
 
     const start = () => {
         allowed = true;
-        window[`ga-disable-${id}`] = false;
+        window[`ga-disable-${analytics}`] = false;
         if (loaded) return gtag('consent', 'update', { analytics_storage: 'granted' });
         loaded = true;
         gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-        if (tagManager) {
-            window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        } else {
+        if (analytics) {
             gtag('js', new Date());
-            gtag('config', id, { allow_google_signals: false });
+            gtag('config', analytics, { allow_google_signals: false });
+            load('gtag/js', analytics);
         }
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = `https://www.googletagmanager.com/${tagManager ? 'gtm.js' : 'gtag/js'}?id=${encodeURIComponent(id)}`;
-        document.head.append(script);
+        if (manager) {
+            window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+            load('gtm.js', manager);
+        }
 
         if (page.service) track('service_view');
         // Demande de devis bien recue : la conversion la plus importante.
@@ -43,7 +49,7 @@ if (banner) {
     };
     const stop = () => {
         allowed = false;
-        window[`ga-disable-${id}`] = true;
+        window[`ga-disable-${analytics}`] = true;
         if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
         const host = location.hostname.replace(/^www\./, '');
         document.cookie.split('; ').map((c) => c.split('=')[0]).filter((name) => name.startsWith('_ga')).forEach((name) => {

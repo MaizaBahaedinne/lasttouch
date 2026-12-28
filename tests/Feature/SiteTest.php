@@ -84,8 +84,8 @@ class SiteTest extends TestCase
             $this->assertStringContainsString(e($question['name']), $html);
         }
 
-        config(['services.google.analytics' => 'G-TEST', 'services.google.verification' => 'abc']);
-        $this->get('https://lasttouch.ae/en')->assertSee('data-id="G-TEST"', false)->assertSee('content="abc"', false)
+        config(['services.google.analytics' => 'G-TEST', 'services.google.tag_manager' => 'GTM-TEST', 'services.google.verification' => 'abc']);
+        $this->get('https://lasttouch.ae/en')->assertSee('data-analytics="G-TEST" data-manager="GTM-TEST"', false)->assertSee('content="abc"', false)
             ->assertDontSee('googletagmanager');
     }
 

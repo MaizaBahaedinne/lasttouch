@@ -4,10 +4,18 @@ Google scripts load only after the visitor accepts. Refusing stops the events an
 
 ## Setup
 
-Use **one** code in the server `.env`, never both:
+In the server `.env`:
 
-- `GOOGLE_ANALYTICS_ID=G-DJKFVZ7SPM`: Google Analytics directly. Recommended.
-- `GOOGLE_ANALYTICS_ID=GTM-57LD6F67`: Tag Manager. Each event below then needs its own trigger and GA4 tag inside Tag Manager, otherwise only page views are counted.
+    GOOGLE_ANALYTICS_ID=G-DJKFVZ7SPM
+    GOOGLE_TAG_MANAGER_ID=GTM-K25SQVZ6
+
+- **Analytics** receives page views and all events below, directly from the site.
+- **Tag Manager** is for other tags, such as Google Ads or Meta. On 28 December 2026 the published container `GTM-K25SQVZ6` was empty.
+- **Do not add a GA4 tag for `G-DJKFVZ7SPM` inside Tag Manager.** Visits would be counted twice.
+- The site loads Tag Manager after consent, so do not paste Google's snippet or its `noscript` part into the pages. Advertising consent stays refused: an advertising tag needs a new consent choice and privacy text first.
+- `GTM-57LD6F67`, used before, is no longer needed.
+
+**User-provided data:** on the same date, the Google tag for this property had automatic detection of e-mail addresses, phone numbers and postal addresses switched on. Turn it off in Google Analytics: Admin, Data collection, User-provided data collection. The privacy page says that these details are not sent.
 
 Run `bash deploy/install.sh` after changing `.env`.
 

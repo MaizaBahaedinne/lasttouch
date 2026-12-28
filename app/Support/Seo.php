@@ -25,6 +25,15 @@ class Seo
         return is_array($meta) ? $meta : null;
     }
 
+    /** @return array{analytics: ?string, manager: ?string} chaque code a sa place, meme si les lignes du .env sont inversees */
+    public static function googleTags(): array
+    {
+        $ids = array_filter([config('services.google.tag_manager'), config('services.google.analytics')]);
+        $find = fn (string $prefix) => Arr::first($ids, fn (string $id) => str_starts_with($id, $prefix));
+
+        return ['analytics' => $find('G-'), 'manager' => $find('GTM-')];
+    }
+
     /** Adresse de la page dans une autre langue ; accueil si la page n'existe pas (404). */
     public static function localized(string $locale): string
     {

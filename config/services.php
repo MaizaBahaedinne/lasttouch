@@ -36,7 +36,8 @@ return [
     ],
 
     'google' => [
-        'analytics' => env('GOOGLE_ANALYTICS_ID'), // G-... (Analytics) ou GTM-... (Tag Manager)
+        'analytics' => env('GOOGLE_ANALYTICS_ID'), // G-...
+        'tag_manager' => env('GOOGLE_TAG_MANAGER_ID'), // GTM-..., facultatif
         'verification' => env('GOOGLE_SITE_VERIFICATION'),
     ],
     'bing' => ['verification' => env('BING_SITE_VERIFICATION')],
